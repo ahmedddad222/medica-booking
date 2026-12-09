@@ -52,6 +52,17 @@ button{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-weight:80
     </section>
 
     <section class="panel">
+      <h2>إعدادات مؤشر المواعيد</h2>
+      <p>حدد متى يتحول المؤشر إلى برتقالي أو أحمر حسب عدد المواعيد المتبقية فعلياً.</p>
+      <div class="grid">
+        <div class="field"><label for="lowThreshold">حد المواعيد المحدودة — برتقالي</label><input id="lowThreshold" type="number" min="1" max="50" step="1" value="3"></div>
+        <div class="field"><label for="lastThreshold">حد آخر المواعيد — أحمر</label><input id="lastThreshold" type="number" min="1" max="50" step="1" value="1"></div>
+      </div>
+      <p class="muted">الأخضر يظهر عندما يتجاوز المتاح الحد البرتقالي والرمادي عند اكتمال الحجز.</p>
+      <button id="saveAvailability" class="primary">حفظ إعدادات المؤشر</button><div id="availabilityMsg" class="message"></div>
+    </section>
+
+    <section class="panel">
       <h2>إضافة أو تعديل مقال طبي</h2>
       <input id="articleId" type="hidden">
       <div class="field"><label for="articleTitle">عنوان المقال</label><input id="articleTitle" maxlength="180"></div>
@@ -90,6 +101,8 @@ async function load(){
   $('paymentInstructions').value=c.payment_instructions||'';
   $('bookingInstructions').value=c.booking_instructions||'';
   articles=data.articles||[];renderArticles();
+  $('lowThreshold').value=Number(data.availability?.low_threshold||3);
+  $('lastThreshold').value=Number(data.availability?.last_threshold||1);
 }
 function renderArticles(){
   const box=$('articleList');
@@ -124,6 +137,13 @@ $('saveArticle').onclick=async()=>{
   $('saveArticle').disabled=true;
   try{const result=await api('POST',{action:'save_article',id:$('articleId').value||undefined,title:$('articleTitle').value,body:$('articleBody').value,published:$('articlePublished').checked});const idx=articles.findIndex(a=>a.id===result.article.id);if(idx>=0)articles[idx]=result.article;else articles.unshift(result.article);renderArticles();clearArticle();message('articleMsg','تم حفظ المقال',true)}
   catch(e){message('articleMsg',e.message,false)}finally{$('saveArticle').disabled=false}
+};
+$('saveAvailability').onclick=async()=>{
+  const low=Number($('lowThreshold').value),last=Number($('lastThreshold').value);
+  if(!Number.isInteger(low)||!Number.isInteger(last)||last<1||low<last||low>50){message('availabilityMsg','تأكد أن حد الأحمر 1 أو أكثر وحد البرتقالي أكبر منه أو يساويه وبحد أقصى 50',false);return}
+  $('saveAvailability').disabled=true;
+  try{const result=await api('POST',{action:'save_availability',low_threshold:low,last_threshold:last});$('lowThreshold').value=result.availability.low_threshold;$('lastThreshold').value=result.availability.last_threshold;message('availabilityMsg','تم حفظ إعدادات مؤشر المواعيد',true)}
+  catch(e){message('availabilityMsg',e.message,false)}finally{$('saveAvailability').disabled=false}
 };
 $('clearArticle').onclick=clearArticle;
 $('logout').onclick=async()=>{await supabase.auth.signOut();showLogin()};
