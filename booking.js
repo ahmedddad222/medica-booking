@@ -87,8 +87,9 @@
     $('clinicName').textContent=c.name||'Medica';
     $('sideClinicName').textContent=c.name||'Medica';
     $('clinicSubtitle').textContent=c.specialty||c.tagline||'عيادة طبية';
-    $('doctorName').textContent=c.doctor_name?'د. '+c.doctor_name:'';
-    $('sideDoctorName').textContent=c.doctor_name?'د. '+c.doctor_name:(c.specialty||c.tagline||'حجز إلكتروني');
+    var doctorLabel=c.doctor_name?(String(c.doctor_name).startsWith('الأستاذ')?c.doctor_name:'د. '+c.doctor_name):'';
+    $('doctorName').textContent=doctorLabel;
+    $('sideDoctorName').textContent=doctorLabel||(c.specialty||c.tagline||'حجز إلكتروني');
     document.title='حجز موعد | '+(c.name||'Medica');
 
     if(/^#[0-9a-f]{6}$/i.test(c.brand_color||'')){
