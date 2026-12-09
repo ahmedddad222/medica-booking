@@ -83,20 +83,20 @@ function validate(){
  $('reviewBtn').disabled=!(S.date&&S.time&&validName()&&validPhone()&&validAge()&&validGender())||S.busy;progress();
 }
 function openReview(){
- validate();if($('reviewBtn').disabled){notice('notice','أكمل اختيار الموعد وبيانات المريض أولاً.','bad');return;}
+ validate();if($('reviewBtn').disabled){msg('notice','أكمل اختيار الموعد وبيانات المريض أولاً.','bad');return;}
  const c=S.content;$('reviewPatient').textContent=$('name').value.trim();$('reviewPhone').textContent=$('phone').value.trim();$('reviewDate').textContent=date(S.date);$('reviewTime').textContent=time(S.time);
  $('paymentMethod').textContent='بطاقة ماستر كارد';$('paymentAccount').textContent=c.payment_account||'بيانات الاستلام غير متوفرة';$('paymentAccountName').textContent=c.payment_account_name||'—';
  $('paymentInstructions').textContent='يرجى تسديد مبلغ الحجز عبر بطاقة ماستر كارد إلى رقم الاستلام الموضح أعلاه، ثم إرسال صورة الإيصال عبر واتساب.';
  $('bookingPolicy').textContent='لا يمكن إلغاء الحجز بعد تثبيته. مدة الانتظار المتوقعة من ١٠ إلى ٦٠ دقيقة، بحسب سير المعاينات.';
  const icon=$('paymentIcon');icon.className='payment-icon mastercard-mark';icon.setAttribute('aria-label','Mastercard');icon.innerHTML='<span></span><i></i>';
- $('paymentDone').checked=false;$('confirmBookingBtn').disabled=true;notice('confirmNotice','','');$('reviewDialog').showModal();
+ $('paymentDone').checked=false;$('confirmBookingBtn').disabled=true;msg('confirmNotice','','');$('reviewDialog').showModal();
 }
 function waMessage(id){
  const c=S.ctx.clinic||{},gender=$('gender').value==='male'?'ذكر':'أنثى';
  return ['السلام عليكم، أؤكد طلب الحجز لدى '+(c.doctor_name||'البروفيسور رمضاني'),'رقم الطلب: '+id,'اسم المريض: '+$('name').value.trim(),'رقم الهاتف: '+$('phone').value.trim(),'العمر: '+$('age').value,'الجنس: '+gender,'اليوم: '+date(S.date),'الوقت: '+time(S.time),$('note').value.trim()?'ملاحظة: '+$('note').value.trim():'','طريقة الدفع: بطاقة ماستر كارد','تم التحويل، وسأرفق صورة تأكيد التحويل (سكرين شوت) في هذه المحادثة.','يرجى تأكيد استلام الحجز من السكرتيرة.'].filter(Boolean).join('\n');
 }
 async function confirm(){
- if(S.busy)return;if(!$('paymentDone').checked){notice('confirmNotice','أكمل التحويل عبر بطاقة ماستر كارد وفعّل مربع التأكيد قبل إرسال الطلب.','bad');return;}
+ if(S.busy)return;if(!$('paymentDone').checked){msg('confirmNotice','أكمل التحويل عبر بطاقة ماستر كارد وفعّل مربع التأكيد قبل إرسال الطلب.','bad');return;}
  S.busy=true;$('confirmBookingBtn').disabled=true;$('confirmBookingBtn').textContent='جارٍ إرسال طلب الحجز...';
  try{
   const userNote=$('note').value.trim(),note=('تأكيد الدفع: المراجع أكد إتمام التحويل عبر بطاقة ماستر كارد، وصورة الإيصال مطلوبة عبر واتساب.'+(userNote?' | ملاحظة المريض: '+userNote:'')).slice(0,500);
@@ -106,7 +106,7 @@ async function confirm(){
   $('successSummary').innerHTML='<div><span>الموعد</span><strong>'+esc(date(S.date))+' · '+esc(time(S.time))+'</strong></div><div style="margin-top:7px"><span>رقم الطلب</span> <b class="booking-ref">'+esc(S.requestId.slice(0,8)||'تم التسجيل')+'</b></div><div style="margin-top:8px">الحالة: <strong>بانتظار مراجعة السكرتيرة</strong></div>';
   const wa=String(S.ctx.clinic.whatsapp_number||'').replace(/\D/g,'');if(wa){$('successWhatsApp').href='https://wa.me/'+wa+'?text='+encodeURIComponent(waMessage(S.requestId));$('successWhatsApp').hidden=false;}else $('successWhatsApp').hidden=true;
   $('reviewDialog').close();$('successDialog').showModal();
- }catch(e){notice('confirmNotice',e.message||'تعذر إرسال الطلب.','bad');}
+ }catch(e){msg('confirmNotice',e.message||'تعذر إرسال الطلب.','bad');}
  finally{S.busy=false;$('confirmBookingBtn').textContent='تأكيد الحجز وإرساله للعيادة';$('confirmBookingBtn').disabled=!$('paymentDone').checked;}
 }
 async function init(){
@@ -119,9 +119,9 @@ $('prevMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);i
 $('nextMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>=0&&i<S.months.length-1){S.month=S.months[i+1];renderCalendar();}});
 $('bookingForm').addEventListener('submit',e=>{e.preventDefault();openReview();});
 ['name','phone','age'].forEach(id=>$(id).addEventListener('input',validate));$('gender').addEventListener('change',validate);
-$('paymentDone').addEventListener('change',()=>{$('confirmBookingBtn').disabled=!$('paymentDone').checked||S.busy;notice('confirmNotice','','');});
+$('paymentDone').addEventListener('change',()=>{$('confirmBookingBtn').disabled=!$('paymentDone').checked||S.busy;msg('confirmNotice','','');});
 $('confirmBookingBtn').addEventListener('click',confirm);
-$('copyPaymentAccount').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('paymentAccount').textContent.trim());$('copyPaymentAccount').textContent='تم النسخ';setTimeout(()=>$('copyPaymentAccount').textContent='نسخ الرقم',1600);}catch(e){notice('confirmNotice','تعذر النسخ تلقائياً، اضغط مطولاً على الرقم لنسخه.','bad');}});
+$('copyPaymentAccount').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('paymentAccount').textContent.trim());$('copyPaymentAccount').textContent='تم النسخ';setTimeout(()=>$('copyPaymentAccount').textContent='نسخ الرقم',1600);}catch(e){msg('confirmNotice','تعذر النسخ تلقائياً، اضغط مطولاً على الرقم لنسخه.','bad');}});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
 ['reviewDialog','successDialog','articleDialog'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close();}));
 $('newBookingBtn').addEventListener('click',()=>$('successDialog').close());
