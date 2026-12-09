@@ -84,11 +84,13 @@
 
   function applyContext(ctx){
     var c=ctx.clinic||{},b=ctx.booking||{};
-    $('clinicName').textContent=c.name||'Medica';
+    var doctorName=String(c.doctor_name||'').trim();
+    var doctorLabel=doctorName?( /^(البروفيسور|الأستاذ|الدكتور|د\.)/.test(doctorName)?doctorName:'د. '+doctorName ):'';
+    $('clinicName').textContent=doctorLabel||c.name||'Medica';
+    $('clinicLabel').textContent=c.name||'عيادة طبية';
     $('sideClinicName').textContent=c.name||'Medica';
-    $('clinicSubtitle').textContent=c.specialty||c.tagline||'عيادة طبية';
-    var doctorLabel=c.doctor_name?(String(c.doctor_name).startsWith('الأستاذ')?c.doctor_name:'د. '+c.doctor_name):'';
-    $('doctorName').textContent=doctorLabel+(c.tagline?' — '+c.tagline:'');
+    $('clinicSubtitle').textContent=c.specialty||'عيادة طبية';
+    $('doctorName').textContent=c.tagline||'';
     $('sideDoctorName').textContent=doctorLabel||(c.specialty||c.tagline||'حجز إلكتروني');
     document.title='حجز موعد | '+(c.name||'Medica');
 
@@ -125,11 +127,13 @@
     var cards=[];
     if(content.professional_bio)cards.push('<section class="card side-card public-content-card"><h3>نبذة عن البروفيسور</h3><p>'+textHtml(content.professional_bio)+'</p></section>');
     if(content.payment_method||content.payment_account||content.payment_instructions){
-      cards.push('<section class="card side-card public-content-card"><h3>معلومات الدفع</h3>'+
-        (content.payment_method?'<div class="public-info-row"><span>طريقة الدفع</span><strong>'+escapeHtml(content.payment_method)+'</strong></div>':'')+
-        (content.payment_account?'<div class="public-info-row"><span>رقم البطاقة</span><strong dir="ltr">'+escapeHtml(content.payment_account)+'</strong></div>':'')+
-        (content.payment_account_name?'<div class="public-info-row"><span>اسم حاملة البطاقة</span><strong>'+escapeHtml(content.payment_account_name)+'</strong></div>':'')+
-        (content.payment_instructions?'<p>'+textHtml(content.payment_instructions)+'</p>':'')+'</section>');
+      var method=String(content.payment_method||'SuperQi').trim();
+      var paymentLabel=/super\s*qi|سوبر\s*كي/i.test(method)?'QI':'PAY';
+      cards.push('<section class="card side-card public-content-card payment-card"><h3>الدفع الإلكتروني</h3>'+
+        '<div class="payment-top"><span class="payment-mark">'+paymentLabel+'</span><div class="payment-heading"><span>وسيلة الدفع المعتمدة</span><strong>'+escapeHtml(method)+'</strong></div><span class="payment-secure">دفع إلكتروني</span></div>'+
+        (content.payment_account?'<div class="public-info-row"><span>معرّف الاستلام</span><strong dir="ltr">'+escapeHtml(content.payment_account)+'</strong></div>':'')+
+        (content.payment_account_name?'<div class="public-info-row"><span>اسم المستفيد</span><strong>'+escapeHtml(content.payment_account_name)+'</strong></div>':'')+
+        (content.payment_instructions?'<p class="payment-instructions">'+textHtml(content.payment_instructions)+'</p>':'')+'</section>');
     }
     if(content.booking_instructions)cards.push('<section class="card side-card public-content-card"><h3>معلومات قبل تأكيد الحجز</h3><p>'+textHtml(content.booking_instructions)+'</p></section>');
     var articleHtml=articles.length?articles.map(function(a){return '<article class="public-article"><h4>'+escapeHtml(a.title)+'</h4><p>'+textHtml(a.body)+'</p></article>'}).join(''):'<p class="public-empty-articles">لا توجد مقالات طبية حالياً</p>';
