@@ -500,6 +500,51 @@
 }
 </style>
 
+
+<style id="medica-mobile-overflow-fix-v5">
+/* Keep the staff workspace anchored to the phone viewport.
+   The earlier clip-only rule did not prevent all browsers from horizontally scrolling
+   the document when a nested flex/grid child exceeded the viewport. */
+@media screen and (max-width: 760px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    overscroll-behavior-x: none;
+  }
+  body { margin-inline: 0 !important; }
+  .app {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: 0 !important;
+  }
+  .main, .premium-main {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+  .page, .page > *, .main > *, .premium-main > * {
+    box-sizing: border-box;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .split, .settings-grid, .dashboard-workgrid, .finance-service-grid,
+  .patient-grid, .form-grid, .toolbar, .panel-head {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .table-wrap, .report-table-wrap, .horizontal-scroll {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+</style>
+
 </head>
 <body>
   <section id="authView" class="center-shell login-shell">
