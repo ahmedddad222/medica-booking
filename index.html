@@ -506,7 +506,90 @@ dialog.modal{border-radius:26px;background:#fbfdfb}
 }
 
 .policy-heading{margin:17px 0 0;color:#17494a;font-size:12px;font-weight:900}.policy-note{margin-top:8px!important}
-</style></head><body>
+</style>
+<style id="medica-booking-mobile-modal-fix-v1">
+/* Final responsive overrides: these come after the visual theme so mobile rules win. */
+@media screen and (max-width: 760px) {
+  html, body { width:100%; min-width:320px; max-width:100%; overflow-x:hidden; }
+  .page { width:calc(100% - 24px) !important; max-width:100% !important; margin-inline:auto !important; }
+  .topbar { gap:10px; min-width:0; }
+  .topbar > *, .topbar-right, .brand { min-width:0; }
+  .top-status { max-width:52vw; white-space:normal; line-height:1.4; }
+  .hero { width:100%; min-width:0; padding-inline:12px !important; }
+  .hero-copy, .hero-visual { width:100%; min-width:0; max-width:100%; }
+  .doctor-title { overflow-wrap:anywhere; }
+  .booking-area { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:22px !important; width:100%; min-width:0; padding:30px 0 42px !important; }
+  .booking-main, .booking-side, .booking-step, .calendar-wrap, .slots-wrap { min-width:0; max-width:100%; }
+  .booking-side { display:block !important; width:100%; }
+  .calendar-head { min-width:0; gap:8px; }
+  .month-title { min-width:0; font-size:13px; }
+  .calendar-weekdays, .calendar-grid { grid-template-columns:repeat(7,minmax(0,1fr)) !important; gap:3px !important; }
+  .calendar-day { min-width:0; width:100%; }
+  .time-options, .slots-grid, .patient-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .time-option { min-width:0 !important; width:100%; }
+  .form-grid, .patient-form-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .field, .field input, .field select, .field textarea { min-width:0; max-width:100%; }
+  .articles-section, .article-list { min-width:0; max-width:100%; }
+  .article-list { grid-template-columns:minmax(0,1fr) !important; }
+  dialog.modal {
+    position:fixed !important;
+    inset:0 !important;
+    width:calc(100vw - 24px) !important;
+    max-width:560px !important;
+    max-height:calc(100dvh - 24px) !important;
+    height:auto;
+    margin:auto !important;
+    padding:0 !important;
+    border:0;
+    border-radius:20px !important;
+    overflow:hidden !important;
+    box-sizing:border-box;
+  }
+  .dialog-content {
+    width:100%;
+    max-height:calc(100dvh - 24px) !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    padding:18px !important;
+    box-sizing:border-box;
+    -webkit-overflow-scrolling:touch;
+  }
+  .dialog-top {
+    position:relative;
+    align-items:flex-start;
+    padding-inline-end:46px;
+    gap:10px;
+  }
+  .dialog-top > :first-child { min-width:0; }
+  .dialog-top h2 { font-size:19px !important; overflow-wrap:anywhere; }
+  .dialog-close {
+    position:absolute !important;
+    top:0 !important;
+    inset-inline-end:0 !important;
+    z-index:5;
+    width:40px !important;
+    height:40px !important;
+    min-width:40px;
+    flex:0 0 40px;
+    display:grid !important;
+    place-items:center;
+    border-radius:12px !important;
+    background:#f7faf9 !important;
+    color:#234b4b !important;
+    box-shadow:0 2px 8px rgba(16,59,61,.08);
+    cursor:pointer;
+  }
+  .dialog-close svg { width:19px; height:19px; stroke:currentColor; stroke-width:2; }
+  .article-dialog-body { font-size:13px !important; line-height:1.95 !important; overflow-wrap:anywhere; }
+}
+@media screen and (max-width:390px) {
+  .page { width:calc(100% - 18px) !important; }
+  .dialog-content { padding:15px !important; }
+  .top-status { max-width:46vw; }
+}
+</style>
+
+</head><body>
 <div class="page"><header class="topbar"><a class="brand" href="/" aria-label="MEDICA"><span class="brand-mark">M</span><span>MEDICA<small>CLINIC BOOKING</small></span></a><div class="topbar-right"><span id="topAvailability" class="top-status"><i></i> الحجز الإلكتروني</span><div id="bookingLangSlot" class="lang-slot" data-medica-no-i18n="true"></div></div></header>
 <main id="page">
 <section class="hero"><div class="hero-visual"><figure class="doctor-photo"><img id="clinicLogo" alt="صورة البروفيسور رمضاني" hidden><span id="logoFallback" class="photo-fallback">MEDICA</span><figcaption class="hero-caption"><div><strong id="photoCaption">البروفيسور رمضاني</strong><span>اختصاصي العظام والمفاصل والعمود الفقري</span></div><span class="hero-caption-mark">✦</span></figcaption></figure></div>
