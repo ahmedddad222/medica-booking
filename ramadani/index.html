@@ -276,6 +276,55 @@ html,body{background:#f4f7f8;color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+/* MEDICA specialist clinic visual system */
+:root{--n:#102b43;--b:#167c83;--ink:#18334a;--paper:#f4f7f9;--line:#e1e9ed;--shadow:0 24px 70px #102b4317}
+body{background:radial-gradient(ellipse at 88% 3%,#e7f0f3 0,transparent 32%),#f5f8fa}
+.page{width:min(1320px,calc(100% - 64px))}
+.topbar{height:82px;border-bottom-color:#dce6eb}
+.brand-mark{background:linear-gradient(145deg,#123b53,#167c83);box-shadow:0 8px 18px #123b532b}
+.hero{grid-template-columns:minmax(390px,.92fr) minmax(0,1.08fr);gap:clamp(40px,6vw,88px);min-height:590px;padding:55px 0 58px}
+.hero:before{right:-270px;top:-290px;border-color:#d9e6e9;box-shadow:0 0 0 55px #e5eff077,0 0 0 110px #e5eff044}
+.hero-visual{height:500px}
+.doctor-photo{border-radius:32px;background:#dce8ed;box-shadow:0 30px 70px #14364b30}
+.doctor-photo img{object-position:center 20%;filter:saturate(.92)}
+.hero-caption{background:linear-gradient(110deg,#0c263be8,#174c58df);border:1px solid #ffffff30}
+.hero-kicker{padding:9px 14px;border-radius:30px;background:#e5f1f1;color:#176c73;margin-bottom:20px}
+.hero-kicker:before{display:none}
+.clinic-title{font-size:14px;color:#6c8393}
+.doctor-title{font-size:clamp(42px,4.6vw,66px);letter-spacing:-1.7px;line-height:1.2}
+.doctor-specialty{max-width:650px;font-size:18px;line-height:1.95;color:#456174}
+.doctor-credential{border-right-color:#c7a25b;color:#71582a;background:#fbf8f0;border-radius:0 12px 12px 0;padding:11px 15px}
+.bio-note{font-size:13px;color:#718694}
+.hero-actions{gap:10px;margin-top:28px}
+.hero-link{min-height:50px;border-radius:14px;padding:0 20px;font-size:12px}
+.hero-link.primary,.hero-link.booking-hero-cta{background:linear-gradient(120deg,#123b53,#167c83);border-color:transparent;box-shadow:0 12px 26px #167c8330}
+.hero-link.booking-hero-cta{order:-2}
+.quickfacts{padding:22px 0;border-color:#dce7eb}
+.quickfact span{font-size:11px}.quickfact strong{font-size:13px}
+.booking-area{grid-template-columns:minmax(0,1fr) 300px;gap:34px;padding:62px 0 72px}
+.booking-main{padding:42px 46px 34px;border:1px solid #e2ebee;border-radius:28px;background:#fff;box-shadow:0 22px 65px #123b530d}
+.section-title{font-size:37px}.section-intro{font-size:13px}
+.booking-step{padding:26px 0 30px;margin:0;border-bottom:1px solid #edf1f3}
+.step-heading h3{font-size:19px}.step-heading p{font-size:11px}
+.calendar-day{min-height:76px;border:1px solid transparent;border-radius:15px}
+.calendar-day:hover:not(:disabled){background:#eff7f6;border-color:#d7e9e6}
+.calendar-day.selected{background:#14394b;box-shadow:0 9px 22px #14394b28}
+.time-option{min-width:100px;min-height:48px;border-radius:13px}
+.time-option.selected{background:#147c83;border-color:#147c83}
+.field input,.field select,.field textarea{background:#fbfcfc;border-color:#dfe8eb;border-radius:13px}
+.primary-action{background:linear-gradient(120deg,#123b53,#167c83);box-shadow:0 12px 24px #167c8328}
+.primary-action:hover:not(:disabled){background:#105f68}
+.booking-side{padding:27px 24px;border:1px solid #e2ebee;border-radius:24px;background:#fff;box-shadow:0 18px 48px #123b530b}
+.side-label{color:#167c83}
+.article-link{padding:20px 18px;border:1px solid #e5ecef;border-radius:16px;margin-bottom:12px;background:#fff}
+.payment-heading{background:#f2f7f7;border:1px solid #e0ebea}
+.payment-icon.mastercard-mark{position:relative;display:block;background:#fff;overflow:hidden}
+.mastercard-mark span,.mastercard-mark i{position:absolute;top:15px;width:29px;height:29px;border-radius:50%;display:block}
+.mastercard-mark span{right:10px;background:#eb001b}
+.mastercard-mark i{left:10px;background:#f79e1b;mix-blend-mode:multiply}
+@media(max-width:980px){.page{width:min(calc(100% - 38px),820px)}.hero{grid-template-columns:1fr 1fr;gap:28px;min-height:unset}.hero-visual{height:450px}.booking-area{grid-template-columns:1fr;gap:20px}.booking-side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.booking-side>.side-label,.booking-side>.side-doctor,.booking-side>.side-specialty,.booking-side>.side-divider{grid-column:1/-1}}
+@media(max-width:680px){.page{width:calc(100% - 28px)}.topbar{height:68px}.hero{display:flex;flex-direction:column;gap:21px;padding:20px 0 28px}.hero-visual{height:auto;aspect-ratio:.96;min-height:330px;max-height:450px}.hero-copy{padding:0 3px}.doctor-title{font-size:clamp(35px,9vw,46px)}.doctor-specialty{font-size:14px}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-link.booking-hero-cta{grid-column:1/-1;order:-2}.quickfacts{grid-template-columns:1fr}.quickfact,.quickfact:first-child{padding:12px 3px;border-left:0;border-bottom:1px solid #e8eef0}.quickfact:last-child{border-bottom:0}.booking-area{padding:30px 0 42px;gap:16px}.booking-main{padding:24px 17px 20px;border-radius:22px}.section-title{font-size:29px}.calendar-day{min-height:51px}.time-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.time-option{min-width:0;min-height:43px;padding:0 5px;font-size:10px}.patient-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.booking-side{display:block;padding:22px 18px}.payment-icon.mastercard-mark{width:58px;height:58px;flex-basis:58px}}
+
 </style></head><body>
 <div class="page"><header class="topbar"><a class="brand" href="/" aria-label="MEDICA"><span class="brand-mark">M</span><span>MEDICA<small>CLINIC BOOKING</small></span></a><div class="topbar-right"><span id="topAvailability" class="top-status"><i></i> الحجز الإلكتروني</span><div id="bookingLangSlot" class="lang-slot" data-medica-no-i18n="true"></div></div></header>
 <main id="page">
@@ -283,10 +332,10 @@ html,body{background:#f4f7f8;color:var(--ink)}
 <div class="hero-copy"><span class="hero-kicker">رعاية طبية متخصصة</span><p id="clinicName" class="clinic-title">العيادة التخصصية</p><h1 id="doctorName" class="doctor-title">البروفيسور الإيراني رمضاني</h1>
 <p id="specialty" class="doctor-specialty">اختصاصي علاج وجراحة العظام والمفاصل والعمود الفقري والحقن العلاجية.</p>
 <div id="doctorCredential" class="doctor-credential"><i class="credential-dot"></i><span>الحاصل على المركز الأول في البورد التخصصي في طهران</span></div><p id="professionalBio" class="bio-note" hidden></p>
-<div class="hero-actions"><a id="mapsHeroBtn" class="hero-link primary" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>موقع العيادة</a><a id="phoneHeroBtn" class="hero-link" hidden><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.62a2 2 0 0 1-.45 2.11L9 10.7a16 16 0 0 0 4.3 4.3l1.25-1.25a2 2 0 0 1 2.11-.45c.84.29 1.72.5 2.62.62A2 2 0 0 1 22 16.92Z"/></svg>اتصال بالعيادة</a></div>
+<div class="hero-actions"><a class="hero-link primary booking-hero-cta" href="#bookingArea">اختر الوقت وأكمل الحجز <span aria-hidden="true">←</span></a><a id="mapsHeroBtn" class="hero-link primary" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>موقع العيادة</a><a id="phoneHeroBtn" class="hero-link" hidden><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.62a2 2 0 0 1-.45 2.11L9 10.7a16 16 0 0 0 4.3 4.3l1.25-1.25a2 2 0 0 1 2.11-.45c.84.29 1.72.5 2.62.62A2 2 0 0 1 22 16.92Z"/></svg>اتصال بالعيادة</a></div>
 </div></section>
 <section class="quickfacts"><div class="quickfact"><span>الاختصاص</span><strong id="factSpecialty">علاج وجراحة العظام والمفاصل</strong></div><div class="quickfact"><span>طريقة الحجز</span><strong>اختيار الموعد إلكترونياً</strong></div><div class="quickfact"><span>تأكيد الموعد</span><strong>يصل طلبك للسكرتيرة داخل MEDICA</strong></div></section>
-<section class="booking-area"><div class="booking-main"><span class="overline">APPOINTMENT</span><h2 class="section-title">احجز موعدك</h2><p class="section-intro">اختر اليوم والوقت المناسبين، ثم أدخل معلومات المريض لمراجعة تفاصيل الحجز والدفع قبل الإرسال.</p>
+<section id="bookingArea" class="booking-area"><div class="booking-main"><span class="overline">APPOINTMENT</span><h2 class="section-title">احجز موعدك</h2><p class="section-intro">اختر اليوم والوقت المناسبين، ثم أدخل معلومات المريض لمراجعة تفاصيل الحجز والدفع قبل الإرسال.</p>
 <div class="progress"><div class="progress-step active"><b>١</b> اختيار الموعد</div><div class="progress-step"><b>٢</b> بيانات المريض</div><div class="progress-step"><b>٣</b> التأكيد</div></div>
 <section class="booking-step"><div class="step-heading"><h3>اختيار يوم الزيارة</h3><p>الأيام الظاهرة هي أيام استقبال العيادة فقط.</p></div>
 <div class="calendar-head"><strong id="monthTitle" class="month-title">—</strong><div class="month-arrows"><button id="prevMonth" class="month-arrow" type="button" aria-label="الشهر السابق"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button id="nextMonth" class="month-arrow" type="button" aria-label="الشهر التالي"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
@@ -309,19 +358,19 @@ html,body{background:#f4f7f8;color:var(--ink)}
 <footer class="footer"><span>© MEDICA · الحجز الإلكتروني للعيادات</span><strong>رعاية منظمة تبدأ من موعدك</strong></footer>
 </main></div>
 
-<dialog id="reviewDialog" class="modal" aria-labelledby="reviewTitle"><div class="dialog-content"><div class="dialog-top"><div><span class="dialog-eyebrow">FINAL REVIEW</span><h2 id="reviewTitle">مراجعة الحجز والدفع</h2><p>تأكد من الموعد والبيانات، ثم أكمل التحويل عبر SuperQi قبل إرسال الطلب.</p></div><button class="dialog-close" type="button" data-close="reviewDialog" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<dialog id="reviewDialog" class="modal" aria-labelledby="reviewTitle"><div class="dialog-content"><div class="dialog-top"><div><span class="dialog-eyebrow">FINAL REVIEW</span><h2 id="reviewTitle">مراجعة الحجز والدفع</h2><p>تأكد من الموعد والبيانات، ثم أكمل التحويل عبر بطاقة ماستر كارد قبل إرسال الطلب.</p></div><button class="dialog-close" type="button" data-close="reviewDialog" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 <div class="review-summary"><div><span>المريض</span><strong id="reviewPatient">—</strong></div><div><span>رقم الهاتف</span><strong id="reviewPhone">—</strong></div><div><span>يوم الزيارة</span><strong id="reviewDate">—</strong></div><div><span>وقت الحضور</span><strong id="reviewTime">—</strong></div></div>
-<div class="payment-heading"><div id="paymentIcon" class="payment-icon">QI</div><div><small>طريقة الدفع المعتمدة</small><strong id="paymentMethod">SuperQi</strong></div></div>
+<div class="payment-heading"><div id="paymentIcon" class="payment-icon mastercard-mark" aria-label="Mastercard"><span></span><i></i></div><div><small>طريقة الدفع المعتمدة</small><strong id="paymentMethod">بطاقة ماستر كارد</strong></div></div>
 <div class="payment-detail"><span>رقم / معرّف الاستلام</span><strong id="paymentAccount" class="ltr">910110249273</strong><button id="copyPaymentAccount" type="button" class="copy-number">نسخ الرقم</button></div>
 <div class="payment-detail"><span>اسم المستفيدة</span><strong id="paymentAccountName">ابتسام فلاح — مرافقة البروفيسور</strong></div>
-<p id="paymentInstructions" class="payment-note">حوّل عبر تطبيق SuperQi إلى البيانات أعلاه.</p><div id="bookingPolicy" class="policy-note">لا يمكن إلغاء الحجز بعد تثبيته. مدة الانتظار المتوقعة من ١٠ إلى ٦٠ دقيقة بحسب سير المعاينات.</div>
-<label class="payment-agree"><input id="paymentDone" type="checkbox"><span>أؤكد أنني أتممت التحويل عبر SuperQi، وسأرسل صورة تأكيد التحويل عبر واتساب بعد إرسال الطلب.</span></label>
+<p id="paymentInstructions" class="payment-note">يرجى تسديد مبلغ الحجز عبر بطاقة ماستر كارد إلى رقم الاستلام الموضح أعلاه.</p><div id="bookingPolicy" class="policy-note">لا يمكن إلغاء الحجز بعد تثبيته. مدة الانتظار المتوقعة من ١٠ إلى ٦٠ دقيقة بحسب سير المعاينات.</div>
+<label class="payment-agree"><input id="paymentDone" type="checkbox"><span>أؤكد أنني أتممت التحويل عبر بطاقة ماستر كارد، وسأرسل صورة تأكيد التحويل عبر واتساب بعد إرسال الطلب.</span></label>
 <div id="confirmNotice" class="notice" role="status" aria-live="polite"></div><div class="dialog-actions"><button id="confirmBookingBtn" class="primary-action" type="button" disabled>تأكيد الحجز وإرساله للعيادة</button><button class="dialog-secondary" type="button" data-close="reviewDialog">رجوع للتعديل</button></div>
 </div></dialog>
 <dialog id="successDialog" class="modal" aria-labelledby="successTitle"><div class="dialog-content"><div class="success-center"><div class="success-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div><span class="dialog-eyebrow">REQUEST RECEIVED</span><h2 id="successTitle">وصل طلب حجزك للعيادة</h2>
-<p>تم حفظ الطلب في نظام MEDICA، وسيظهر للسكرتيرة لمراجعته وتأكيد الموعد. الخطوة المتبقية إرسال تفاصيل الحجز وصورة إيصال SuperQi عبر واتساب.</p><div id="successSummary" class="receipt-status">طلب الحجز بانتظار مراجعة السكرتيرة.</div>
+<p>تم حفظ الطلب في نظام MEDICA، وسيظهر للسكرتيرة لمراجعته وتأكيد الموعد. الخطوة المتبقية إرسال تفاصيل الحجز وصورة إيصال التحويل عبر واتساب.</p><div id="successSummary" class="receipt-status">طلب الحجز بانتظار مراجعة السكرتيرة.</div>
 <a id="successWhatsApp" class="whatsapp-action" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 8.5c.3 2.8 2.2 4.7 5 5l1-1.2 2 .9c-.1 1-.8 1.6-1.8 1.6-3.8-.2-7-3.4-7.2-7.2 0-1 .6-1.7 1.6-1.8l.9 2-1.5.7Z"/></svg>إرسال التفاصيل وصورة التحويل عبر واتساب</a>
 <p class="success-footnote">بعد فتح واتساب، أرفق لقطة شاشة إيصال التحويل يدوياً ثم اضغط إرسال.</p><button id="newBookingBtn" class="dialog-secondary" type="button" style="margin-top:15px">إغلاق</button></div></div></dialog>
 <dialog id="articleDialog" class="modal" aria-labelledby="articleDialogTitle"><div class="dialog-content"><div class="dialog-top"><div><span class="dialog-eyebrow">MEDICAL ARTICLE</span><h2 id="articleDialogTitle">—</h2></div><button class="dialog-close" type="button" data-close="articleDialog" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div id="articleDialogBody" class="article-dialog-body"></div></div></dialog>
-<script src="/booking.js?v=20261209-premium-redesign"></script><script src="/i18n.js?v=20261021-1"></script>
+<script src="/booking.js?v=20261209-ramadani-pro-v2"></script><script src="/i18n.js?v=20261021-1"></script>
 </body></html>
