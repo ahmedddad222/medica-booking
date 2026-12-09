@@ -143,10 +143,63 @@ async function confirm(){
  }catch(e){msg('confirmNotice',e.message||'تعذر إرسال الطلب.','bad');}
  finally{S.busy=false;$('confirmBookingBtn').textContent='تأكيد الحجز وإرساله للعيادة';$('confirmBookingBtn').disabled=!$('paymentDone').checked;}
 }
+
+function startMedicaBookingTour(){
+ const key='medica-booking-tour-v1:'+slug;
+ try{if(localStorage.getItem(key)==='done')return;}catch(e){}
+ const steps=[
+  {target:'.calendar-head',title:'١. اختر يوم الزيارة',body:'اختَر يوماً من التقويم. الأيام الظاهرة هي أيام استقبال العيادة فقط، وتكدر تنتقل بين الأشهر من الأسهم.'},
+  {target:'#slotsWrap',title:'٢. اختَر وقت الحضور',body:'الأوقات المتاحة تگدر تختارها. الوقت المكتوب عليه «قيد مراجعة السكرتير» محجوز مؤقتاً، و«محجوز» يعني تم تأكيده. هذي الأوقات ما تگدر تختارها.'},
+  {target:'.patient-grid',title:'٣. أدخل معلومات المريض',body:'اكتب الاسم ورقم الهاتف والعمر والجنس. الملاحظة اختيارية، وتساعد العيادة تعرف أي تفاصيل إضافية.'},
+  {target:'#reviewBtn',title:'٤. راجع وأرسل الطلب',body:'بعد المتابعة راجع الموعد وتعليمات الدفع. إرسال الطلب ما يعني تأكيد الموعد نهائياً؛ يبقى بانتظار موافقة السكرتيرة. وبعدها أرسل إيصال التحويل عبر واتساب.'}
+ ];
+ const layer=document.createElement('div');
+ layer.className='medica-tour-layer';
+ layer.id='medicaBookingTour';
+ layer.setAttribute('role','dialog');
+ layer.setAttribute('aria-modal','true');
+ layer.setAttribute('aria-labelledby','medicaTourTitle');
+ layer.innerHTML='<div class="medica-tour-backdrop"></div><section class="medica-tour-card"><div class="medica-tour-top"><span id="medicaTourCount"></span><button type="button" id="medicaTourClose" aria-label="تخطي الجولة">×</button></div><h3 id="medicaTourTitle"></h3><p id="medicaTourBody"></p><div class="medica-tour-progress" id="medicaTourProgress"></div><div class="medica-tour-actions"><button type="button" id="medicaTourSkip">تخطي الجولة</button><div><button type="button" id="medicaTourPrev">السابق</button><button type="button" id="medicaTourNext" class="primary">التالي</button></div></div></section>';
+ document.body.appendChild(layer);
+ let index=0,current=null;
+ const count=layer.querySelector('#medicaTourCount');
+ const title=layer.querySelector('#medicaTourTitle');
+ const body=layer.querySelector('#medicaTourBody');
+ const progress=layer.querySelector('#medicaTourProgress');
+ const prev=layer.querySelector('#medicaTourPrev');
+ const next=layer.querySelector('#medicaTourNext');
+ function finish(){
+  if(current)current.classList.remove('medica-tour-focus');
+  try{localStorage.setItem(key,'done');}catch(e){}
+  layer.remove();
+ }
+ function showStep(){
+  if(current)current.classList.remove('medica-tour-focus');
+  const step=steps[index];
+  current=document.querySelector(step.target);
+  count.textContent='دليل الحجز · '+(index+1)+' من '+steps.length;
+  title.textContent=step.title;
+  body.textContent=step.body;
+  progress.innerHTML=steps.map((x,i)=>'<span class="'+(i===index?'active':i<index?'done':'')+'"></span>').join('');
+  prev.disabled=index===0;
+  prev.style.visibility=index===0?'hidden':'visible';
+  next.textContent=index===steps.length-1?'فهمت، ابدأ الحجز':'التالي';
+  if(current){
+   current.classList.add('medica-tour-focus');
+   current.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
+  }
+ }
+ layer.querySelector('#medicaTourClose').addEventListener('click',finish);
+ layer.querySelector('#medicaTourSkip').addEventListener('click',finish);
+ prev.addEventListener('click',()=>{if(index>0){index--;showStep();}});
+ next.addEventListener('click',()=>{if(index<steps.length-1){index++;showStep();}else finish();});
+ showStep();
+}
 async function init(){
  if(!slug){$('page').innerHTML='<p>رابط الحجز غير مكتمل.</p>';return;}
  try{const [r]=await Promise.all([fetch(api()+'?api=context',{cache:'no-store'}),loadContent()]);const ctx=await r.json();if(!r.ok)throw new Error(ctx.error||'صفحة الحجز غير متاحة');
  S.ctx=ctx;applyClinic(ctx);await loadContent();setupCalendar();
+ setTimeout(startMedicaBookingTour,650);
  }catch(e){$('page').innerHTML='<p style="padding:60px;text-align:center;color:#a43c48">تعذر فتح صفحة الحجز: '+esc(e.message)+'</p>';}
 }
 $('prevMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>0){S.month=S.months[i-1];S.date='';S.time='';$('selectedDateText').textContent='اختر يوماً متاحاً';$('slotsWrap').innerHTML='<p class="time-empty">اختر يوماً متاحاً لعرض الأوقات.</p>';renderCalendar();refreshCalendarAvailability();validate();}});
