@@ -86,8 +86,8 @@ function openReview(){
  validate();if($('reviewBtn').disabled){notice('notice','أكمل اختيار الموعد وبيانات المريض أولاً.','bad');return;}
  const c=S.content;$('reviewPatient').textContent=$('name').value.trim();$('reviewPhone').textContent=$('phone').value.trim();$('reviewDate').textContent=date(S.date);$('reviewTime').textContent=time(S.time);
  $('paymentMethod').textContent='بطاقة ماستر كارد';$('paymentAccount').textContent=c.payment_account||'بيانات الاستلام غير متوفرة';$('paymentAccountName').textContent=c.payment_account_name||'—';
- $('paymentInstructions').textContent=c.payment_instructions||'حوّل عبر تطبيق SuperQi إلى بيانات الاستلام أعلاه، ثم أرسل لقطة شاشة الإيصال للعيادة عبر واتساب.';
- $('bookingPolicy').textContent=c.booking_instructions||'لا يمكن إلغاء الحجز بعد تثبيته. مدة الانتظار المتوقعة من ١٠ إلى ٦٠ دقيقة بحسب سير المعاينات.';
+ $('paymentInstructions').textContent='يرجى تسديد مبلغ الحجز عبر بطاقة ماستر كارد إلى رقم الاستلام الموضح أعلاه، ثم إرسال صورة الإيصال عبر واتساب.';
+ $('bookingPolicy').textContent='لا يمكن إلغاء الحجز بعد تثبيته. مدة الانتظار المتوقعة من ١٠ إلى ٦٠ دقيقة، بحسب سير المعاينات.';
  const icon=$('paymentIcon');icon.className='payment-icon mastercard-mark';icon.setAttribute('aria-label','Mastercard');icon.innerHTML='<span></span><i></i>';
  $('paymentDone').checked=false;$('confirmBookingBtn').disabled=true;notice('confirmNotice','','');$('reviewDialog').showModal();
 }
