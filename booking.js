@@ -30,8 +30,9 @@ async function loadContent(){
  }catch(e){}
 }
 function articles(){
- const box=$('articleList');if(!S.articles.length){$('articlesSection').hidden=true;return;}
- $('articlesSection').hidden=false;box.innerHTML=S.articles.map((a,i)=>'<button type="button" class="article-link" data-article="'+i+'"><span><small>مقال طبي · '+String(i+1).padStart(2,'0')+'</small><strong>'+esc(a.title)+'</strong></span><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>').join('');
+ const box=$('articleList');if(!box)return;$('articlesSection').hidden=false;
+ if(!S.articles.length){box.innerHTML='<div class="no-articles">لا توجد مقالات منشورة حالياً. تابع صفحة العيادة للاطلاع على الإرشادات الطبية الجديدة.</div>';return;}
+ box.innerHTML=S.articles.map((a,i)=>'<button type="button" class="article-link" data-article="'+i+'"><span><small>مقال طبي · '+String(i+1).padStart(2,'0')+'</small><strong>'+esc(a.title)+'</strong></span><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>').join('');
  box.querySelectorAll('[data-article]').forEach(b=>b.addEventListener('click',()=>{const a=S.articles[Number(b.dataset.article)];$('articleDialogTitle').textContent=a.title||'';$('articleDialogBody').textContent=a.body||'';$('articleDialog').showModal();}));
 }
 function openDays(){return new Set((S.ctx.booking&&S.ctx.booking.open_weekdays||[]).map(Number));}
@@ -113,7 +114,7 @@ function openReview(){
  $('paymentMethod').textContent=c.payment_method||'بطاقة ماستر كارد';$('paymentAccount').textContent=c.payment_account||'بيانات الاستلام غير متوفرة';$('paymentAccountName').textContent=c.payment_account_name||'—';
  $('paymentInstructions').textContent=c.payment_instructions||'يرجى تسديد مبلغ الحجز عبر بطاقة ماستر كارد إلى رقم الاستلام الموضح أعلاه، ثم إرسال صورة الإيصال عبر واتساب.';
  $('bookingPolicy').textContent=c.booking_instructions||'لا يمكن إلغاء الحجز بعد تثبيته. مدة الانتظار المتوقعة من ١٠ إلى ٦٠ دقيقة، بحسب سير المعاينات.';
- const icon=$('paymentIcon');icon.className='payment-icon mastercard-mark';icon.setAttribute('aria-label','Mastercard');icon.innerHTML='<span></span><i></i>';
+ const icon=$('paymentIcon');icon.className='payment-icon'+(S.content.payment_icon_url?' custom-payment-icon':' mastercard-mark');icon.setAttribute('aria-label','أيقونة وسيلة الدفع');icon.innerHTML=S.content.payment_icon_url?'<img src="'+esc(S.content.payment_icon_url)+'" alt="أيقونة وسيلة الدفع">':'<span></span><i></i>';
  $('paymentDone').checked=false;$('confirmBookingBtn').disabled=true;msg('confirmNotice','','');$('reviewDialog').showModal();
 }
 function waMessage(id){
