@@ -46,14 +46,15 @@ function renderCalendar(){
  const i=S.months.indexOf(S.month);$('prevMonth').disabled=i<=0;$('nextMonth').disabled=i===S.months.length-1;
  if(!candidates.length){$('calendarGrid').innerHTML='<div class="time-empty">لا توجد أيام دوام ضمن فترة الحجز الحالية.</div>';return;}
  if(!available.length){
-  const pending=candidates.some(k=>S.dayAvailability[k]===undefined);
-  $('calendarGrid').innerHTML='<div class="time-empty">'+(pending?'جارٍ التحقق من الأيام والمواعيد المتاحة...':'لا توجد أيام متاحة للحجز في هذا الشهر.')+'</div>';return;
+  const pending=candidates.some(k=>S.dayAvailability[k]===undefined),failed=candidates.some(k=>S.dayAvailability[k]===null);
+  $('calendarGrid').innerHTML='<div class="time-empty">'+(pending?'جارٍ التحقق من الأيام والمواعيد المتاحة...':failed?'تعذر التحقق من التوفر. <button id="retryAvailableDays" type="button" class="dialog-secondary">إعادة المحاولة</button>':'لا توجد أيام متاحة للحجز في هذا الشهر.')+'</div>';
+  $('retryAvailableDays')?.addEventListener('click',()=>{candidates.forEach(k=>{if(S.dayAvailability[k]===null)delete S.dayAvailability[k]});refreshCalendarAvailability()});return;
  }
  $('calendarGrid').innerHTML=available.map(k=>{const dt=parse(k),sel=k===S.date;return '<button type="button" class="calendar-day available'+(sel?' selected':'')+'" data-date="'+k+'"><strong>'+dt.getDate()+'</strong><small>'+shortDays[dt.getDay()]+'</small></button>';}).join('');
  $('calendarGrid').querySelectorAll('[data-date]').forEach(b=>b.addEventListener('click',()=>selectDate(b.dataset.date)));
 }
 async function refreshCalendarAvailability(){
- const candidates=dateList(S.month),todo=candidates.filter(k=>S.dayAvailability[k]===undefined);
+ const candidates=dateList(S.month),todo=candidates.filter(k=>S.dayAvailability[k]===undefined||S.dayAvailability[k]===null);
  renderCalendar();let cursor=0;
  const workers=Array.from({length:Math.min(4,todo.length)},async()=>{
   while(cursor<todo.length){
