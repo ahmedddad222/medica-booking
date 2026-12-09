@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const BASE='https://kpnlechlpdpoivrafehl.supabase.co', API=BASE+'/functions/v1/booking-content';
-  const KEY='sb-kpnlechlpdpoivrafehl-auth-token', PUB='sb_publishable_oeM2jjHRBJuejkd34nY4-A_G8s_GwYbQ';
+  const KEY='sb-kpnlechlpdpoivrafehl-auth-token', PUB='sb_publishable_oeM2jjHRBJuejkd34nY4-A_G8s_GwYb';
   const $=id=>document.getElementById(id);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let activeSlug='',articles=[],iconUrl='';
