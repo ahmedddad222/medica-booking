@@ -129,11 +129,16 @@
     if(content.payment_method||content.payment_account||content.payment_instructions){
       var method=String(content.payment_method||'SuperQi').trim();
       var paymentLabel=/super\s*qi|سوبر\s*كي/i.test(method)?'QI':'PAY';
+      var clinicWhatsapp=String(state.ctx&&state.ctx.clinic&&state.ctx.clinic.whatsapp_number||'').replace(/\D/g,'');
+      var paymentContact=clinicWhatsapp&&/super\s*qi|سوبر\s*كي/i.test(method)
+        ?'<a class="payment-whatsapp" href="https://wa.me/'+clinicWhatsapp+'?text='+encodeURIComponent('السلام عليكم، أحتاج بيانات الاستلام عبر SuperQi لإكمال حجز الموعد.')+'" target="_blank" rel="noopener noreferrer">طلب بيانات الدفع عبر واتساب</a>'
+        :'';
       cards.push('<section class="card side-card public-content-card payment-card"><h3>الدفع الإلكتروني</h3>'+
         '<div class="payment-top"><span class="payment-mark">'+paymentLabel+'</span><div class="payment-heading"><span>وسيلة الدفع المعتمدة</span><strong>'+escapeHtml(method)+'</strong></div><span class="payment-secure">دفع إلكتروني</span></div>'+
         (content.payment_account?'<div class="public-info-row"><span>معرّف الاستلام</span><strong dir="ltr">'+escapeHtml(content.payment_account)+'</strong></div>':'')+
         (content.payment_account_name?'<div class="public-info-row"><span>اسم المستفيد</span><strong>'+escapeHtml(content.payment_account_name)+'</strong></div>':'')+
-        (content.payment_instructions?'<p class="payment-instructions">'+textHtml(content.payment_instructions)+'</p>':'')+'</section>');
+        (content.payment_instructions?'<p class="payment-instructions">'+textHtml(content.payment_instructions)+'</p>':'')+
+        paymentContact+'</section>');
     }
     if(content.booking_instructions)cards.push('<section class="card side-card public-content-card"><h3>معلومات قبل تأكيد الحجز</h3><p>'+textHtml(content.booking_instructions)+'</p></section>');
     var articleHtml=articles.length?articles.map(function(a){return '<article class="public-article"><h4>'+escapeHtml(a.title)+'</h4><p>'+textHtml(a.body)+'</p></article>'}).join(''):'<p class="public-empty-articles">لا توجد مقالات طبية حالياً</p>';
