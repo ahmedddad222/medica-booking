@@ -121,7 +121,7 @@
   function renderPublicContent(data){
     var content=data&&data.content||{},articles=Array.isArray(data&&data.articles)?data.articles:[];
     var targets=[$('mobilePublicContent'),document.querySelector('.side')].filter(Boolean);
-    var textHtml=function(v){return escapeHtml(v).replace(/\\r?\\n/g,'<br>')};
+    var textHtml=function(v){return escapeHtml(v).replace(/\r?\n/g,'<br>')};
     var cards=[];
     if(content.professional_bio)cards.push('<section class="card side-card public-content-card"><h3>نبذة عن البروفيسور</h3><p>'+textHtml(content.professional_bio)+'</p></section>');
     if(content.payment_method||content.payment_account||content.payment_instructions){
@@ -456,7 +456,7 @@
       $('successDate').textContent=fmtDate(chosenDate);
       $('successTime').textContent=fmtTime(chosenTime);
       var clinic=state.ctx&&state.ctx.clinic||{};
-      var wa=String(clinic.whatsapp_number||'').replace(/\\D/g,'');
+      var wa=String(clinic.whatsapp_number||'').replace(/\D/g,'');
       var genderLabel=body.gender==='male'?'ذكر':'أنثى';
       var waText=[
         'السلام عليكم، أرسل تفاصيل طلب الحجز لدى البروفيسور رمضاني',
@@ -468,7 +468,7 @@
         'الوقت: '+fmtTime(chosenTime),
         body.note?'ملاحظة: '+body.note:'',
         'الحالة: طلب حجز بانتظار تأكيد السكرتيرة'
-      ].filter(Boolean).join('\\n');
+      ].filter(Boolean).join('\n');
       var waBtn=$('whatsappConfirmBtn');
       if(waBtn&&wa){waBtn.href='https://wa.me/'+wa+'?text='+encodeURIComponent(waText);waBtn.hidden=false}
       $('bookingFlow').hidden=true;
