@@ -3,7 +3,7 @@
 const BASE='https://kpnlechlpdpoivrafehl.supabase.co',BOOK=BASE+'/functions/v1/booking/',CONTENT=BASE+'/functions/v1/booking-content';
 const params=new URLSearchParams(location.search),parts=location.pathname.split('/').filter(Boolean),slug=(params.get('clinic')||parts[parts.length-1]||'').trim(),$=id=>document.getElementById(id);
 const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],shortDays=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],monthNames=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const S={ctx:null,content:{},articles:[],min:null,max:null,months:[],month:'',date:'',time:'',items:[],slots:[],busy:false,requestId:''};
+const S={ctx:null,content:{},articles:[],min:null,max:null,months:[],month:'',date:'',time:'',items:[],slots:[],dayAvailability:{},busy:false,requestId:''};
 const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),parse=s=>new Date(s+'T12:00:00'),mkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 const api=()=>BOOK+encodeURIComponent(slug),contentApi=()=>CONTENT+'?slug='+encodeURIComponent(slug);
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -37,18 +37,42 @@ function articles(){
 function openDays(){return new Set((S.ctx.booking&&S.ctx.booking.open_weekdays||[]).map(Number));}
 function setupCalendar(){
  const today=new Date();today.setHours(12,0,0,0);const max=new Date(today);max.setDate(max.getDate()+Math.min(60,Math.max(1,Number(S.ctx.booking.window_days||30))));S.min=today;S.max=max;
- let cur=new Date(today.getFullYear(),today.getMonth(),1,12),end=new Date(max.getFullYear(),max.getMonth(),1,12);S.months=[];while(cur<=end){S.months.push(mkey(cur));cur.setMonth(cur.getMonth()+1);}S.month=S.months[0];renderCalendar();chooseFirstDate();
+ let cur=new Date(today.getFullYear(),today.getMonth(),1,12),end=new Date(max.getFullYear(),max.getMonth(),1,12);S.months=[];while(cur<=end){S.months.push(mkey(cur));cur.setMonth(cur.getMonth()+1);}S.month=S.months[0];S.dayAvailability={};renderCalendar();refreshCalendarAvailability();
 }
 function dateList(k){const [y,m]=k.split('-').map(Number),open=openDays(),out=[],last=new Date(y,m,0,12).getDate();for(let d=1;d<=last;d++){const dt=new Date(y,m-1,d,12);if(dt>=S.min&&dt<=S.max&&open.has(dt.getDay()))out.push(key(dt));}return out;}
 function renderCalendar(){
- const [y,m]=S.month.split('-').map(Number),first=new Date(y,m-1,1,12).getDay(),last=new Date(y,m,0,12).getDate(),open=openDays();$('monthTitle').textContent=monthName(S.month);
+ const candidates=dateList(S.month),available=candidates.filter(k=>S.dayAvailability[k]===true);
+ $('monthTitle').textContent=monthName(S.month);
  const i=S.months.indexOf(S.month);$('prevMonth').disabled=i<=0;$('nextMonth').disabled=i===S.months.length-1;
- let out='';for(let n=0;n<first;n++)out+='<span class="calendar-empty"></span>';
- for(let d=1;d<=last;d++){const dt=new Date(y,m-1,d,12),k=key(dt),ok=dt>=S.min&&dt<=S.max&&open.has(dt.getDay()),sel=k===S.date;
- out+='<button type="button" class="calendar-day'+(ok?' available':'')+(sel?' selected':'')+'" data-date="'+k+'" '+(!ok?'disabled':'')+'><strong>'+d+'</strong><small>'+shortDays[dt.getDay()]+'</small></button>';}
- $('calendarGrid').innerHTML=out;$('calendarGrid').querySelectorAll('[data-date]:not(:disabled)').forEach(b=>b.addEventListener('click',()=>selectDate(b.dataset.date)));
+ if(!candidates.length){$('calendarGrid').innerHTML='<div class="time-empty">لا توجد أيام دوام ضمن فترة الحجز الحالية.</div>';return;}
+ if(!available.length){
+  const pending=candidates.some(k=>S.dayAvailability[k]===undefined);
+  $('calendarGrid').innerHTML='<div class="time-empty">'+(pending?'جارٍ التحقق من الأيام والمواعيد المتاحة...':'لا توجد أيام متاحة للحجز في هذا الشهر.')+'</div>';return;
+ }
+ $('calendarGrid').innerHTML=available.map(k=>{const dt=parse(k),sel=k===S.date;return '<button type="button" class="calendar-day available'+(sel?' selected':'')+'" data-date="'+k+'"><strong>'+dt.getDate()+'</strong><small>'+shortDays[dt.getDay()]+'</small></button>';}).join('');
+ $('calendarGrid').querySelectorAll('[data-date]').forEach(b=>b.addEventListener('click',()=>selectDate(b.dataset.date)));
 }
-function chooseFirstDate(){if(!openDays().size){$('calendarGrid').innerHTML='<div class="time-empty">لم تُحدد العيادة أياماً متاحة للحجز.</div>';return;}const first=S.months.flatMap(dateList)[0];if(first)selectDate(first,true);}
+async function refreshCalendarAvailability(){
+ const candidates=dateList(S.month),todo=candidates.filter(k=>S.dayAvailability[k]===undefined);
+ renderCalendar();let cursor=0;
+ const workers=Array.from({length:Math.min(4,todo.length)},async()=>{
+  while(cursor<todo.length){
+   const k=todo[cursor++];
+   try{
+    const r=await fetch(api()+'?api=slots&date='+encodeURIComponent(k),{cache:'no-store'}),d=await r.json();
+    if(!r.ok)throw new Error(d.error||'تعذر تحميل الأوقات');
+    const slots=Array.isArray(d.slots)?d.slots:(d.all_slots||[]).filter(x=>x.status==='available').map(x=>x.time);
+    S.dayAvailability[k]=slots.length>0;
+   }catch(e){S.dayAvailability[k]=null;}
+  }
+ });
+ await Promise.all(workers);renderCalendar();
+ if(!S.date||S.dayAvailability[S.date]!==true){
+  const first=dateList(S.month).find(k=>S.dayAvailability[k]===true);
+  if(first)selectDate(first,true);
+  else if(S.date&&S.dayAvailability[S.date]===false){S.date='';S.time='';$('selectedDateText').textContent='لا يوجد يوم متاح حالياً';$('slotsWrap').innerHTML='<p class="time-empty">لا توجد أوقات متاحة في هذا الشهر. جرّب الشهر التالي.</p>';$('availabilityIndicator').hidden=true;validate();}
+ }
+}
 function progress(){
  const ok=validName()&&validPhone()&&validAge()&&validGender(),steps=document.querySelectorAll('.progress-step'),has=S.date&&S.time;
  steps[0].className='progress-step'+(has?' done':' active');steps[1].className='progress-step'+(has?(ok?' done':' active'):'');steps[2].className='progress-step'+(has&&ok?' active':'');
@@ -63,8 +87,8 @@ async function getSlots(){
  if(!S.date)return;try{const r=await fetch(api()+'?api=slots&date='+encodeURIComponent(S.date),{cache:'no-store'}),d=await r.json();if(!r.ok)throw new Error(d.error||'تعذر تحميل الأوقات');
  S.items=(d.all_slots||[]).map(x=>({time:String(x.time||'').slice(0,5),status:x.status==='booked'?'booked':'available'})).filter(x=>/^\d{2}:\d{2}$/.test(x.time));
  if(!S.items.length)S.items=(d.slots||[]).map(t=>({time:String(t).slice(0,5),status:'available'}));S.slots=S.items.filter(x=>x.status==='available').map(x=>x.time);
- if(S.time&&!S.slots.includes(S.time))S.time='';availability(S.slots.length);renderTimes();validate();
- }catch(e){S.items=[];S.slots=[];$('slotsWrap').innerHTML='<p class="time-empty">'+esc(e.message||'تعذر تحميل الأوقات')+'</p>';availability(0);validate();}
+ if(S.time&&!S.slots.includes(S.time))S.time='';S.dayAvailability[S.date]=S.slots.length>0;renderCalendar();availability(S.slots.length);renderTimes();validate();
+ }catch(e){S.items=[];S.slots=[];S.dayAvailability[S.date]=null;$('slotsWrap').innerHTML='<p class="time-empty">'+esc(e.message||'تعذر تحميل الأوقات')+'</p>';$('availabilityIndicator').hidden=true;$('topAvailability').className='top-status';$('topAvailability').innerHTML='<i></i> تعذر تحديث التوفر';renderCalendar();validate();}
 }
 function renderTimes(){
  const available=S.items.filter(x=>x.status==='available');if(!available.length){$('slotsWrap').innerHTML='<p class="time-empty">'+(S.items.length?'اكتمل الحجز لهذا اليوم. اختر يوماً آخر.':'لا توجد أوقات متاحة في هذا اليوم.')+'</p>';return;}
@@ -85,9 +109,9 @@ function validate(){
 function openReview(){
  validate();if($('reviewBtn').disabled){msg('notice','أكمل اختيار الموعد وبيانات المريض أولاً.','bad');return;}
  const c=S.content;$('reviewPatient').textContent=$('name').value.trim();$('reviewPhone').textContent=$('phone').value.trim();$('reviewDate').textContent=date(S.date);$('reviewTime').textContent=time(S.time);
- $('paymentMethod').textContent='بطاقة ماستر كارد';$('paymentAccount').textContent=c.payment_account||'بيانات الاستلام غير متوفرة';$('paymentAccountName').textContent=c.payment_account_name||'—';
- $('paymentInstructions').textContent='يرجى تسديد مبلغ الحجز عبر بطاقة ماستر كارد إلى رقم الاستلام الموضح أعلاه، ثم إرسال صورة الإيصال عبر واتساب.';
- $('bookingPolicy').textContent='لا يمكن إلغاء الحجز بعد تثبيته. مدة الانتظار المتوقعة من ١٠ إلى ٦٠ دقيقة، بحسب سير المعاينات.';
+ $('paymentMethod').textContent=c.payment_method||'بطاقة ماستر كارد';$('paymentAccount').textContent=c.payment_account||'بيانات الاستلام غير متوفرة';$('paymentAccountName').textContent=c.payment_account_name||'—';
+ $('paymentInstructions').textContent=c.payment_instructions||'يرجى تسديد مبلغ الحجز عبر بطاقة ماستر كارد إلى رقم الاستلام الموضح أعلاه، ثم إرسال صورة الإيصال عبر واتساب.';
+ $('bookingPolicy').textContent=c.booking_instructions||'لا يمكن إلغاء الحجز بعد تثبيته. مدة الانتظار المتوقعة من ١٠ إلى ٦٠ دقيقة، بحسب سير المعاينات.';
  const icon=$('paymentIcon');icon.className='payment-icon mastercard-mark';icon.setAttribute('aria-label','Mastercard');icon.innerHTML='<span></span><i></i>';
  $('paymentDone').checked=false;$('confirmBookingBtn').disabled=true;msg('confirmNotice','','');$('reviewDialog').showModal();
 }
@@ -115,8 +139,8 @@ async function init(){
  S.ctx=ctx;applyClinic(ctx);await loadContent();setupCalendar();
  }catch(e){$('page').innerHTML='<p style="padding:60px;text-align:center;color:#a43c48">تعذر فتح صفحة الحجز: '+esc(e.message)+'</p>';}
 }
-$('prevMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>0){S.month=S.months[i-1];renderCalendar();}});
-$('nextMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>=0&&i<S.months.length-1){S.month=S.months[i+1];renderCalendar();}});
+$('prevMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>0){S.month=S.months[i-1];renderCalendar();refreshCalendarAvailability();}});
+$('nextMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>=0&&i<S.months.length-1){S.month=S.months[i+1];renderCalendar();refreshCalendarAvailability();}});
 $('bookingForm').addEventListener('submit',e=>{e.preventDefault();openReview();});
 ['name','phone','age'].forEach(id=>$(id).addEventListener('input',validate));$('gender').addEventListener('change',validate);
 $('paymentDone').addEventListener('change',()=>{$('confirmBookingBtn').disabled=!$('paymentDone').checked||S.busy;msg('confirmNotice','','');});
