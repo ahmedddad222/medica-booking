@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b31">
+<title>إدارة صفحة الحجز | MEDICA</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#172b32;background:#f3f7f8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 14px;background:linear-gradient(145deg,#edf4f5,#f8fafb)}
+.wrap{width:min(900px,100%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.brand{font-weight:900;color:#12343b;letter-spacing:.2px}.brand small{display:block;color:#819198;font-weight:500;margin-top:5px}
+.panel{background:#fff;border:1px solid #e2eaec;border-radius:20px;padding:22px;box-shadow:0 14px 45px #18343b0c;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:17px;margin:0 0 16px}p{color:#718087;font-size:13px;line-height:1.8}
+.field{display:grid;gap:7px;margin-bottom:13px}.field label{font-size:12px;font-weight:800;color:#52656c}
+input,textarea{width:100%;border:1px solid #dce5e8;border-radius:11px;padding:12px;font:inherit;background:#fff;color:#173039;outline:none}
+textarea{min-height:105px;resize:vertical;line-height:1.8}input:focus,textarea:focus{border-color:#0e9384;box-shadow:0 0 0 3px #0e938415}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}
+button{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer}
+.primary{background:#0e9384;color:#fff}.secondary{background:#edf4f5;color:#29454d}.danger{background:#fff0f0;color:#a43d3d}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.muted{font-size:12px;color:#839198}
+.hidden{display:none!important}.message{padding:11px 13px;border-radius:10px;font-size:13px;margin:12px 0;display:none}
+.message.show{display:block}.ok{background:#ecf9f2;color:#176b47}.err{background:#fff0f0;color:#9c3939}
+.article{border:1px solid #e5ecee;border-radius:13px;padding:13px;margin:10px 0}
+.article strong{display:block;margin-bottom:6px}.article p{white-space:pre-wrap;margin:0 0 10px}
+.article small{color:#819097}.check{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0 15px}.check input{width:auto}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:17px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">MEDICA <small>إدارة محتوى صفحة الحجز</small></div><button id="logout" class="secondary hidden">تسجيل الخروج</button></div>
+  <section id="loginPanel" class="panel">
+    <h1>تسجيل الدخول</h1><p>سجّل الدخول بحساب MEDICA المرتبط بالعيادة لإدارة معلومات الصفحة والمقالات الطبية.</p>
+    <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"></div>
+    <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password"></div>
+    <button id="login" class="primary">دخول</button><div id="loginMsg" class="message"></div>
+  </section>
+
+  <main id="editor" class="hidden">
+    <section class="panel">
+      <h1>معلومات الصفحة</h1><p>التعديلات التي تحفظها هنا تظهر مباشرة في صفحة الحجز العامة.</p>
+      <div class="field"><label for="bio">نبذة مهنية عن الأستاذ الدكتور</label><textarea id="bio" maxlength="4000" placeholder="اكتب نبذة مختصرة عن الخبرة والاختصاص..."></textarea></div>
+      <div class="grid">
+        <div class="field"><label for="paymentMethod">طريقة الدفع</label><input id="paymentMethod" maxlength="80" placeholder="مثال: ماستر كارد"></div>
+        <div class="field"><label for="paymentAccount">رقم الحساب أو البطاقة</label><input id="paymentAccount" maxlength="80" dir="ltr"></div>
+        <div class="field full"><label for="accountName">اسم صاحب الحساب</label><input id="accountName" maxlength="160"></div>
+        <div class="field full"><label for="paymentInstructions">تعليمات الدفع</label><textarea id="paymentInstructions" maxlength="2000" placeholder="خطوات الدفع وإرسال إشعار التحويل..."></textarea></div>
+        <div class="field full"><label for="bookingInstructions">تعليمات الحجز</label><textarea id="bookingInstructions" maxlength="2000" placeholder="أي تعليمات يراد إظهارها للمراجع قبل الحجز..."></textarea></div>
+      </div>
+      <button id="saveContent" class="primary">حفظ معلومات الصفحة</button><div id="contentMsg" class="message"></div>
+    </section>
+
+    <section class="panel">
+      <h2>إضافة أو تعديل مقال طبي</h2>
+      <input id="articleId" type="hidden">
+      <div class="field"><label for="articleTitle">عنوان المقال</label><input id="articleTitle" maxlength="180"></div>
+      <div class="field"><label for="articleBody">محتوى المقال</label><textarea id="articleBody" maxlength="12000" style="min-height:180px"></textarea></div>
+      <label class="check"><input id="articlePublished" type="checkbox" checked> نشر المقال في صفحة الحجز</label>
+      <div class="actions"><button id="saveArticle" class="primary">حفظ المقال</button><button id="clearArticle" class="secondary">مقال جديد</button></div>
+      <div id="articleMsg" class="message"></div>
+    </section>
+
+    <section class="panel">
+      <h2>المقالات المنشورة والمسودات</h2><div id="articleList" class="muted">جاري التحميل...</div>
+    </section>
+  </main>
+</div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.50.0';
+const SUPABASE_URL='https://kpnlechlpdpoivrafehl.supabase.co';
+const SUPABASE_KEY='sb_publishable_oeM2jjHRBJuejkd34nY4-A_G8s_GwYb';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const slug=new URLSearchParams(location.search).get('clinic')||'ramadani';
+const endpoint=SUPABASE_URL+'/functions/v1/booking-content?slug='+encodeURIComponent(slug);
+const $=id=>document.getElementById(id);
+let articles=[];
+function message(id,text,ok){const el=$(id);el.textContent=text;el.className='message show '+(ok?'ok':'err')}
+async function token(){const {data}=await supabase.auth.getSession();return data.session?.access_token||''}
+async function api(method,body){const t=await token();const r=await fetch(endpoint+(method==='GET'?'&manage=1':''),{method,headers:{'content-type':'application/json','authorization':'Bearer '+t},body:body?JSON.stringify(body):undefined,cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'تعذر تنفيذ الطلب');return j}
+function showEditor(){ $('loginPanel').classList.add('hidden');$('editor').classList.remove('hidden');$('logout').classList.remove('hidden'); }
+function showLogin(){ $('loginPanel').classList.remove('hidden');$('editor').classList.add('hidden');$('logout').classList.add('hidden'); }
+async function load(){
+  const data=await api('GET');
+  const c=data.content||{};
+  $('bio').value=c.professional_bio||'';
+  $('paymentMethod').value=c.payment_method||'';
+  $('paymentAccount').value=c.payment_account||'';
+  $('accountName').value=c.payment_account_name||'';
+  $('paymentInstructions').value=c.payment_instructions||'';
+  $('bookingInstructions').value=c.booking_instructions||'';
+  articles=data.articles||[];renderArticles();
+}
+function renderArticles(){
+  const box=$('articleList');
+  if(!articles.length){box.textContent='لا توجد مقالات بعد';return}
+  box.innerHTML='';
+  articles.forEach(a=>{
+    const item=document.createElement('div');item.className='article';
+    const title=document.createElement('strong');title.textContent=a.title;
+    const body=document.createElement('p');body.textContent=a.body;
+    const status=document.createElement('small');status.textContent=a.published?'منشور':'مسودة';
+    const actions=document.createElement('div');actions.className='actions';
+    const edit=document.createElement('button');edit.className='secondary';edit.textContent='تعديل';edit.onclick=()=>editArticle(a);
+    const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>deleteArticle(a.id);
+    actions.append(edit,del);item.append(title,body,status,actions);box.append(item);
+  });
+}
+function editArticle(a){$('articleId').value=a.id;$('articleTitle').value=a.title;$('articleBody').value=a.body;$('articlePublished').checked=!!a.published;window.scrollTo({top:document.querySelector('#articleId').getBoundingClientRect().top+scrollY-30,behavior:'smooth'})}
+function clearArticle(){$('articleId').value='';$('articleTitle').value='';$('articleBody').value='';$('articlePublished').checked=true;$('articleMsg').className='message'}
+async function deleteArticle(id){if(!confirm('تأكيد حذف المقال؟'))return;try{await api('POST',{action:'delete_article',id});articles=articles.filter(a=>a.id!==id);renderArticles();message('articleMsg','تم حذف المقال',true)}catch(e){message('articleMsg',e.message,false)}}
+$('login').onclick=async()=>{
+  $('login').disabled=true;
+  try{const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await load();showEditor()}
+  catch(e){message('loginMsg',e.message||'تعذر تسجيل الدخول',false)}
+  finally{$('login').disabled=false}
+};
+$('saveContent').onclick=async()=>{
+  $('saveContent').disabled=true;
+  try{await api('POST',{action:'save_content',professional_bio:$('bio').value,payment_method:$('paymentMethod').value,payment_account:$('paymentAccount').value,payment_account_name:$('accountName').value,payment_instructions:$('paymentInstructions').value,booking_instructions:$('bookingInstructions').value});message('contentMsg','تم حفظ المعلومات وتحديث صفحة الحجز',true)}
+  catch(e){message('contentMsg',e.message,false)}finally{$('saveContent').disabled=false}
+};
+$('saveArticle').onclick=async()=>{
+  $('saveArticle').disabled=true;
+  try{const result=await api('POST',{action:'save_article',id:$('articleId').value||undefined,title:$('articleTitle').value,body:$('articleBody').value,published:$('articlePublished').checked});const idx=articles.findIndex(a=>a.id===result.article.id);if(idx>=0)articles[idx]=result.article;else articles.unshift(result.article);renderArticles();clearArticle();message('articleMsg','تم حفظ المقال',true)}
+  catch(e){message('articleMsg',e.message,false)}finally{$('saveArticle').disabled=false}
+};
+$('clearArticle').onclick=clearArticle;
+$('logout').onclick=async()=>{await supabase.auth.signOut();showLogin()};
+const {data:{session}}=await supabase.auth.getSession();
+if(session){try{await load();showEditor()}catch(e){showLogin();message('loginMsg',e.message,false)}}
+</script>
+</body>
+</html>
