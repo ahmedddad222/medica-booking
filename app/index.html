@@ -413,6 +413,93 @@
 </style>
   <link rel="stylesheet" href="./medica-shell-refresh.css?v=3" media="(min-width: 901px)" />
   <link rel="stylesheet" href="./medica-admin-modern.css?v=2" media="(min-width: 901px)" />
+
+<style id="medica-mobile-overflow-and-feedback-v4">
+/* Mobile viewport containment: prevent wide children from shifting the whole page */
+@media (max-width: 760px) {
+  html, body { width:100%; max-width:100%; overflow-x:clip; }
+  body { position:relative; }
+  .app, .main, .page, #appView, #mainView { min-width:0; max-width:100%; width:100%; }
+  .app { overflow-x:clip; }
+  .main { padding-left:12px; padding-right:12px; }
+  .main > *, .page > *, .panel, .panel-head, .split, .form-grid,
+  .booking-shell, .booking-form, .booking-section, .appointment-list-panel,
+  .queue-layout, .queue-screen-card, .qadm-main, .qadm-card,
+  .pc-manager, .pc-fields { min-width:0; max-width:100%; }
+  .panel, .stat, .item, .appointment-row, .queue-card, .qadm-card,
+  .booking-section, .subtle, .notice { overflow-wrap:anywhere; }
+  .table-wrap { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+  img, video, iframe, canvas, svg { max-width:100%; }
+  input, select, textarea { max-width:100%; min-width:0; }
+  .toolbar, .item-actions, .queue-actions, .qadm-actions { min-width:0; max-width:100%; }
+  .mobile-nav { max-width:calc(100vw - 20px); padding-left:6px; padding-right:6px; }
+  .mobile-nav button { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  /* Toasts stay inside the viewport and above the bottom navigation */
+  #toastStack {
+    left:12px !important; right:12px !important;
+    bottom:calc(92px + env(safe-area-inset-bottom)) !important;
+    width:auto !important; max-width:none !important;
+    gap:8px;
+  }
+  .toast {
+    width:100%; min-width:0; max-width:100%;
+    border-radius:16px; padding:13px 15px;
+    box-shadow:0 16px 40px rgba(12,31,38,.22);
+    overflow-wrap:anywhere;
+  }
+  /* Dialogs / confirmation popups */
+  .dialog-backdrop {
+    padding:12px !important; padding-bottom:calc(12px + env(safe-area-inset-bottom)) !important;
+    overflow-x:hidden; overscroll-behavior:contain;
+  }
+  .dialog-card, .dialog-card.wide {
+    width:100% !important; max-width:560px !important;
+    max-height:calc(100dvh - 24px) !important;
+    margin:auto; padding:18px;
+    border-radius:20px;
+    overflow-x:hidden; overflow-y:auto;
+    box-shadow:0 24px 70px rgba(10,25,32,.24);
+  }
+  .dialog-card h3 { font-size:18px; line-height:1.45; }
+  .dialog-card p { line-height:1.75; }
+  .dialog-actions {
+    position:static; flex-direction:column;
+    padding:13px 0 0; margin-top:14px;
+    background:#fff; border-top:1px solid #edf1f4;
+  }
+  .dialog-actions .btn { width:100%; min-height:46px; }
+  /* Consistent, modern status and warning surfaces */
+  .notice {
+    position:relative; border-radius:15px; padding:13px 15px;
+    line-height:1.75; box-shadow:0 5px 16px rgba(15,35,43,.035);
+  }
+  .notice:not(.warning):not(.danger) {
+    background:linear-gradient(135deg,#f0faf7,#f8fcfb);
+    border-color:#cfe9df; color:#216b56;
+  }
+  .notice.warning {
+    background:linear-gradient(135deg,#fff8e9,#fffdf7);
+    border-color:#f0dfb7; color:#805b16;
+  }
+  .notice.danger {
+    background:linear-gradient(135deg,#fff1f2,#fffafa);
+    border-color:#f1cfd3; color:#963b45;
+  }
+  .notice + .notice { margin-top:10px; }
+  .badge { max-width:100%; white-space:normal; line-height:1.45; }
+}
+@media (max-width: 390px) {
+  .main { padding-left:10px; padding-right:10px; }
+  .panel { padding:13px; }
+  .dialog-card, .dialog-card.wide { padding:15px; }
+  .mobile-nav { left:8px; right:8px; bottom:8px; }
+  #toastStack { left:10px !important; right:10px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast, .dialog-card, .page { animation:none !important; transition:none !important; }
+}
+</style>
+
 </head>
 <body>
   <section id="authView" class="center-shell login-shell">
