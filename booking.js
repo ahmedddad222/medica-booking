@@ -116,7 +116,47 @@
     updateTodayHours(b.hours||[])
   }
 
-  function renderHours(hours){
+
+  function renderPublicContent(data){
+    var content=data&&data.content||{},articles=Array.isArray(data&&data.articles)?data.articles:[];
+    var side=document.querySelector('.side');
+    if(!side)return;
+    var old=$('publicContentCards');
+    if(old)old.remove();
+    var wrap=document.createElement('div');
+    wrap.id='publicContentCards';
+    var cards=[];
+    var textHtml=function(v){return escapeHtml(v).replace(/\\n/g,'<br>')};
+    if(content.professional_bio){
+      cards.push('<section class="card side-card public-content-card"><h3>نبذة عن الأستاذ الدكتور</h3><p>'+textHtml(content.professional_bio)+'</p></section>');
+    }
+    if(content.payment_method||content.payment_account||content.payment_instructions){
+      cards.push('<section class="card side-card public-content-card"><h3>معلومات الدفع</h3>'+
+        (content.payment_method?'<div class="public-info-row"><span>طريقة الدفع</span><strong>'+escapeHtml(content.payment_method)+'</strong></div>':'')+
+        (content.payment_account?'<div class="public-info-row"><span>رقم الحساب</span><strong dir="ltr">'+escapeHtml(content.payment_account)+'</strong></div>':'')+
+        (content.payment_account_name?'<div class="public-info-row"><span>اسم صاحب الحساب</span><strong>'+escapeHtml(content.payment_account_name)+'</strong></div>':'')+
+        (content.payment_instructions?'<p>'+textHtml(content.payment_instructions)+'</p>':'')+'</section>');
+    }
+    if(content.booking_instructions){
+      cards.push('<section class="card side-card public-content-card"><h3>تعليمات الحجز</h3><p>'+textHtml(content.booking_instructions)+'</p></section>');
+    }
+    var articleHtml=articles.length?articles.map(function(a){
+      return '<article class="public-article"><h4>'+escapeHtml(a.title)+'</h4><p>'+textHtml(a.body)+'</p></article>';
+    }).join(''):'<p class="public-empty-articles">لا توجد مقالات طبية حالياً</p>';
+    cards.push('<section class="card side-card public-content-card"><h3>المقالات الطبية</h3><div class="public-articles">'+articleHtml+'</div></section>');
+    wrap.innerHTML=cards.join('');
+    side.appendChild(wrap);
+  }
+
+  async function loadPublicContent(){
+    try{
+      var url='https://kpnlechlpdpoivrafehl.supabase.co/functions/v1/booking-content?slug='+encodeURIComponent(slug);
+      var r=await fetch(url,{cache:'no-store'});
+      if(r.ok)renderPublicContent(await r.json());
+    }catch(e){}
+  }
+
+  function renderHours(hours){  function renderHours(hours){
     if(!hours.length){
       $('hoursList').innerHTML='<div class="slots-placeholder">لم يتم تحديد أوقات الدوام للعرض.</div>';
       return
@@ -338,14 +378,20 @@
     var availableCount=state.slotItems.filter(function(x){return x.status==='available'}).length;
 
     if(!state.slotItems.length){
-      $('slotsWrap').innerHTML='<div class="slots-placeholder">لا توجد أوقات متاحة في هذا اليوم.</div>';
+      $('slotsWrap').innerHTML='<div class="availability-summary closed"><strong>لا توجد مواعيد متاحة</strong><span>هذا اليوم مغلق أو لا توجد أوقات متبقية</span></div><div class="slots-placeholder">لا توجد أوقات متاحة في هذا اليوم.</div>';
       return
     }
 
     var selected=state.selectedTime?fmtTime(state.selectedTime):'اختيار الوقت';
+    var totalCount=state.slotItems.length;
+    var bookedCount=totalCount-availableCount;
+    var ratio=totalCount?availableCount/totalCount:0;
+    var tone=availableCount===0?'full':(ratio<=0.25?'low':'good');
+    var availabilityText=availableCount===0?'اكتملت المواعيد':(availableCount<=3?'المواعيد المتبقية قليلة':'المواعيد متاحة');
     var meta=state.selectedTime?'محدد':(availableCount?availableCount+' متاح':'ممتلئ');
+    var summary='<div class="availability-summary '+tone+'"><div class="availability-summary-top"><strong>'+availableCount+' موعد متاح</strong><span>من أصل '+totalCount+'</span></div><div class="availability-summary-track"><i style="width:'+Math.round(ratio*100)+'%"></i></div><small>'+availabilityText+(bookedCount?' • '+bookedCount+' محجوز':'')+'</small></div>';
 
-    $('slotsWrap').innerHTML='<div class="time-select-shell">'+
+    $('slotsWrap').innerHTML=summary+'<div class="time-select-shell">'+
       '<button id="openTimePickerBtn" type="button" class="time-select-trigger'+(state.selectedTime?' has-value':'')+'">'+
         '<span class="time-select-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>'+
         '<span class="time-select-copy"><span>وقت الموعد</span><strong>'+selected+'</strong></span>'+
@@ -447,6 +493,7 @@
       if(!r.ok)throw new Error(ctx.error||'رابط الحجز غير متاح حالياً');
       state.ctx=ctx;
       applyContext(ctx);
+      loadPublicContent();
       configureDates()
     }catch(e){
       showFatal(e.message||'تعذر فتح رابط الحجز')
