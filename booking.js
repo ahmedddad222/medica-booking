@@ -70,7 +70,7 @@ async function refreshCalendarAvailability(){
  if(!S.date||S.dayAvailability[S.date]!==true){
   const first=dateList(S.month).find(k=>S.dayAvailability[k]===true);
   if(first)selectDate(first,true);
-  else if(S.date&&S.dayAvailability[S.date]===false){S.date='';S.time='';$('selectedDateText').textContent='لا يوجد يوم متاح حالياً';$('slotsWrap').innerHTML='<p class="time-empty">لا توجد أوقات متاحة في هذا الشهر. جرّب الشهر التالي.</p>';$('availabilityIndicator').hidden=true;validate();}
+  else if(S.date){S.date='';S.time='';$('selectedDateText').textContent='لا يوجد يوم متاح حالياً';$('slotsWrap').innerHTML='<p class="time-empty">لا توجد أوقات متاحة في هذا الشهر. جرّب الشهر التالي.</p>';$('availabilityIndicator').hidden=true;validate();}
  }
 }
 function progress(){
@@ -139,8 +139,8 @@ async function init(){
  S.ctx=ctx;applyClinic(ctx);await loadContent();setupCalendar();
  }catch(e){$('page').innerHTML='<p style="padding:60px;text-align:center;color:#a43c48">تعذر فتح صفحة الحجز: '+esc(e.message)+'</p>';}
 }
-$('prevMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>0){S.month=S.months[i-1];renderCalendar();refreshCalendarAvailability();}});
-$('nextMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>=0&&i<S.months.length-1){S.month=S.months[i+1];renderCalendar();refreshCalendarAvailability();}});
+$('prevMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>0){S.month=S.months[i-1];S.date='';S.time='';$('selectedDateText').textContent='اختر يوماً متاحاً';$('slotsWrap').innerHTML='<p class="time-empty">اختر يوماً متاحاً لعرض الأوقات.</p>';renderCalendar();refreshCalendarAvailability();validate();}});
+$('nextMonth').addEventListener('click',()=>{const i=S.months.indexOf(S.month);if(i>=0&&i<S.months.length-1){S.month=S.months[i+1];S.date='';S.time='';$('selectedDateText').textContent='اختر يوماً متاحاً';$('slotsWrap').innerHTML='<p class="time-empty">اختر يوماً متاحاً لعرض الأوقات.</p>';renderCalendar();refreshCalendarAvailability();validate();}});
 $('bookingForm').addEventListener('submit',e=>{e.preventDefault();openReview();});
 ['name','phone','age'].forEach(id=>$(id).addEventListener('input',validate));$('gender').addEventListener('change',validate);
 $('paymentDone').addEventListener('change',()=>{$('confirmBookingBtn').disabled=!$('paymentDone').checked||S.busy;msg('confirmNotice','','');});
