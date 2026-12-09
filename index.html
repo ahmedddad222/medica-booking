@@ -927,6 +927,413 @@ body.time-picker-open{overflow:hidden}
   .availability-summary-track i{display:block;height:100%;border-radius:9px;background:currentColor}\n  .mobile-public-content{display:none}\n  .whatsapp-confirm-btn{display:inline-flex;align-items:center;justify-content:center;background:#eaf8ef;border-color:#bfe5ce;color:#187247}
   .availability-summary small{font-size:11px;opacity:.85}
 @media(max-width:680px){.mobile-public-content{display:grid!important}}\n</style>
+
+<style id="ramadani-redesign">
+:root{
+  --brand:#2563eb;--brand-soft:#edf3ff;--brand-line:#d7e4ff;
+  --ink:#14263a;--text:#46596d;--muted:#8291a2;--line:#e5ebf2;
+  --page:#f3f6fb;--shadow:0 18px 50px rgba(18,38,63,.075);
+}
+html,body{background:var(--page)!important}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(37,99,235,.09),transparent 25%),
+    radial-gradient(ellipse at 92% 28%,rgba(27,108,190,.06),transparent 22%),
+    #f3f6fb!important;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+}
+.page-shell{width:min(1320px,calc(100% - 48px));margin:26px auto 56px}
+.clinic-hero{
+  isolation:isolate;overflow:hidden;position:relative;
+  min-height:450px;padding:30px 34px;border-radius:34px;
+  background:
+    radial-gradient(ellipse at 78% 8%,rgba(59,130,246,.34),transparent 34%),
+    radial-gradient(ellipse at 6% 95%,rgba(14,165,233,.12),transparent 33%),
+    linear-gradient(120deg,#091626 0%,#102a4a 56%,#153d69 100%)!important;
+  box-shadow:0 28px 75px rgba(13,35,62,.18);
+}
+.clinic-hero:before{
+  content:"";position:absolute;z-index:-1;inset:-30% auto auto 37%;
+  width:520px;height:520px;border:1px solid rgba(255,255,255,.09);
+  border-radius:50%;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 84px rgba(255,255,255,.018),0 0 0 126px rgba(255,255,255,.012);
+}
+.clinic-hero:after{
+  content:"";position:absolute;z-index:-1;left:-100px;bottom:-210px;
+  width:390px;height:390px;border:1px solid rgba(255,255,255,.08);
+  border-radius:50%;box-shadow:0 0 0 38px rgba(255,255,255,.018),0 0 0 76px rgba(255,255,255,.012);
+}
+.hero-topline{margin-bottom:28px}
+.product-mark{font-size:11px;letter-spacing:.2px;color:#d2e0f4}
+.product-mark i{width:9px;height:9px;background:#68d5c4;box-shadow:0 0 0 6px rgba(104,213,196,.14)}
+.availability{
+  min-height:34px;padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
+  font-size:11px;color:#f2f7ff;backdrop-filter:blur(12px);
+}
+.availability i{width:8px;height:8px;background:#66dfb0;box-shadow:0 0 0 4px rgba(102,223,176,.12)}
+.clinic-main{
+  display:grid!important;grid-template-columns:340px minmax(0,1fr);
+  grid-template-rows:minmax(250px,1fr) auto;column-gap:44px;row-gap:22px;
+  align-items:center;direction:rtl;
+}
+.identity{display:contents!important}
+.logo{
+  grid-column:1;grid-row:1 / span 2;align-self:stretch;
+  width:100%!important;height:380px!important;min-height:320px;
+  border-radius:30px!important;overflow:hidden;background:#d9e5f5;
+  border:1px solid rgba(255,255,255,.26)!important;
+  box-shadow:0 24px 55px rgba(0,0,0,.24),0 0 0 8px rgba(255,255,255,.045);
+}
+.logo img{width:100%;height:100%;object-fit:cover;object-position:center 24%;display:block}
+.logo span{font-size:64px}
+.identity-copy{
+  grid-column:2;grid-row:1;align-self:end;min-width:0;
+  max-width:760px;padding:20px 0 0;
+}
+.clinic-name-label{
+  display:block;width:max-content;max-width:100%;margin:0 0 14px;
+  padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.085);
+  border:1px solid rgba(255,255,255,.13);color:#cbdcf4;
+  font-size:11px;font-weight:800;line-height:1.5;
+}
+.identity-copy h1{
+  margin:0;font-size:clamp(34px,4.3vw,58px)!important;line-height:1.18;
+  letter-spacing:-1.2px;color:#fff;text-wrap:balance;
+}
+.identity-subtitle{
+  max-width:760px;margin:18px 0 0!important;color:#d6e3f3!important;
+  font-size:clamp(15px,1.55vw,19px)!important;line-height:1.9!important;font-weight:650;
+}
+.doctor{
+  max-width:720px;margin-top:13px!important;color:#9fc5ff!important;
+  font-size:14px!important;font-weight:850;line-height:1.8;
+}
+.hero-actions{
+  grid-column:2;grid-row:2;justify-content:flex-start;align-self:start;flex-wrap:wrap;gap:10px;
+}
+.hero-action{
+  min-height:48px;padding:0 18px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);
+  color:#f5f8ff;font-size:12px;transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.hero-action:hover{transform:translateY(-2px);background:rgba(255,255,255,.15)}
+.hero-action.primary{background:#fff;color:#132c4b;border-color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.13)}
+.clinic-meta{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;padding-top:21px}
+.clinic-fact{
+  min-height:88px;padding:14px 16px;border-radius:18px;
+  background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(10px);
+}
+.fact-icon{width:48px;height:48px;flex-basis:48px;border-radius:15px;background:rgba(255,255,255,.10)}
+.fact-copy span{font-size:10px;color:#b7cbe4}
+.fact-copy strong{font-size:12px;line-height:1.55;color:#fff;white-space:normal}
+.content-grid{
+  grid-template-columns:minmax(0,1fr) 360px;gap:22px;
+  align-items:start;margin-top:24px;
+}
+.card{border:1px solid #e4eaf1;border-radius:26px;background:#fff;box-shadow:0 18px 50px rgba(18,38,63,.065)}
+.booking-card{padding:30px 32px}
+.booking-head{
+  margin:-1px -1px 8px;padding:0 0 23px;border-bottom:1px solid #edf1f6;
+  align-items:center;
+}
+.eyebrow{font-size:11px;letter-spacing:.3px;color:var(--brand);margin-bottom:8px}
+.booking-head h2{font-size:27px;letter-spacing:-.3px}
+.booking-head p{font-size:13px}
+.selection-chip{
+  min-width:190px;padding:13px 15px;border-radius:17px;
+  background:linear-gradient(135deg,#edf4ff,#f8fbff);border:1px solid #dbe7fb;
+}
+.selection-chip span{font-size:10px;color:#778aa3}
+.selection-chip strong{font-size:12px;color:#1a3557}
+.booking-step{padding:25px 0}
+.step-head{margin-bottom:17px}
+.step-title{gap:12px;align-items:center}
+.step-number{
+  width:36px;height:36px;border-radius:13px;color:#fff;background:linear-gradient(145deg,#3978ef,#1d55c6);
+  border:0;box-shadow:0 7px 18px rgba(37,99,235,.22);font-size:13px;
+}
+.step-copy h3{font-size:16px;color:#19314b}
+.step-copy p{font-size:11px}
+.month-tabs{gap:9px;padding:2px 2px 10px}
+.month-tab{
+  min-height:42px;min-width:112px;padding:0 16px;border-radius:13px;
+  background:#f7f9fc;border-color:#e5ebf3;color:#596d83;font-size:12px;
+  transition:.18s ease;
+}
+.month-tab:hover{border-color:#b9cdf0;color:#2456a9}
+.month-tab.active{background:#16375d;border-color:#16375d;box-shadow:0 8px 20px rgba(22,55,93,.17)}
+.date-list{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.date-card{
+  min-height:108px;padding:13px 8px;border-radius:17px;background:#f9fbff;
+  border:1px solid #e4ebf5;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.date-card:hover{transform:translateY(-3px);border-color:#b7cdf3;box-shadow:0 9px 22px rgba(32,74,135,.08)}
+.date-card .weekday{font-size:10px;color:#7b8da5}
+.date-card .daynum{font-size:27px;margin:8px 0 5px}
+.date-card .monthnum{font-size:9px}
+.date-card.active{
+  background:linear-gradient(145deg,#3377ef,#1b56bf);border-color:#2563eb;
+  box-shadow:0 12px 25px rgba(37,99,235,.22);transform:translateY(-2px);
+}
+.availability-summary{
+  margin:0 0 14px;padding:16px 17px;border-radius:17px;
+  border-color:#cce9dd;background:linear-gradient(135deg,#effaf5,#f8fffb);color:#15734e;
+}
+.availability-summary.low{background:linear-gradient(135deg,#fff8e9,#fffdf7);border-color:#f2dfb5;color:#9c6815}
+.availability-summary.last{background:linear-gradient(135deg,#fff1f1,#fffafa);border-color:#f1cccc;color:#a33e3e}
+.availability-summary.full,.availability-summary.closed{background:#f4f6f8;border-color:#e2e7eb;color:#6d7c87}
+.availability-summary-top{font-size:13px}
+.availability-summary-top strong{font-size:16px}
+.availability-summary-track{height:7px;margin:11px 0 8px}
+.availability-summary small{font-size:11px}
+.time-select-trigger{
+  min-height:70px;padding:10px 14px;border-radius:17px;border-color:#dfe7f1;
+  box-shadow:0 5px 15px rgba(25,52,86,.035);transition:.2s ease;
+}
+.time-select-trigger:hover{border-color:#a9c2ee;box-shadow:0 9px 24px rgba(37,99,235,.08)}
+.time-select-icon{width:46px;height:46px;border-radius:14px;background:#edf3ff;border-color:#d9e5fc}
+.time-select-copy span{font-size:10px}
+.time-select-copy strong{font-size:15px}
+.time-select-meta{font-size:11px}
+.time-picker-backdrop{background:rgba(9,23,41,.62);backdrop-filter:blur(10px)}
+.time-picker-sheet{border-radius:27px;padding:26px;border:1px solid #e6edf6}
+.time-picker-head h3{font-size:21px}
+.time-picker-head>div>span{font-size:10px}
+.time-picker-head small{font-size:11px}
+.time-picker-grid{gap:10px}
+.time-option{min-height:66px;border-radius:15px}
+.time-option strong{font-size:14px}
+.time-option small{font-size:10px}
+.form-grid{gap:15px}
+.field{gap:8px}
+.field label{font-size:11px;color:#425a73}
+.field input,.field textarea,.field select{
+  border:1px solid #dfe7f0;border-radius:15px;background:#f9fbfe;
+  padding:14px 15px;font-size:13px;color:#152a42;transition:.2s ease;
+}
+.field input{min-height:52px}
+.field textarea{min-height:105px}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:#6b98ed;box-shadow:0 0 0 4px rgba(37,99,235,.09);background:#fff;
+}
+.appointment-review{
+  grid-template-columns:minmax(0,1fr) 120px;gap:12px;margin-top:17px;padding:16px;
+  border-radius:17px;background:linear-gradient(135deg,#eff5ff,#fbfdff);border:1px solid #dce8fb;
+}
+.appointment-review span{font-size:10px}
+.appointment-review strong{font-size:12px;color:#1a3557;line-height:1.5}
+.submit-row{gap:14px;margin-top:17px}
+.submit{
+  min-height:55px;min-width:220px;padding:0 25px;border-radius:15px;
+  background:linear-gradient(110deg,#3479f0,#1d58c8);font-size:13px;
+  box-shadow:0 12px 24px rgba(37,99,235,.21);transition:transform .2s ease,box-shadow .2s ease;
+}
+.submit:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(37,99,235,.27)}
+.submit-note{font-size:10px;color:#77889a}
+.notice{padding:14px 16px;border-radius:14px;font-size:12px}
+.side{position:static;gap:16px}
+.side-card{padding:23px}
+.side-card h3{font-size:16px;margin-bottom:17px;color:#19314b}
+.side-clinic{grid-template-columns:64px minmax(0,1fr);gap:14px;padding-bottom:18px;margin-bottom:17px}
+.side-logo{width:64px;height:64px;border-radius:19px}
+.side-clinic strong{font-size:13px}
+.side-clinic small{font-size:10px}
+.info-row{min-height:76px;gap:13px}
+.info-symbol{width:48px;height:48px;flex-basis:48px;border-radius:15px}
+.info-copy span{font-size:10px}
+.info-copy strong{font-size:12px;line-height:1.6}
+.hours-row{padding:11px 0}
+.hours-row span{font-size:11px}
+.hours-row strong{font-size:10px}
+.confirm-note{padding:13px;border-radius:15px}
+.confirm-note strong{font-size:11px}
+.confirm-note span{font-size:10px;line-height:1.7}
+.public-content-card{margin-top:16px;padding:23px;border-radius:23px}
+.public-content-card h3{font-size:17px;margin-bottom:15px;color:#18334f}
+.public-content-card p{font-size:13px;line-height:2;color:#53677c}
+.public-info-row{padding:13px 0;font-size:12px}
+.public-info-row span{color:#778aa0}
+.public-info-row strong{color:#1b3552}
+.public-article{padding:17px 0}
+.public-article h4{font-size:15px}
+.public-article p{font-size:12px}
+.payment-card{position:relative;overflow:hidden}
+.payment-top{
+  display:flex;align-items:center;gap:13px;padding:15px;margin:0 0 13px;
+  border:1px solid #d9e5f7;border-radius:17px;
+  background:linear-gradient(115deg,#f1f6ff,#fbfdff);
+}
+.payment-mark{
+  width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#1b477b,#142b4a);color:#fff;font-size:18px;font-weight:950;
+  letter-spacing:-1px;box-shadow:0 8px 17px rgba(21,52,88,.2)
+}
+.payment-heading{min-width:0;flex:1}
+.payment-heading span,.payment-heading strong{display:block}
+.payment-heading span{font-size:10px;color:#7a8da5;margin-bottom:4px}
+.payment-heading strong{font-size:16px;color:#183a62}
+.payment-secure{font-size:9px;color:#18704d;background:#e9f8ef;padding:7px 9px;border-radius:999px;white-space:nowrap}
+.payment-instructions{
+  margin:12px 0 0!important;padding:13px 14px;border-radius:14px;
+  background:#f7f9fc;border:1px solid #e7edf4;color:#566b80!important;font-size:11px!important;
+}
+.success-view{padding:34px;border-radius:25px}
+.success-mark{width:66px;height:66px;border-radius:21px}
+.success-view h2{font-size:24px}
+.success-view>p{font-size:13px}
+.success-card{padding:17px;border-radius:17px}
+.success-card span{font-size:10px}
+.success-card strong{font-size:12px}
+.secondary-btn{min-height:49px;border-radius:14px;font-size:12px}
+.footer{margin:24px 0 0;font-size:10px;color:#8795a5}
+.booking-language-slot{margin:14px 2px 0;min-height:42px}
+.booking-language-slot .medica-lang-switch{border-radius:999px!important;box-shadow:0 5px 16px rgba(19,42,70,.07)}
+@keyframes pageRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.clinic-hero,.content-grid,.footer{animation:pageRise .55s ease both}
+.content-grid{animation-delay:.08s}
+button,a{transition:color .18s ease,border-color .18s ease,background .18s ease}
+@media(max-width:980px) and (min-width:761px){
+  .clinic-main{grid-template-columns:280px minmax(0,1fr);column-gap:28px}
+  .logo{height:340px!important;min-height:300px}
+  .content-grid{grid-template-columns:minmax(0,1fr) 310px;gap:16px}
+  .booking-card{padding:24px}
+}
+@media(max-width:760px){
+  .page-shell{width:calc(100% - 20px);margin:10px auto 38px}
+  .clinic-hero{min-height:0;padding:16px;border-radius:25px}
+  .hero-topline{margin-bottom:16px;gap:8px}
+  .product-mark{font-size:10px}
+  .availability{font-size:9px;padding:7px 10px;min-height:30px}
+  .clinic-main{display:flex!important;flex-direction:column;align-items:stretch;gap:16px}
+  .identity{display:flex!important;flex-direction:column;align-items:stretch;gap:15px}
+  .logo{
+    width:100%!important;height:auto!important;min-height:0;aspect-ratio:1.2;
+    max-height:340px;border-radius:21px!important;grid-column:auto;grid-row:auto;
+    box-shadow:0 16px 32px rgba(0,0,0,.22),0 0 0 5px rgba(255,255,255,.045);
+  }
+  .logo img{object-position:center 22%}
+  .identity-copy{padding:0 2px;grid-column:auto;grid-row:auto}
+  .clinic-name-label{font-size:10px;margin-bottom:9px;padding:6px 10px}
+  .identity-copy h1{font-size:clamp(25px,7vw,34px)!important;line-height:1.3;letter-spacing:-.5px}
+  .identity-subtitle{font-size:12px!important;line-height:1.8!important;margin-top:8px!important}
+  .doctor{font-size:11px!important;margin-top:7px!important}
+  .hero-actions{grid-column:auto;grid-row:auto;display:flex;gap:8px}
+  .hero-action{flex:1;min-width:0;min-height:45px;padding:0 10px;font-size:10px}
+  .clinic-meta{grid-template-columns:1fr 1fr;gap:8px;margin-top:17px;padding-top:15px}
+  .clinic-fact{min-height:74px;padding:10px;border-radius:14px;gap:9px}
+  .fact-icon{width:38px;height:38px;flex-basis:38px;border-radius:12px}
+  .fact-icon svg{width:20px;height:20px}
+  .fact-copy span{font-size:8px;margin-bottom:3px}
+  .fact-copy strong{font-size:9px;line-height:1.5;white-space:normal}
+  #addressMeta{grid-column:1/-1}
+  .booking-language-slot{margin:8px 3px 2px;min-height:38px}
+  .content-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:13px}
+  .booking-card{padding:0;border-radius:21px;overflow:hidden}
+  .booking-head{margin:0;padding:21px 18px 17px;gap:12px}
+  .booking-head h2{font-size:23px}
+  .booking-head p{font-size:11px}
+  .selection-chip{min-width:0;max-width:46%;padding:10px 11px;border-radius:13px}
+  .selection-chip span{font-size:8px}
+  .selection-chip strong{font-size:9px;white-space:normal;line-height:1.5}
+  .booking-step{padding:19px 18px}
+  .step-head{margin-bottom:14px}
+  .step-number{width:32px;height:32px;border-radius:11px;font-size:11px}
+  .step-copy h3{font-size:14px}
+  .step-copy p{font-size:9px}
+  .month-tabs{gap:7px}
+  .month-tab{min-width:99px;min-height:38px;font-size:10px;padding:0 11px}
+  .date-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .date-card{min-height:88px;padding:10px 6px;border-radius:14px}
+  .date-card .weekday{font-size:9px}
+  .date-card .daynum{font-size:23px;margin:7px 0 4px}
+  .date-card .monthnum{font-size:8px}
+  .availability-summary{padding:13px;border-radius:14px}
+  .availability-summary-top strong{font-size:14px}
+  .availability-summary-top{font-size:10px}
+  .availability-summary small{font-size:9px}
+  .time-select-trigger{min-height:61px;padding:8px 10px}
+  .time-select-icon{width:39px;height:39px}
+  .time-select-copy strong{font-size:12px}
+  .time-select-meta{font-size:9px}
+  .time-picker-backdrop{padding:0;align-items:end}
+  .time-picker-sheet{
+    width:100%;max-height:86vh;padding:22px 17px calc(18px + env(safe-area-inset-bottom));
+    border-radius:24px 24px 0 0;border-bottom:0;
+  }
+  .time-picker-handle{display:block}
+  .time-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .time-option{min-height:56px;border-radius:13px}
+  .time-option strong{font-size:12px}
+  .form-grid{grid-template-columns:1fr 1fr;gap:11px}
+  .field{gap:6px}
+  .field label{font-size:9px}
+  .field input,.field textarea,.field select{min-height:46px;padding:11px 10px;border-radius:12px;font-size:11px}
+  .field textarea{min-height:88px}
+  .field.full{grid-column:1/-1}
+  .appointment-review{grid-template-columns:minmax(0,1fr) 82px;gap:8px;margin-top:13px;padding:12px;border-radius:13px}
+  .appointment-review span{font-size:8px}
+  .appointment-review strong{font-size:9px}
+  .submit-row{
+    position:sticky;bottom:0;z-index:8;display:flex;flex-direction:column;align-items:stretch;gap:7px;
+    margin:15px -18px -19px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.94);border-top:1px solid #e8edf4;backdrop-filter:blur(14px);
+  }
+  .submit{width:100%;min-width:0;min-height:51px;border-radius:13px;font-size:12px}
+  .submit-note{text-align:center;font-size:9px}
+  .notice{font-size:10px;margin-top:12px}
+  .side{display:grid!important;position:static;gap:12px}
+  .side-card{padding:18px;border-radius:18px}
+  .side-card h3{font-size:14px;margin-bottom:13px}
+  .side-clinic{grid-template-columns:54px minmax(0,1fr);padding-bottom:13px;margin-bottom:12px}
+  .side-logo{width:54px;height:54px;border-radius:15px}
+  .info-row{min-height:64px;padding:9px 0}
+  .info-symbol{width:40px;height:40px;flex-basis:40px;border-radius:12px}
+  .info-symbol svg{width:20px;height:20px}
+  .info-copy span{font-size:8px}
+  .info-copy strong{font-size:10px}
+  .hours-row{padding:9px 0}
+  .hours-row span{font-size:9px}
+  .hours-row strong{font-size:9px}
+  .public-content-card{margin-top:12px;padding:17px;border-radius:17px}
+  .public-content-card h3{font-size:14px;margin-bottom:12px}
+  .public-content-card p{font-size:11px;line-height:1.9}
+  .public-info-row{font-size:10px;padding:10px 0}
+  .public-info-row strong{font-size:10px}
+  .public-article{padding:12px 0}
+  .public-article h4{font-size:12px}
+  .public-article p{font-size:10px}
+  .payment-top{padding:12px;border-radius:14px;gap:10px}
+  .payment-mark{width:43px;height:43px;flex-basis:43px;border-radius:13px;font-size:16px}
+  .payment-heading strong{font-size:14px}
+  .payment-secure{font-size:8px;padding:6px 7px}
+  .payment-instructions{font-size:10px!important}
+  .mobile-public-content{display:none!important}
+  .success-view{padding:25px 18px;border-radius:20px}
+  .success-view h2{font-size:21px}
+  .success-view>p{font-size:11px}
+  .success-card{padding:13px;border-radius:14px}
+  .secondary-btn{width:100%;min-height:47px}
+  .footer{margin:16px 0 0;font-size:9px}
+}
+@media(max-width:390px){
+  .page-shell{width:calc(100% - 14px)}
+  .clinic-hero{padding:12px}
+  .clinic-meta{gap:6px}
+  .clinic-fact{padding:8px}
+  .booking-head{padding-inline:14px}
+  .booking-step{padding-inline:14px}
+  .submit-row{margin-inline:-14px;padding-inline:14px}
+  .date-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .form-grid{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .clinic-hero,.content-grid,.footer{animation:none}
+  .date-card,.hero-action,.submit{transition:none}
+}
+</style>
+
 </head>
 <body>
 <div id="page" class="page-shell">
@@ -940,6 +1347,7 @@ body.time-picker-open{overflow:hidden}
       <div class="identity">
         <div class="logo"><img id="clinicLogo" alt="صورة البروفيسور رمضاني" hidden><span id="logoFallback">M</span></div>
         <div class="identity-copy">
+          <span id="clinicLabel" class="clinic-name-label"></span>
           <h1 id="clinicName">Medica</h1>
           <p id="clinicSubtitle" class="identity-subtitle">حجز موعد إلكتروني</p>
           <div id="doctorName" class="doctor"></div>
@@ -1130,7 +1538,7 @@ body.time-picker-open{overflow:hidden}
   <div class="footer">الحجز الإلكتروني بإدارة <strong>Medica</strong></div>
 </div>
 
-<script src="/booking.js?v=20261209-ramadani-final4"></script>
+<script src="/booking.js?v=20261209-ramadani-redesign1"></script>
 <script src="/i18n.js?v=20261021-1"></script>
 </body>
 </html>
