@@ -120,33 +120,21 @@
 
   function renderPublicContent(data){
     var content=data&&data.content||{},articles=Array.isArray(data&&data.articles)?data.articles:[];
-    var side=document.querySelector('.side');
-    if(!side)return;
-    var old=$('publicContentCards');
-    if(old)old.remove();
-    var wrap=document.createElement('div');
-    wrap.id='publicContentCards';
+    var targets=[$('mobilePublicContent'),document.querySelector('.side')].filter(Boolean);
+    var textHtml=function(v){return escapeHtml(v).replace(/\\r?\\n/g,'<br>')};
     var cards=[];
-    var textHtml=function(v){return escapeHtml(v).replace(/\r?\n/g,'<br>')};
-    if(content.professional_bio){
-      cards.push('<section class="card side-card public-content-card"><h3>نبذة عن الأستاذ الدكتور</h3><p>'+textHtml(content.professional_bio)+'</p></section>');
-    }
+    if(content.professional_bio)cards.push('<section class="card side-card public-content-card"><h3>نبذة عن البروفيسور</h3><p>'+textHtml(content.professional_bio)+'</p></section>');
     if(content.payment_method||content.payment_account||content.payment_instructions){
       cards.push('<section class="card side-card public-content-card"><h3>معلومات الدفع</h3>'+
         (content.payment_method?'<div class="public-info-row"><span>طريقة الدفع</span><strong>'+escapeHtml(content.payment_method)+'</strong></div>':'')+
-        (content.payment_account?'<div class="public-info-row"><span>رقم الحساب</span><strong dir="ltr">'+escapeHtml(content.payment_account)+'</strong></div>':'')+
-        (content.payment_account_name?'<div class="public-info-row"><span>اسم صاحب الحساب</span><strong>'+escapeHtml(content.payment_account_name)+'</strong></div>':'')+
+        (content.payment_account?'<div class="public-info-row"><span>رقم البطاقة</span><strong dir="ltr">'+escapeHtml(content.payment_account)+'</strong></div>':'')+
+        (content.payment_account_name?'<div class="public-info-row"><span>اسم حاملة البطاقة</span><strong>'+escapeHtml(content.payment_account_name)+'</strong></div>':'')+
         (content.payment_instructions?'<p>'+textHtml(content.payment_instructions)+'</p>':'')+'</section>');
     }
-    if(content.booking_instructions){
-      cards.push('<section class="card side-card public-content-card"><h3>تعليمات الحجز</h3><p>'+textHtml(content.booking_instructions)+'</p></section>');
-    }
-    var articleHtml=articles.length?articles.map(function(a){
-      return '<article class="public-article"><h4>'+escapeHtml(a.title)+'</h4><p>'+textHtml(a.body)+'</p></article>';
-    }).join(''):'<p class="public-empty-articles">لا توجد مقالات طبية حالياً</p>';
+    if(content.booking_instructions)cards.push('<section class="card side-card public-content-card"><h3>معلومات قبل تأكيد الحجز</h3><p>'+textHtml(content.booking_instructions)+'</p></section>');
+    var articleHtml=articles.length?articles.map(function(a){return '<article class="public-article"><h4>'+escapeHtml(a.title)+'</h4><p>'+textHtml(a.body)+'</p></article>'}).join(''):'<p class="public-empty-articles">لا توجد مقالات طبية حالياً</p>';
     cards.push('<section class="card side-card public-content-card"><h3>المقالات الطبية</h3><div class="public-articles">'+articleHtml+'</div></section>');
-    wrap.innerHTML=cards.join('');
-    side.appendChild(wrap);
+    targets.forEach(function(target){var old=target.querySelector('#publicContentCards');if(old)old.remove();var wrap=document.createElement('div');wrap.id='publicContentCards';wrap.innerHTML=cards.join('');target.appendChild(wrap)});
   }
 
   async function loadPublicContent(){
@@ -379,7 +367,7 @@
     var availableCount=state.slotItems.filter(function(x){return x.status==='available'}).length;
 
     if(!state.slotItems.length){
-      $('slotsWrap').innerHTML='<div class="availability-summary closed"><strong>لا توجد مواعيد متاحة</strong><span>هذا اليوم مغلق أو لا توجد أوقات متبقية</span></div><div class="slots-placeholder">لا توجد أوقات متاحة في هذا اليوم.</div>';
+      $('slotsWrap').innerHTML='<div class="availability-summary closed"><strong>اكتمل الحجز</strong><span>0 موعد متاح</span></div><div class="slots-placeholder">لا توجد أوقات متاحة في هذا اليوم.</div>';
       return
     }
 
@@ -387,8 +375,11 @@
     var totalCount=state.slotItems.length;
     var bookedCount=totalCount-availableCount;
     var ratio=totalCount?availableCount/totalCount:0;
-    var tone=availableCount===0?'full':(ratio<=0.25?'low':'good');
-    var availabilityText=availableCount===0?'اكتملت المواعيد':(availableCount<=3?'المواعيد المتبقية قليلة':'المواعيد متاحة');
+    var cfg=state.ctx&&state.ctx.booking||{};
+    var lastThreshold=Math.max(1,Number(cfg.availability_last_threshold||1));
+    var lowThreshold=Math.max(lastThreshold,Number(cfg.availability_low_threshold||3));
+    var tone=availableCount===0?'full':(availableCount<=lastThreshold?'last':(availableCount<=lowThreshold?'low':'good'));
+    var availabilityText=availableCount===0?'اكتمل الحجز':(tone==='last'?'آخر المواعيد المتاحة':(tone==='low'?'مواعيد محدودة متبقية':'المواعيد متاحة — اختر الوقت المناسب'));
     var meta=state.selectedTime?'محدد':(availableCount?availableCount+' متاح':'ممتلئ');
     var summary='<div class="availability-summary '+tone+'"><div class="availability-summary-top"><strong>'+availableCount+' موعد متاح</strong><span>من أصل '+totalCount+'</span></div><div class="availability-summary-track"><i style="width:'+Math.round(ratio*100)+'%"></i></div><small>'+availabilityText+(bookedCount?' • '+bookedCount+' محجوز':'')+'</small></div>';
 
@@ -464,13 +455,29 @@
 
       $('successDate').textContent=fmtDate(chosenDate);
       $('successTime').textContent=fmtTime(chosenTime);
+      var clinic=state.ctx&&state.ctx.clinic||{};
+      var wa=String(clinic.whatsapp_number||'').replace(/\\D/g,'');
+      var genderLabel=body.gender==='male'?'ذكر':'أنثى';
+      var waText=[
+        'السلام عليكم، أرسل تفاصيل طلب الحجز لدى البروفيسور رمضاني',
+        'اسم المريض: '+body.name,
+        'رقم الهاتف: '+body.phone,
+        'العمر: '+body.age,
+        'الجنس: '+genderLabel,
+        'اليوم: '+fmtDate(chosenDate),
+        'الوقت: '+fmtTime(chosenTime),
+        body.note?'ملاحظة: '+body.note:'',
+        'الحالة: طلب حجز بانتظار تأكيد السكرتيرة'
+      ].filter(Boolean).join('\\n');
+      var waBtn=$('whatsappConfirmBtn');
+      if(waBtn&&wa){waBtn.href='https://wa.me/'+wa+'?text='+encodeURIComponent(waText);waBtn.hidden=false}
       $('bookingFlow').hidden=true;
       $('successView').classList.add('show');
       scrollTo({top:0,behavior:'smooth'})
     }catch(err){
       setNotice(err.message||'تعذر إرسال الطلب، حاول مرة أخرى.','bad')
     }finally{
-      btn.textContent='إرسال طلب الحجز';
+      btn.textContent='اختر الوقت وأكمل الحجز';
       updateSubmit()
     }
   }
