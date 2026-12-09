@@ -55,8 +55,8 @@ function progress(){
 }
 function availability(count){
  const cfg=S.ctx.booking||{},last=Math.max(1,Number(cfg.availability_last_threshold||1)),low=Math.max(last,Number(cfg.availability_low_threshold||3)),tone=count===0?'full':count<=last?'last':count<=low?'low':'good',label=count===0?'اكتمل الحجز':tone==='last'?'آخر المواعيد المتاحة':tone==='low'?'مواعيد محدودة متبقية':'المواعيد متاحة';
- const e=$('availabilityIndicator');e.className='availability-indicator '+tone;e.querySelector('span').textContent=label+' · '+count+' متاح';e.hidden=false;
- const top=$('topAvailability');top.className='top-status '+tone;top.innerHTML='<i></i>'+label+' · '+count;
+ const e=$('availabilityIndicator');e.className='availability-indicator '+tone;e.querySelector('span').textContent=label+' · المتبقي '+count+' موعد';e.hidden=false;
+ const top=$('topAvailability');top.className='top-status '+tone;top.innerHTML='<i></i>'+label+' · '+count+' موعد متبقٍ';
 }
 function selectDate(k,load=true){S.date=k;S.time='';S.items=[];S.slots=[];$('selectedDateText').textContent=date(k);renderCalendar();$('slotsWrap').innerHTML='<p class="time-empty">جارٍ تحميل الأوقات المتاحة...</p>';$('availabilityIndicator').hidden=true;validate();if(load!==false)getSlots();}
 async function getSlots(){
@@ -85,21 +85,21 @@ function validate(){
 function openReview(){
  validate();if($('reviewBtn').disabled){notice('notice','أكمل اختيار الموعد وبيانات المريض أولاً.','bad');return;}
  const c=S.content;$('reviewPatient').textContent=$('name').value.trim();$('reviewPhone').textContent=$('phone').value.trim();$('reviewDate').textContent=date(S.date);$('reviewTime').textContent=time(S.time);
- $('paymentMethod').textContent=c.payment_method||'SuperQi';$('paymentAccount').textContent=c.payment_account||'بيانات الاستلام غير متوفرة';$('paymentAccountName').textContent=c.payment_account_name||'—';
+ $('paymentMethod').textContent='بطاقة ماستر كارد';$('paymentAccount').textContent=c.payment_account||'بيانات الاستلام غير متوفرة';$('paymentAccountName').textContent=c.payment_account_name||'—';
  $('paymentInstructions').textContent=c.payment_instructions||'حوّل عبر تطبيق SuperQi إلى بيانات الاستلام أعلاه، ثم أرسل لقطة شاشة الإيصال للعيادة عبر واتساب.';
  $('bookingPolicy').textContent=c.booking_instructions||'لا يمكن إلغاء الحجز بعد تثبيته. مدة الانتظار المتوقعة من ١٠ إلى ٦٠ دقيقة بحسب سير المعاينات.';
- const icon=$('paymentIcon');icon.innerHTML='';if(c.payment_icon_url){const img=document.createElement('img');img.src=c.payment_icon_url;img.alt='SuperQi';icon.appendChild(img);}else icon.textContent='QI';
+ const icon=$('paymentIcon');icon.className='payment-icon mastercard-mark';icon.setAttribute('aria-label','Mastercard');icon.innerHTML='<span></span><i></i>';
  $('paymentDone').checked=false;$('confirmBookingBtn').disabled=true;notice('confirmNotice','','');$('reviewDialog').showModal();
 }
 function waMessage(id){
  const c=S.ctx.clinic||{},gender=$('gender').value==='male'?'ذكر':'أنثى';
- return ['السلام عليكم، أؤكد طلب الحجز لدى '+(c.doctor_name||'البروفيسور رمضاني'),'رقم الطلب: '+id,'اسم المريض: '+$('name').value.trim(),'رقم الهاتف: '+$('phone').value.trim(),'العمر: '+$('age').value,'الجنس: '+gender,'اليوم: '+date(S.date),'الوقت: '+time(S.time),$('note').value.trim()?'ملاحظة: '+$('note').value.trim():'','طريقة الدفع: SuperQi','تم التحويل، وسأرفق صورة تأكيد التحويل (سكرين شوت) في هذه المحادثة.','يرجى تأكيد استلام الحجز من السكرتيرة.'].filter(Boolean).join('\n');
+ return ['السلام عليكم، أؤكد طلب الحجز لدى '+(c.doctor_name||'البروفيسور رمضاني'),'رقم الطلب: '+id,'اسم المريض: '+$('name').value.trim(),'رقم الهاتف: '+$('phone').value.trim(),'العمر: '+$('age').value,'الجنس: '+gender,'اليوم: '+date(S.date),'الوقت: '+time(S.time),$('note').value.trim()?'ملاحظة: '+$('note').value.trim():'','طريقة الدفع: بطاقة ماستر كارد','تم التحويل، وسأرفق صورة تأكيد التحويل (سكرين شوت) في هذه المحادثة.','يرجى تأكيد استلام الحجز من السكرتيرة.'].filter(Boolean).join('\n');
 }
 async function confirm(){
- if(S.busy)return;if(!$('paymentDone').checked){notice('confirmNotice','أكمل التحويل عبر SuperQi وفعّل مربع التأكيد قبل إرسال الطلب.','bad');return;}
+ if(S.busy)return;if(!$('paymentDone').checked){notice('confirmNotice','أكمل التحويل عبر بطاقة ماستر كارد وفعّل مربع التأكيد قبل إرسال الطلب.','bad');return;}
  S.busy=true;$('confirmBookingBtn').disabled=true;$('confirmBookingBtn').textContent='جارٍ إرسال طلب الحجز...';
  try{
-  const userNote=$('note').value.trim(),note=('تأكيد الدفع: المراجع أكد إتمام التحويل عبر SuperQi، وصورة الإيصال مطلوبة عبر واتساب.'+(userNote?' | ملاحظة المريض: '+userNote:'')).slice(0,500);
+  const userNote=$('note').value.trim(),note=('تأكيد الدفع: المراجع أكد إتمام التحويل عبر بطاقة ماستر كارد، وصورة الإيصال مطلوبة عبر واتساب.'+(userNote?' | ملاحظة المريض: '+userNote:'')).slice(0,500);
   const body={date:S.date,time:S.time,name:$('name').value.trim(),phone:$('phone').value.trim(),age:Number($('age').value),gender:$('gender').value,note,website:$('website').value};
   const r=await fetch(api(),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),result=await r.json();if(!r.ok)throw new Error(result.error||'تعذر إرسال طلب الحجز');
   S.requestId=String(result.request_id||'');
