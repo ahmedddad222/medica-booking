@@ -64,7 +64,8 @@ async function refreshCalendarAvailability(){
     const r=await fetch(api()+'?api=slots&date='+encodeURIComponent(k),{cache:'no-store'}),d=await r.json();
     if(!r.ok)throw new Error(d.error||'تعذر تحميل الأوقات');
     const slots=Array.isArray(d.slots)?d.slots:(d.all_slots||[]).filter(x=>x.status==='available').map(x=>x.time);
-    S.dayAvailability[k]=slots.length>0;
+    const allSlots=Array.isArray(d.all_slots)?d.all_slots:[];
+    S.dayAvailability[k]=allSlots.length>0||slots.length>0;
    }catch(e){S.dayAvailability[k]=null;}
   }
  });
@@ -87,15 +88,21 @@ function availability(count){
 function selectDate(k,load=true){S.date=k;S.time='';S.items=[];S.slots=[];$('selectedDateText').textContent=date(k);renderCalendar();$('slotsWrap').innerHTML='<p class="time-empty">جارٍ تحميل الأوقات المتاحة...</p>';$('availabilityIndicator').hidden=true;validate();if(load!==false)getSlots();}
 async function getSlots(){
  if(!S.date)return;try{const r=await fetch(api()+'?api=slots&date='+encodeURIComponent(S.date),{cache:'no-store'}),d=await r.json();if(!r.ok)throw new Error(d.error||'تعذر تحميل الأوقات');
- S.items=(d.all_slots||[]).map(x=>({time:String(x.time||'').slice(0,5),status:x.status==='booked'?'booked':'available'})).filter(x=>/^\d{2}:\d{2}$/.test(x.time));
+ S.items=(d.all_slots||[]).map(x=>({time:String(x.time||'').slice(0,5),status:['booked','pending'].includes(x.status)?x.status:'available'})).filter(x=>/^\d{2}:\d{2}$/.test(x.time));
  if(!S.items.length)S.items=(d.slots||[]).map(t=>({time:String(t).slice(0,5),status:'available'}));S.slots=S.items.filter(x=>x.status==='available').map(x=>x.time);
- if(S.time&&!S.slots.includes(S.time))S.time='';S.dayAvailability[S.date]=S.slots.length>0;renderCalendar();availability(S.slots.length);renderTimes();validate();
+ if(S.time&&!S.slots.includes(S.time))S.time='';S.dayAvailability[S.date]=S.items.length>0;renderCalendar();availability(S.slots.length);renderTimes();validate();
  }catch(e){S.items=[];S.slots=[];S.dayAvailability[S.date]=null;$('slotsWrap').innerHTML='<p class="time-empty">'+esc(e.message||'تعذر تحميل الأوقات')+'</p>';$('availabilityIndicator').hidden=true;$('topAvailability').className='top-status';$('topAvailability').innerHTML='<i></i> تعذر تحديث التوفر';renderCalendar();validate();}
 }
 function renderTimes(){
- const available=S.items.filter(x=>x.status==='available');if(!available.length){$('slotsWrap').innerHTML='<p class="time-empty">'+(S.items.length?'اكتمل الحجز لهذا اليوم. اختر يوماً آخر.':'لا توجد أوقات متاحة في هذا اليوم.')+'</p>';return;}
- const groups=[{name:'الفترة الصباحية',items:available.filter(x=>+x.time.slice(0,2)<12)},{name:'فترة الظهيرة',items:available.filter(x=>+x.time.slice(0,2)>=12&&+x.time.slice(0,2)<17)},{name:'الفترة المسائية',items:available.filter(x=>+x.time.slice(0,2)>=17)}].filter(g=>g.items.length);
- $('slotsWrap').innerHTML='<div class="time-groups">'+groups.map(g=>'<section><div class="time-group-title">'+g.name+'</div><div class="time-options">'+g.items.map(x=>'<button type="button" class="time-option'+(S.time===x.time?' selected':'')+'" data-time="'+x.time+'">'+time(x.time)+'</button>').join('')+'</div></section>').join('')+'</div>';
+ if(!S.items.length){$('slotsWrap').innerHTML='<p class="time-empty">لا توجد أوقات ضمن دوام هذا اليوم.</p>';return;}
+ const groups=[{name:'الفترة الصباحية',items:S.items.filter(x=>+x.time.slice(0,2)<12)},{name:'فترة الظهيرة',items:S.items.filter(x=>+x.time.slice(0,2)>=12&&+x.time.slice(0,2)<17)},{name:'الفترة المسائية',items:S.items.filter(x=>+x.time.slice(0,2)>=17)}].filter(g=>g.items.length);
+ const slotButton=x=>{
+  if(x.status==='pending')return '<button type="button" class="time-option time-unavailable pending" disabled aria-disabled="true"><span>'+time(x.time)+'</span><small class="slot-state">قيد مراجعة السكرتير</small></button>';
+  if(x.status==='booked')return '<button type="button" class="time-option time-unavailable booked" disabled aria-disabled="true"><span>'+time(x.time)+'</span><small class="slot-state">محجوز</small></button>';
+  return '<button type="button" class="time-option'+(S.time===x.time?' selected':'')+'" data-time="'+x.time+'">'+time(x.time)+'</button>';
+ };
+ const fullNote=S.slots.length===0?'<p class="time-empty">كل أوقات هذا اليوم محجوزة أو بانتظار تأكيد السكرتير/ة. اختر يوماً آخر.</p>':'';
+ $('slotsWrap').innerHTML='<div class="time-groups">'+groups.map(g=>'<section><div class="time-group-title">'+g.name+'</div><div class="time-options">'+g.items.map(slotButton).join('')+'</div></section>').join('')+'</div>'+fullNote;
  $('slotsWrap').querySelectorAll('[data-time]').forEach(b=>b.addEventListener('click',()=>{S.time=b.dataset.time;renderTimes();validate();}));
 }
 function validName(){return $('name').value.trim().length>=2;}function validPhone(){return $('phone').value.replace(/\D/g,'').length>=8;}
