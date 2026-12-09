@@ -88,7 +88,7 @@
     $('sideClinicName').textContent=c.name||'Medica';
     $('clinicSubtitle').textContent=c.specialty||c.tagline||'عيادة طبية';
     var doctorLabel=c.doctor_name?(String(c.doctor_name).startsWith('الأستاذ')?c.doctor_name:'د. '+c.doctor_name):'';
-    $('doctorName').textContent=doctorLabel;
+    $('doctorName').textContent=doctorLabel+(c.tagline?' — '+c.tagline:'');
     $('sideDoctorName').textContent=doctorLabel||(c.specialty||c.tagline||'حجز إلكتروني');
     document.title='حجز موعد | '+(c.name||'Medica');
 
