@@ -157,7 +157,7 @@
     }catch(e){}
   }
 
-  function renderHours(hours){  function renderHours(hours){
+  function renderHours(hours){
     if(!hours.length){
       $('hoursList').innerHTML='<div class="slots-placeholder">لم يتم تحديد أوقات الدوام للعرض.</div>';
       return
