@@ -119,7 +119,8 @@ function openReview(){
 }
 function waMessage(id){
  const c=S.ctx.clinic||{},gender=$('gender').value==='male'?'ذكر':'أنثى';
- return ['السلام عليكم، أؤكد طلب الحجز لدى '+(c.doctor_name||'البروفيسور رمضاني'),'رقم الطلب: '+id,'اسم المريض: '+$('name').value.trim(),'رقم الهاتف: '+$('phone').value.trim(),'العمر: '+$('age').value,'الجنس: '+gender,'اليوم: '+date(S.date),'الوقت: '+time(S.time),$('note').value.trim()?'ملاحظة: '+$('note').value.trim():'','طريقة الدفع: بطاقة ماستر كارد','تم التحويل، وسأرفق صورة تأكيد التحويل (سكرين شوت) في هذه المحادثة.','يرجى تأكيد استلام الحجز من السكرتيرة.'].filter(Boolean).join('\n');
+ const shortRef=String(id||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,8).toUpperCase();
+ return ['السلام عليكم، أؤكد طلب الحجز لدى '+(c.doctor_name||'البروفيسور رمضاني'),'رقم الطلب: '+(shortRef||'تم التسجيل'),'اسم المريض: '+$('name').value.trim(),'رقم الهاتف: '+$('phone').value.trim(),'العمر: '+$('age').value,'الجنس: '+gender,'اليوم: '+date(S.date),'الوقت: '+time(S.time),$('note').value.trim()?'ملاحظة: '+$('note').value.trim():'','طريقة الدفع: بطاقة ماستر كارد','تم التحويل، وسأرفق صورة تأكيد التحويل (سكرين شوت) في هذه المحادثة.','يرجى تأكيد استلام الحجز من السكرتيرة.'].filter(Boolean).join('\n');
 }
 async function confirm(){
  if(S.busy)return;if(!$('paymentDone').checked){msg('confirmNotice','أكمل التحويل عبر بطاقة ماستر كارد وفعّل مربع التأكيد قبل إرسال الطلب.','bad');return;}
