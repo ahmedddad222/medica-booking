@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://kpnlechlpdpoivrafehl.supabase.co; connect-src 'self' https://kpnlechlpdpoivrafehl.supabase.co; font-src 'self' data:;">
-<meta name="theme-color" content="#10243b"><title>حجز موعد | MEDICA</title>
+<meta name="theme-color" content="#103b3d"><title>حجز موعد | MEDICA</title>
 <style>
 :root{--n:#10243b;--b:#2766d8;--ink:#182b42;--muted:#8190a2;--line:#e5ebf2;--paper:#f7f9fc;--green:#16815b;--amber:#b7791f;--red:#b83a45;--shadow:0 26px 80px #10243b29}
 *{box-sizing:border-box}html{min-width:320px;background:var(--paper);scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
@@ -275,6 +275,235 @@ html,body{background:#f4f7f8;color:var(--ink)}
  .footer{display:grid;gap:8px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* MEDICA premium visual system — December 2026 */
+:root{
+ --n:#103b3d;--b:#0f8b83;--ink:#183c40;--muted:#71898a;--line:#dce9e5;
+ --paper:#f1f6f3;--green:#16815b;--amber:#b7791f;--red:#b83a45;
+ --shadow:0 28px 80px rgba(12,48,48,.13);
+}
+html,body{background:var(--paper);color:var(--ink)}
+body{
+ background:
+ radial-gradient(ellipse at 8% 8%,rgba(56,160,145,.10),transparent 34%),
+ radial-gradient(ellipse at 92% 35%,rgba(226,190,112,.11),transparent 28%),
+ #f1f6f3;
+}
+.page{width:min(1320px,calc(100% - 64px))}
+.topbar{height:82px;border-bottom:1px solid rgba(16,59,61,.10)}
+.brand{color:#103b3d;gap:13px;font-size:17px;letter-spacing:.3px}
+.brand-mark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#0d5554,#0b3338);box-shadow:0 8px 20px #103b3d35;font-size:19px}
+.brand small{color:#78908c;font-size:9px;letter-spacing:1.7px}
+.top-status{padding:10px 14px;border:1px solid #d5e7df;border-radius:999px;background:#fff;color:#456b61;font-size:10px}
+.top-status i{background:#27a879;box-shadow:0 0 0 5px #e2f4eb}
+.top-status.low i{background:#c38b31}.top-status.last i{background:#c6535d}
+.hero{
+ position:relative;isolation:isolate;grid-template-columns:minmax(360px,.88fr) minmax(0,1.12fr);
+ gap:clamp(36px,6vw,86px);min-height:570px;margin:28px 0 0;padding:54px clamp(28px,5vw,72px);
+ border-radius:38px;overflow:hidden;
+ background:linear-gradient(118deg,#0b3037 0%,#10494a 52%,#12665f 100%);
+ box-shadow:0 30px 75px rgba(10,54,55,.22);
+}
+.hero:before{
+ z-index:-1;right:auto;left:-190px;top:-310px;width:720px;height:720px;
+ border:1px solid rgba(222,195,133,.19);
+ box-shadow:0 0 0 55px rgba(255,255,255,.035),0 0 0 115px rgba(255,255,255,.025),0 0 0 180px rgba(255,255,255,.018);
+}
+.hero:after{content:"";position:absolute;z-index:-1;right:42%;bottom:-210px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(91,191,164,.18),transparent 70%);pointer-events:none}
+.hero-copy,.hero-visual{z-index:1}
+.hero-copy{max-width:700px}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:25px;padding:10px 16px;border:1px solid rgba(164,225,204,.24);border-radius:999px;background:rgba(171,231,209,.10);color:#b8e6d5;font-size:11px}
+.hero-kicker:before{display:block;width:7px;height:7px;border-radius:50%;background:#e1c17e}
+.clinic-title{color:#a7c6be;font-size:14px;margin-bottom:12px}
+.doctor-title{color:#fff;font-size:clamp(39px,4.5vw,65px);line-height:1.18;letter-spacing:-1.1px;text-shadow:0 5px 24px #001e2340}
+.doctor-specialty{color:#d2e5df;font-size:17px;line-height:2;margin-top:20px}
+.doctor-credential{margin-top:23px;padding:14px 17px;border:1px solid rgba(224,196,133,.28);border-right:3px solid #dfbd77;border-radius:14px;background:rgba(255,255,255,.07);color:#f0dfb7;font-size:12px;backdrop-filter:blur(12px)}
+.credential-dot{background:#e0bd75;box-shadow:0 0 0 5px rgba(224,189,117,.12)}
+.bio-note{color:#bad1ca;font-size:12px;line-height:2}
+.hero-actions{margin-top:27px}
+.hero-link{min-height:49px;padding:0 19px;border-radius:14px;border:1px solid rgba(220,241,232,.23);background:rgba(255,255,255,.08);color:#edf8f3;font-size:11px;backdrop-filter:blur(10px)}
+.hero-link:hover{transform:translateY(-3px);border-color:#b7e4d4;background:rgba(255,255,255,.14);box-shadow:0 14px 28px #001f2333}
+.hero-link.primary{background:linear-gradient(135deg,#e4c98e,#cba967);border-color:#e4c98e;color:#183e3d;box-shadow:0 12px 28px #061f2455}
+.hero-link.primary:hover{background:linear-gradient(135deg,#f0dba8,#d7b878)}
+.hero-visual{height:455px}
+.doctor-photo{border:1px solid rgba(255,255,255,.23);border-radius:30px;background:linear-gradient(145deg,#d4e9df,#9ebfb1);box-shadow:0 28px 65px #001e2859}
+.doctor-photo:before{content:"";position:absolute;inset:0;z-index:1;border:1px solid rgba(255,255,255,.18);border-radius:inherit;pointer-events:none}
+.doctor-photo img{object-position:center 22%}
+.photo-fallback{color:#245a57}
+.hero-caption{z-index:2;bottom:17px;right:17px;left:17px;padding:16px 18px;border:1px solid #ffffff2b;border-radius:18px;background:rgba(7,39,44,.78);box-shadow:0 12px 30px #001d2550}
+.hero-caption strong{font-size:13px}.hero-caption span{font-size:10px;color:#c8e0d8}
+.hero-caption-mark{border-color:#e2c78766;color:#e8cc8c}
+.quickfacts{
+ position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+ margin:22px 0 0;padding:20px 14px;border:1px solid #dbe9e2;border-radius:22px;
+ background:linear-gradient(110deg,#fff 0%,#f8fcf9 55%,#eef7f2 100%);
+ box-shadow:0 14px 38px rgba(20,68,61,.055);
+}
+.quickfact{padding:7px 25px;border-left:1px solid #e0ebe5}
+.quickfact span{color:#78918a;font-size:10px}
+.quickfact strong{color:#17474a;font-size:12px;line-height:1.8}
+.booking-area{grid-template-columns:minmax(0,1fr) 315px;gap:30px;padding:55px 0 70px}
+.booking-main{padding:40px 44px 32px;border:1px solid #dce9e3;border-radius:30px;background:linear-gradient(150deg,#fff 0%,#fbfdfb 100%);box-shadow:0 20px 55px rgba(15,62,57,.07)}
+.overline{color:#0c9184;font-size:10px;letter-spacing:1.8px}
+.section-title{color:#103b3d;font-size:35px}
+.section-intro{color:#728987;font-size:12px}
+.progress{margin:29px 0 32px;border-color:#e2ece7}
+.progress-step{color:#9aadaa;font-size:10px}
+.progress-step b{width:30px;height:30px;border-color:#d9e7e0;background:#f8fbf9;color:#6b8982}
+.progress-step.active{color:#135d59}
+.progress-step.active b{background:linear-gradient(145deg,#0c7772,#14524f);border-color:#0c7772;box-shadow:0 5px 14px #0d77722e}
+.progress-step.done{color:#16815b}
+.progress-step.done b{background:#e6f5ed;border-color:#c9e9d8}
+.progress-step:not(:last-child):after{background:#dfeae4}
+.booking-step{padding:26px 0 30px;margin:0;border-bottom:1px solid #e8f0eb}
+.step-heading h3{color:#16494a;font-size:18px}
+.step-heading p{color:#829893;font-size:10px}
+.calendar-head{margin-bottom:15px}
+.month-title{color:#17484a;font-size:14px}
+.month-arrow{width:37px;height:37px;border-color:#dce9e3;border-radius:12px;background:#f8fbf9;color:#27756c}
+.month-arrow:hover:not(:disabled){background:#e8f5ef;border-color:#b8d9cb}
+.calendar-weekdays span{color:#8ba19a}
+.calendar-day{border:1px solid transparent;border-radius:13px;color:#365b58}
+.calendar-day:hover:not(:disabled){background:#e9f6f0;border-color:#cce7d9}
+.calendar-day.selected{background:linear-gradient(145deg,#0e7770,#104c4e);color:#fff;box-shadow:0 9px 20px #0d69652e}
+.calendar-day.selected small{color:#cce8dd}
+.calendar-day:after{background:#20a77a}
+.selected-day-line{color:#718a84}
+.selected-day-line strong{color:#17625d}
+.availability-indicator.good{color:#18845f}
+.time-group-title{color:#78918a}
+.time-group-title:after{background:#e6eee9}
+.time-option{border-color:#dce9e3;border-radius:12px;background:#fbfdfb;color:#426b65}
+.time-option:hover{border-color:#8dc9b4;color:#087a70;background:#eff9f4}
+.time-option.selected{background:linear-gradient(135deg,#0e8c81,#12635e);border-color:#0e8c81;color:#fff;box-shadow:0 8px 18px #0e8c8130}
+.field label{color:#3f6964}
+.field input,.field select,.field textarea{border-color:#dce9e3;border-radius:13px;background:#f9fcfa;color:#173e40}
+.field input::placeholder,.field textarea::placeholder{color:#a0b2ac}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#45a99a;box-shadow:0 0 0 4px #159b8716;background:#fff}
+.primary-action{background:linear-gradient(120deg,#0d8c80,#12635e);border-radius:14px;box-shadow:0 13px 27px #0c81772b}
+.primary-action:hover:not(:disabled){background:linear-gradient(120deg,#08766e,#104f50)}
+.primary-action:disabled{opacity:.42}
+.form-footer small{color:#819690}
+.booking-side{
+ position:sticky;top:24px;padding:29px 25px;border:1px solid #1c6460;border-radius:26px;
+ background:radial-gradient(circle at 100% 0%,rgba(126,203,173,.18),transparent 38%),linear-gradient(155deg,#164f50,#10383e 85%);
+ box-shadow:0 22px 48px rgba(14,60,58,.18);color:#fff;
+}
+.side-label{color:#9bd1bf;font-size:9px;letter-spacing:1.7px}
+.side-doctor{color:#fff;font-size:16px}
+.side-specialty{color:#c0d9d1;font-size:10px}
+.side-divider{background:#ffffff20}
+.side-row{border-color:#ffffff1a}
+.side-row span{color:#9fc0b5}
+.side-row strong{color:#f1f7f3}
+.hours-row{border-color:#ffffff1a;color:#b3d0c6}
+.hours-row strong{color:#f0f7f2}
+.no-articles{color:#a9c6bc;font-size:10px}
+.articles-section{padding:54px 0 60px;border-top:1px solid #dce9e3}
+.articles-head h2{color:#103b3d;font-size:29px}
+.articles-head p{color:#829791}
+.article-list{gap:12px 16px}
+.article-link{min-height:86px;padding:18px 20px;border:1px solid #dce9e3;border-radius:18px;background:linear-gradient(135deg,#fff,#f7fbf8);box-shadow:0 8px 22px rgba(16,65,59,.04)}
+.article-link:hover{transform:translateY(-3px);border-color:#9fcfbc;background:#f0f9f4;box-shadow:0 15px 28px rgba(16,65,59,.09)}
+.article-link small{color:#0e9586}
+.article-link strong{color:#214d4b}
+.article-link svg{stroke:#168b7d}
+.footer{border-color:#dce9e3;color:#829791}
+.footer strong{color:#416c65}
+dialog.modal{border-radius:26px;background:#fbfdfb}
+.modal::backdrop{background:rgba(4,29,33,.76);backdrop-filter:blur(10px)}
+.modal .dialog-content{border:1px solid #dce9e3;border-radius:26px;box-shadow:0 35px 100px #061e245c}
+.dialog-eyebrow{color:#0e8d80}
+.dialog-top h2{color:#103b3d}
+.dialog-top p{color:#7e9690}
+.dialog-close{border-color:#dce9e3;background:#f8fbf9;color:#52756d}
+.review-summary{border-color:#dce9e3}
+.review-summary div{border-color:#e7efea}
+.review-summary span{color:#829991}
+.review-summary strong{color:#164b49}
+.payment-heading{background:linear-gradient(110deg,#eaf6f0,#f7faf5);border:1px solid #d8eae0}
+.payment-icon{background:#fff;border-color:#d9e9df;color:#17635d}
+.payment-detail{border-color:#e1ece6;background:#fff}
+.payment-detail>span{color:#819790}
+.payment-detail strong{color:#164a49}
+.copy-number{border-color:#cde3d8;background:#edf7f1;color:#16776b}
+.payment-note{color:#627f77}
+.policy-note{border-right-color:#d3ad67;background:#fbf6e9;color:#6c5c3d}
+.payment-agree{border-color:#dcebe3;background:#f1f8f3;color:#4b7067}
+.payment-agree input{accent-color:#0c8b7e}
+.dialog-secondary{border-color:#dce9e3;background:#fff;color:#58766f}
+.success-icon{background:#e5f5ec;color:#16815b;box-shadow:0 0 0 9px #edf8f1}
+.success-center h2{color:#103b3d}
+.receipt-status{background:#edf6f1;border-color:#dcebe2;color:#426b62}
+.whatsapp-action{background:linear-gradient(120deg,#159b68,#11794f);box-shadow:0 12px 24px #14835f24}
+.article-dialog-body{color:#4d7069}
+.notice.bad{background:#fff1f1;border-color:#f0d2d5;color:#a43c47}
+.notice.ok{background:#edf8f2;border-color:#d5eedf;color:#176c4b}
+@media(max-width:980px){
+ .page{width:min(100% - 38px,900px)}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;min-height:unset;padding:38px 32px}
+ .hero-visual{height:430px}
+ .booking-area{grid-template-columns:1fr;gap:22px}
+ .booking-side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+ .booking-side>.side-label,.booking-side>.side-doctor,.booking-side>.side-specialty,.booking-side>.side-divider{grid-column:1/-1}
+}
+@media(max-width:680px){
+ .page{width:calc(100% - 24px)}
+ .topbar{height:68px}
+ .brand-mark{width:37px;height:37px;border-radius:13px}
+ .top-status{padding:7px 9px;font-size:8px}
+ .hero{display:flex;flex-direction:column;align-items:stretch;gap:20px;margin-top:12px;padding:20px 18px 24px;border-radius:25px}
+ .hero-visual{order:0;height:auto;width:100%;aspect-ratio:.94;max-height:430px;min-height:300px}
+ .doctor-photo{border-radius:21px}
+ .hero-caption{right:10px;left:10px;bottom:10px;padding:11px 13px}
+ .hero-copy{order:1;padding:0 2px}
+ .hero-kicker{margin-bottom:13px;padding:8px 12px;font-size:9px}
+ .clinic-title{font-size:11px}
+ .doctor-title{font-size:clamp(32px,8.7vw,43px);line-height:1.2}
+ .doctor-specialty{font-size:13px;line-height:1.9;margin-top:12px}
+ .doctor-credential{font-size:10px;margin-top:13px;padding:10px 12px}
+ .bio-note{font-size:11px}
+ .hero-actions{margin-top:16px;gap:8px}
+ .hero-link{min-height:44px;flex:1;padding:0 9px;font-size:10px}
+ .quickfacts{grid-template-columns:1fr;margin-top:13px;padding:7px 13px;border-radius:17px}
+ .quickfact,.quickfact:first-child{padding:11px 2px;border-left:0;border-bottom:1px solid #e1ece6}
+ .quickfact:last-child{border-bottom:0}
+ .quickfact span{font-size:9px}.quickfact strong{font-size:11px}
+ .booking-area{padding:25px 0 36px;gap:14px}
+ .booking-main{padding:24px 16px 20px;border-radius:22px}
+ .section-title{font-size:27px}
+ .section-intro{font-size:10px}
+ .progress{margin:20px 0 22px;padding-bottom:12px}
+ .progress-step{font-size:8px;gap:5px}
+ .progress-step b{width:23px;height:23px;flex:0 0 23px}
+ .progress-step:not(:last-child):after{margin:0 3px}
+ .booking-step{padding:19px 0 21px}
+ .step-heading h3{font-size:15px}
+ .calendar-day{min-height:49px;border-radius:9px}
+ .calendar-day strong{font-size:14px}
+ .time-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .time-option{min-height:42px;font-size:10px}
+ .patient-grid{grid-template-columns:1fr;gap:12px}
+ .field.full{grid-column:auto}
+ .field input,.field select,.field textarea{min-height:48px;font-size:12px}
+ .form-footer{display:grid;gap:10px}
+ .primary-action{width:100%;min-height:51px;font-size:11px}
+ .form-footer small{text-align:center;font-size:9px}
+ .booking-side{display:block;padding:22px 18px;border-radius:20px}
+ .side-doctor{font-size:14px}
+ .articles-section{padding:33px 0 38px}
+ .articles-head h2{font-size:23px}
+ .article-list{grid-template-columns:1fr;gap:0}
+ .article-link{min-height:74px;margin-bottom:9px;padding:15px 13px;border-radius:14px}
+ .modal{padding:0;border-radius:0;max-width:none;width:100%;max-height:100%;height:100%;margin:0}
+ .modal .dialog-content{border-radius:0;min-height:100%;padding:23px 17px calc(23px + env(safe-area-inset-bottom))}
+ .dialog-top h2{font-size:21px}
+ .payment-detail{padding:11px}
+ .dialog-actions{display:grid;grid-template-columns:1fr}
+ .dialog-actions .primary-action,.dialog-actions .dialog-secondary{width:100%}
+ .footer{display:grid;gap:8px}
+}
 
 </style></head><body>
 <div class="page"><header class="topbar"><a class="brand" href="/" aria-label="MEDICA"><span class="brand-mark">M</span><span>MEDICA<small>CLINIC BOOKING</small></span></a><div class="topbar-right"><span id="topAvailability" class="top-status"><i></i> الحجز الإلكتروني</span><div id="bookingLangSlot" class="lang-slot" data-medica-no-i18n="true"></div></div></header>
