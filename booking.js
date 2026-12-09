@@ -153,25 +153,29 @@ function startMedicaBookingTour(){
   {target:'.patient-grid',title:'٣. أدخل معلومات المريض',body:'اكتب الاسم ورقم الهاتف والعمر والجنس. الملاحظة اختيارية، وتساعد العيادة تعرف أي تفاصيل إضافية.'},
   {target:'#reviewBtn',title:'٤. راجع وأرسل الطلب',body:'بعد المتابعة راجع الموعد وتعليمات الدفع. إرسال الطلب ما يعني تأكيد الموعد نهائياً؛ يبقى بانتظار موافقة السكرتيرة. وبعدها أرسل إيصال التحويل عبر واتساب.'}
  ];
- const layer=document.createElement('div');
- layer.className='medica-tour-layer';
- layer.id='medicaBookingTour';
- layer.setAttribute('role','dialog');
- layer.setAttribute('aria-modal','true');
- layer.setAttribute('aria-labelledby','medicaTourTitle');
- layer.innerHTML='<div class="medica-tour-backdrop"></div><section class="medica-tour-card"><div class="medica-tour-top"><span id="medicaTourCount"></span><button type="button" id="medicaTourClose" aria-label="تخطي الجولة">×</button></div><h3 id="medicaTourTitle"></h3><p id="medicaTourBody"></p><div class="medica-tour-progress" id="medicaTourProgress"></div><div class="medica-tour-actions"><button type="button" id="medicaTourSkip">تخطي الجولة</button><div><button type="button" id="medicaTourPrev">السابق</button><button type="button" id="medicaTourNext" class="primary">التالي</button></div></div></section>';
- document.body.appendChild(layer);
+ const backdrop=document.createElement('div');
+ backdrop.className='medica-tour-backdrop';
+ backdrop.id='medicaBookingTourBackdrop';
+ const card=document.createElement('section');
+ card.className='medica-tour-card';
+ card.id='medicaBookingTour';
+ card.setAttribute('role','dialog');
+ card.setAttribute('aria-modal','true');
+ card.setAttribute('aria-labelledby','medicaTourTitle');
+ card.innerHTML='<div class="medica-tour-top"><span id="medicaTourCount"></span><button type="button" id="medicaTourClose" aria-label="تخطي الجولة">×</button></div><h3 id="medicaTourTitle"></h3><p id="medicaTourBody"></p><div class="medica-tour-progress" id="medicaTourProgress"></div><div class="medica-tour-actions"><button type="button" id="medicaTourSkip">تخطي الجولة</button><div><button type="button" id="medicaTourPrev">السابق</button><button type="button" id="medicaTourNext" class="primary">التالي</button></div></div>';
+ document.body.append(backdrop,card);
  let index=0,current=null;
- const count=layer.querySelector('#medicaTourCount');
- const title=layer.querySelector('#medicaTourTitle');
- const body=layer.querySelector('#medicaTourBody');
- const progress=layer.querySelector('#medicaTourProgress');
- const prev=layer.querySelector('#medicaTourPrev');
- const next=layer.querySelector('#medicaTourNext');
+ const count=card.querySelector('#medicaTourCount');
+ const title=card.querySelector('#medicaTourTitle');
+ const body=card.querySelector('#medicaTourBody');
+ const progress=card.querySelector('#medicaTourProgress');
+ const prev=card.querySelector('#medicaTourPrev');
+ const next=card.querySelector('#medicaTourNext');
  function finish(){
   if(current)current.classList.remove('medica-tour-focus');
   try{localStorage.setItem(key,'done');}catch(e){}
-  layer.remove();
+  backdrop.remove();
+  card.remove();
  }
  function showStep(){
   if(current)current.classList.remove('medica-tour-focus');
@@ -189,8 +193,8 @@ function startMedicaBookingTour(){
    current.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
   }
  }
- layer.querySelector('#medicaTourClose').addEventListener('click',finish);
- layer.querySelector('#medicaTourSkip').addEventListener('click',finish);
+ card.querySelector('#medicaTourClose').addEventListener('click',finish);
+ card.querySelector('#medicaTourSkip').addEventListener('click',finish);
  prev.addEventListener('click',()=>{if(index>0){index--;showStep();}});
  next.addEventListener('click',()=>{if(index<steps.length-1){index++;showStep();}else finish();});
  showStep();
