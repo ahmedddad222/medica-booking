@@ -391,7 +391,27 @@
 </style>
 <style id="medica-admin-queue-dashboard">
 #adminQueueScreens{direction:rtl}.qadm-hero{background:linear-gradient(125deg,#0b2530,#114d4b);color:#fff;border-radius:22px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px;box-shadow:0 16px 42px #143e3924}.qadm-hero h2{font-size:26px;margin:7px 0}.qadm-hero p{color:#c5dcda;margin:0;font-size:13px}.qadm-eyebrow{font-size:10px;letter-spacing:1.5px;color:#81dcc9;font-weight:800}.qadm-live{background:#ffffff15;border:1px solid #ffffff25;padding:9px 14px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap}.qadm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.qadm-stat{background:#fff;border:1px solid #e3edec;border-radius:17px;padding:19px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 14px #0a33330a}.qadm-stat span{font-size:12px;color:#64748b;font-weight:700}.qadm-stat strong{font-size:30px;color:#123b3b;line-height:1.1}.qadm-stat small{color:#8ca0a6;font-size:11px}.qadm-main{background:#fff;border:1px solid #e3edec;border-radius:19px;padding:21px}.qadm-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:19px;flex-wrap:wrap}.qadm-toolbar h3{margin:0 0 4px;font-size:18px}.qadm-toolbar p{margin:0;font-size:12px;color:#819398}.qadm-controls{display:flex;gap:9px;flex-wrap:wrap}.qadm-controls select,.qadm-controls input{min-height:42px;border-radius:11px;border:1px solid #dbe7e5;background:#fff;padding:8px 12px;color:#20383a;max-width:235px}.qadm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.qadm-card{border:1px solid #e0ebea;border-radius:17px;padding:19px;background:#fff;min-width:0;box-shadow:0 3px 14px #1a444008}.qadm-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.qadm-card h4{margin:0;font-size:16px;color:#153539}.qadm-pill{padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800}.qadm-pill.permanent{background:#e4f7ec;color:#15734a}.qadm-pill.trial{background:#e6f2ff;color:#285b9e}.qadm-pill.locked{background:#f3f4f6;color:#687788}.qadm-pill.off{background:#fcebea;color:#ab3d42}.qadm-note{color:#788d95;font-size:12px;margin:10px 0 15px;min-height:20px}.qadm-link{display:flex;align-items:center;gap:8px;background:#f5f9f9;border:1px solid #e3eeee;border-radius:11px;padding:10px;margin-bottom:13px}.qadm-link code{direction:ltr;display:block;font-size:11px;color:#265a5b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.qadm-actions{display:flex;gap:7px;flex-wrap:wrap}.qadm-actions .btn{font-size:11px;min-height:38px;padding:8px 12px}.qadm-empty{grid-column:1/-1;padding:25px;text-align:center;color:#829399}@media(max-width:1120px){.qadm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.qadm-grid{grid-template-columns:1fr}}@media(max-width:560px){.qadm-hero{padding:20px;align-items:flex-start;flex-direction:column}.qadm-stats{gap:8px}.qadm-stat{padding:14px}.qadm-main{padding:13px}.qadm-controls{width:100%}.qadm-controls select,.qadm-controls input{flex:1;min-width:0}.qadm-card{padding:14px}}
-</style>  <link rel="stylesheet" href="./medica-shell-refresh.css?v=3" media="(min-width: 901px)" />
+</style>
+<style>
+.pc-manager{margin-top:16px}
+.pc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.pc-fields .pc-full{grid-column:1/-1}
+.pc-fields textarea{width:100%;min-height:86px;border:1px solid var(--line-strong);border-radius:13px;padding:12px;background:#fff;color:var(--text);resize:vertical;line-height:1.7}
+.pc-icon-row{display:flex;align-items:center;gap:16px;padding:16px;margin-top:12px;border:1px solid var(--line);border-radius:15px;background:#fafcfd}
+.pc-icon-preview{width:76px;height:76px;flex:0 0 76px;border:1px solid var(--line);border-radius:15px;background:#fff;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:10px;text-align:center;padding:5px}
+.pc-icon-preview img{width:100%;height:100%;object-fit:contain;padding:5px}
+.pc-icon-controls{display:grid;gap:7px;min-width:0}.pc-icon-controls small{color:var(--muted);line-height:1.6}
+.pc-icon-controls input[type=file]{max-width:100%;font-size:12px}
+.pc-articles-list{display:grid;gap:9px;margin-top:14px}
+.pc-article-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.pc-article-copy{display:grid;gap:5px;min-width:0}.pc-article-copy strong{font-size:13px;color:var(--heading)}.pc-article-copy small{font-size:11px;color:var(--muted)}
+.pc-article-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pc-publish-toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.pc-save-bar{margin-top:16px}.pc-article-form-actions{margin-top:12px}
+.public-content-status{margin:12px 0 0;min-height:20px}.public-content-status.is-error{color:var(--danger)}.public-content-status.is-ok{color:var(--ok)}
+@media(max-width:700px){.pc-fields{grid-template-columns:1fr}.pc-fields .pc-full{grid-column:auto}.pc-icon-row,.pc-article-row{align-items:flex-start;flex-direction:column}.pc-article-actions{justify-content:flex-start}.pc-save-bar .btn{width:100%}}
+</style>
+  <link rel="stylesheet" href="./medica-shell-refresh.css?v=3" media="(min-width: 901px)" />
   <link rel="stylesheet" href="./medica-admin-modern.css?v=2" media="(min-width: 901px)" />
 </head>
 <body>
@@ -881,6 +901,48 @@
                 </button>
               </div>
             </section>
+
+            <section id="clinicPublicContentPanel" class="panel ob-card pc-manager">
+              <div class="ob-section-head">
+                <div class="ob-section-title">
+                  <span class="ob-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+                  <div><h3>محتوى صفحة الحجز والدفع</h3><p>تحكم بمعلومات صفحة العيادة والمقالات وأيقونة وسيلة الدفع من نفس حساب السكرتير/ة.</p></div>
+                </div>
+                <button id="refreshPublicContentBtn" type="button" class="btn outline small">تحديث البيانات</button>
+              </div>
+              <div class="pc-fields">
+                <label class="field pc-full"><span>نبذة الطبيب والمعلومات التعريفية</span><textarea id="publicBioInput" rows="4" maxlength="4000" placeholder="نبذة مختصرة تظهر في صفحة الحجز"></textarea></label>
+                <label class="field"><span>طريقة الدفع</span><input id="publicPaymentMethod" maxlength="80" value="بطاقة ماستر كارد" /></label>
+                <label class="field"><span>رقم البطاقة / حساب الاستلام</span><input id="publicPaymentAccount" maxlength="80" dir="ltr" placeholder="أدخل رقم الاستلام الحالي" /></label>
+                <label class="field"><span>اسم صاحب البطاقة</span><input id="publicPaymentAccountName" maxlength="160" /></label>
+                <label class="field pc-full"><span>تعليمات الدفع للمريض</span><textarea id="publicPaymentInstructions" rows="3" maxlength="2000" placeholder="طريقة التحويل وإرسال صورة الإيصال"></textarea></label>
+                <label class="field pc-full"><span>تعليمات وسياسة الحجز</span><textarea id="publicBookingInstructions" rows="3" maxlength="2000" placeholder="التعليمات التي تظهر للمريض قبل تثبيت الحجز"></textarea></label>
+              </div>
+              <div class="pc-icon-row">
+                <div class="pc-icon-preview" id="paymentIconPreview"><span>لا توجد أيقونة مخصصة</span></div>
+                <div class="pc-icon-controls">
+                  <strong>أيقونة وسيلة الدفع</strong>
+                  <small>ارفع شعار SuperQi أو أيقونة البطاقة بصيغة PNG أو JPG أو WebP، بحد أقصى 600 كيلوبايت.</small>
+                  <input id="paymentIconFile" type="file" accept="image/png,image/jpeg,image/webp" />
+                  <div class="toolbar"><button id="uploadPaymentIconBtn" type="button" class="btn outline small">رفع الأيقونة</button><button id="removePaymentIconBtn" type="button" class="btn danger small" hidden>إزالة الأيقونة</button></div>
+                </div>
+              </div>
+              <div class="ob-save-bar pc-save-bar">
+                <span class="booking-save-hint">تُحفظ هذه المعلومات في قاعدة بيانات العيادة نفسها وتظهر بصفحة الحجز.</span>
+                <button id="savePublicContentBtn" type="button" class="btn primary">حفظ معلومات الدفع والصفحة</button>
+              </div>
+              <div class="sep"></div>
+              <div class="panel-head"><div><h3>المقالات الطبية</h3><p class="muted">المقالات المنشورة تظهر للمرضى في صفحة الحجز. يمكنك تعديلها أو إلغاء نشرها.</p></div></div>
+              <input id="articleEditId" type="hidden" />
+              <div class="pc-fields">
+                <label class="field pc-full"><span id="articleFormHeading">إضافة مقال جديد</span><input id="articleTitleInput" maxlength="180" placeholder="عنوان المقال" /></label>
+                <label class="field pc-full"><span>محتوى المقال</span><textarea id="articleBodyInput" rows="6" maxlength="12000" placeholder="اكتب محتوى المقال الطبي هنا (20 حرفاً على الأقل)"></textarea></label>
+                <label class="pc-publish-toggle"><input id="articlePublishedInput" type="checkbox" checked /> نشر المقال للمرضى مباشرة</label>
+              </div>
+              <div class="toolbar pc-article-form-actions"><button id="saveArticleBtn" type="button" class="btn primary">حفظ المقال</button><button id="articleCancelEditBtn" type="button" class="btn outline" hidden>إلغاء التعديل</button></div>
+              <div id="clinicArticlesList" class="pc-articles-list"><div class="empty">جارٍ تحميل المقالات...</div></div>
+              <p id="publicContentStatus" class="muted public-content-status" role="status" aria-live="polite"></p>
+            </section>
           </form>
 
           <aside class="panel ob-requests-panel">
@@ -1132,6 +1194,7 @@
     </div>
   </div>
 
+  <script src="./public-content-admin.js?v=1" defer></script>
   <script src="./admin-audit.js?v=25" defer></script>
   <script src="./presence.js?v=25" defer></script>
   <script src="./admin-mobile.js?v=25" defer></script>\n  <script src="./admin-delete.js?v=25" defer></script>
