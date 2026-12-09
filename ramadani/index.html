@@ -115,6 +115,167 @@ dialog.modal{width:calc(100% - 16px);max-height:90dvh;border-radius:21px}.dialog
 }
 @media(max-width:360px){.page{width:calc(100% - 20px)}.time-option{min-width:calc(50% - 5px)}.calendar-day{min-height:49px}.patient-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* MEDICA premium booking redesign — layout layer, keeps existing booking logic and IDs */
+:root{--n:#12263b;--b:#167d86;--ink:#182c40;--muted:#718296;--line:#e6edf1;--paper:#f4f7f8;--green:#13835e;--amber:#b87920;--red:#b83d4c;--shadow:0 24px 70px rgba(16,38,58,.10)}
+html,body{background:#f4f7f8;color:var(--ink)}
+.page{width:min(1320px,calc(100% - 64px))}
+.topbar{height:82px;border-bottom:1px solid #e4ebef}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:#123044;box-shadow:0 8px 18px #12304420}
+.top-status{padding:10px 14px;border:1px solid #e2ebe9;border-radius:999px;background:#fff}
+.hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(36px,6vw,92px);min-height:620px;padding:54px 0 58px}
+.hero:before{right:-280px;top:-300px;width:760px;height:760px;border-color:#dce9e9;box-shadow:0 0 0 55px #dce9e933,0 0 0 110px #dce9e922}
+.hero-visual{height:560px;min-width:0}
+.doctor-photo{border-radius:38px;background:linear-gradient(145deg,#dce9e8,#edf3f1);box-shadow:0 34px 80px #17364b22}
+.doctor-photo img{object-fit:cover;object-position:center 18%;transform:scale(1.015);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.doctor-photo:hover img{transform:scale(1.055)}
+.hero-caption{bottom:22px;right:22px;left:22px;padding:17px 19px;border-radius:20px;background:rgba(13,35,51,.82);backdrop-filter:blur(20px)}
+.hero-caption strong{font-size:14px}.hero-caption span{font-size:10px}
+.hero-caption-mark{width:44px;height:44px;border-radius:15px}
+.hero-kicker{color:#167d86;background:#e5f1ef;padding:10px 15px;border-radius:999px;margin-bottom:24px}
+.hero-kicker:before{display:none}
+.clinic-title{font-size:14px;color:#718496;margin-bottom:14px}
+.doctor-title{font-size:clamp(42px,4.7vw,68px);line-height:1.14;letter-spacing:-1.7px}
+.doctor-specialty{font-size:18px;line-height:1.9;color:#40576a;margin-top:23px}
+.doctor-credential{margin-top:24px;padding:14px 17px;border:1px solid #eee3c9;border-right:3px solid #d3a957;border-radius:14px;background:#fffaf0;color:#725b2d;font-size:13px}
+.bio-note{font-size:13px;color:#6c7e8f}
+.hero-actions{margin-top:28px}
+.hero-link{min-height:50px;padding:0 20px;border-radius:14px;font-size:12px}
+.hero-link.primary{background:#147c83;border-color:#147c83;box-shadow:0 12px 26px #147c8328}
+.hero-link.primary:hover{background:#0f646b}
+.quickfacts{padding:22px 0;border-color:#e0e9ed}
+.quickfact{padding:8px 25px}
+.quickfact span{font-size:11px}.quickfact strong{font-size:13px;color:#1c3a4c}
+.booking-area{grid-template-columns:minmax(0,1fr) 330px;gap:42px;padding:66px 0 76px}
+.booking-main{padding:38px 42px 28px;border:1px solid #e6edf0;border-radius:28px;background:#fff;box-shadow:0 18px 55px #16354b0b}
+.section-title{font-size:36px}
+.section-intro{font-size:13px}
+.progress{margin:30px 0 35px}
+.progress-step{font-size:11px}
+.booking-step{padding:25px 0 30px;margin:0;border-bottom:1px solid #edf1f3}
+.booking-step:first-of-type{padding-top:0}
+.step-heading h3{font-size:18px}
+.step-heading p{font-size:11px}
+.calendar-head{margin-bottom:18px}
+.calendar-day{min-height:76px;border:1px solid transparent;border-radius:15px}
+.calendar-day strong{font-size:19px}
+.calendar-day:hover:not(:disabled){background:#eff7f6;border-color:#d7e9e6}
+.calendar-day.selected{background:#14394b;box-shadow:0 9px 22px #14394b28}
+.time-option{min-width:100px;min-height:47px;border-radius:13px;font-size:12px}
+.time-option.selected{background:#147c83;border-color:#147c83}
+.field input,.field select,.field textarea{min-height:52px;border-radius:14px;background:#fbfcfc;border-color:#dfe8eb;font-size:13px}
+.field textarea{min-height:100px}
+.field label{font-size:11px}
+.primary-action{min-height:56px;border-radius:15px;background:#147c83;font-size:13px;box-shadow:0 13px 26px #147c8324}
+.primary-action:hover:not(:disabled){background:#105f68}
+.booking-side{position:sticky;top:24px;padding:28px 25px;border:1px solid #e4ecef;border-radius:24px;background:#fff;box-shadow:0 16px 45px #16354b0a}
+.side-label{font-size:10px;color:#147c83}
+.side-doctor{font-size:16px}
+.side-specialty{font-size:11px}
+.side-row{padding:13px 0}
+.side-row span,.hours-row{font-size:10px}
+.side-row strong{font-size:11px}
+.articles-section{padding:58px 0 64px;border-top:1px solid #e0e9ed}
+.articles-head h2{font-size:30px}
+.article-list{gap:0 38px}
+.article-link{padding:21px 18px;border:1px solid #e5ecef;border-radius:16px;margin-bottom:12px;background:#fff;transition:.2s}
+.article-link:hover{transform:translateY(-2px);border-color:#b9d7d3;box-shadow:0 12px 28px #16354b0b}
+.article-link strong{font-size:13px}
+.footer{padding:24px 0 36px;border-top:1px solid #e3eaee;color:#8292a0;font-size:11px}
+.modal::backdrop{background:rgba(8,25,38,.62);backdrop-filter:blur(7px)}
+.modal .dialog-content{border:1px solid #e3ebee;border-radius:26px;box-shadow:0 35px 100px #071a2a55}
+.dialog-top h2{font-size:25px}
+.payment-heading{padding:18px;border-radius:18px;background:#f1f7f6;border:1px solid #e0eeeb}
+.payment-icon{width:58px;height:58px;border-radius:17px;background:#fff;border:1px solid #dce9e6}
+.payment-icon img{width:100%;height:100%;object-fit:contain;padding:6px}
+.payment-detail{padding:14px 16px;border:1px solid #e6ecef;border-radius:14px;margin-top:9px}
+.payment-detail strong{font-size:14px}
+.payment-agree{padding:15px;border:1px solid #dcebe6;border-radius:14px;background:#f5faf8}
+.whatsapp-action{border-radius:14px;background:#14835f;box-shadow:0 12px 24px #14835f24}
+.success-icon{box-shadow:0 0 0 10px #e7f5ef}
+@media(max-width:980px){
+ .page{width:min(100% - 38px,760px)}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;min-height:unset;padding:38px 0 42px}
+ .hero-visual{height:470px}
+ .doctor-title{font-size:clamp(34px,5vw,49px)}
+ .doctor-specialty{font-size:15px}
+ .booking-area{grid-template-columns:1fr;gap:24px;padding:42px 0 55px}
+ .booking-side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+ .booking-side>.side-label,.booking-side>.side-doctor,.booking-side>.side-specialty,.booking-side>.side-divider{grid-column:1/-1}
+}
+@media(max-width:680px){
+ .page{width:calc(100% - 28px)}
+ .topbar{height:68px}
+ .top-status{font-size:9px;padding:8px 10px}
+ .hero{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:22px 0 28px}
+ .hero-visual{order:0;height:auto;width:100%;aspect-ratio: .92;max-height:470px;min-height:340px}
+ .doctor-photo{border-radius:27px}
+ .doctor-photo img{object-position:center 16%}
+ .hero-caption{right:12px;left:12px;bottom:12px;padding:12px 14px;border-radius:15px}
+ .hero-caption strong{font-size:12px}
+ .hero-caption-mark{width:36px;height:36px;flex-basis:36px}
+ .hero-copy{order:1;padding:0 3px}
+ .hero-kicker{font-size:10px;margin-bottom:15px;padding:8px 12px}
+ .clinic-title{font-size:12px;margin-bottom:9px}
+ .doctor-title{font-size:clamp(34px,9vw,45px);line-height:1.2;letter-spacing:-.8px}
+ .doctor-specialty{font-size:14px;line-height:1.85;margin-top:14px}
+ .doctor-credential{font-size:11px;margin-top:14px;padding:11px 12px}
+ .bio-note{font-size:12px}
+ .hero-actions{margin-top:17px;gap:8px}
+ .hero-link{min-height:46px;flex:1;font-size:11px;padding:0 12px}
+ .quickfacts{grid-template-columns:1fr;gap:0;padding:8px 0}
+ .quickfact,.quickfact:first-child{padding:12px 3px;border-left:0;border-bottom:1px solid #e8eef0}
+ .quickfact:last-child{border-bottom:0}
+ .quickfact span{font-size:10px;margin-bottom:4px}
+ .quickfact strong{font-size:12px}
+ .booking-area{padding:30px 0 42px;gap:16px}
+ .booking-main{padding:24px 17px 20px;border-radius:22px}
+ .section-title{font-size:29px}
+ .section-intro{font-size:11px}
+ .progress{margin:23px 0 25px;padding-bottom:14px}
+ .progress-step{font-size:9px;gap:6px}
+ .progress-step b{width:24px;height:24px;flex:0 0 24px}
+ .progress-step:not(:last-child):after{margin:0 4px}
+ .booking-step{padding:21px 0 23px}
+ .step-heading{margin-bottom:15px}
+ .step-heading h3{font-size:16px}
+ .step-heading p{font-size:10px}
+ .calendar-weekdays,.calendar-grid{gap:3px}
+ .calendar-weekdays span{font-size:8px;padding:7px 0}
+ .calendar-day{min-height:51px;border-radius:10px}
+ .calendar-day strong{font-size:15px}
+ .calendar-day small{font-size:7px}
+ .calendar-day:after{bottom:4px;width:3px;height:3px}
+ .selected-day-line{gap:6px;flex-wrap:wrap;font-size:9px}
+ .availability-indicator{font-size:9px}
+ .time-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .time-option{min-width:0;min-height:43px;padding:0 5px;font-size:10px;border-radius:11px}
+ .patient-grid{grid-template-columns:1fr;gap:13px}
+ .field.full{grid-column:auto}
+ .field input,.field select,.field textarea{min-height:49px;font-size:13px}
+ .form-footer{display:grid;gap:10px}
+ .primary-action{width:100%;min-height:53px;font-size:12px}
+ .form-footer small{text-align:center;font-size:9px}
+ .booking-side{display:block;padding:22px 18px;border-radius:20px}
+ .side-doctor{font-size:15px}
+ .side-row{padding:11px 0}
+ .articles-section{padding:36px 0 42px}
+ .articles-head{display:block;margin-bottom:17px}
+ .articles-head h2{font-size:24px}
+ .articles-head p{margin-top:7px}
+ .article-list{grid-template-columns:1fr;gap:0}
+ .article-link{margin-bottom:9px;padding:16px 14px}
+ .modal{padding:0;border-radius:0;max-width:none;width:100%;max-height:100%;height:100%;margin:0}
+ .modal .dialog-content{border-radius:0;min-height:100%;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+ .dialog-top h2{font-size:22px}
+ .payment-detail{padding:12px}
+ .dialog-actions{display:grid;grid-template-columns:1fr}
+ .dialog-actions .primary-action,.dialog-actions .dialog-secondary{width:100%}
+ .whatsapp-action{font-size:12px}
+ .footer{display:grid;gap:8px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style></head><body>
 <div class="page"><header class="topbar"><a class="brand" href="/" aria-label="MEDICA"><span class="brand-mark">M</span><span>MEDICA<small>CLINIC BOOKING</small></span></a><div class="topbar-right"><span id="topAvailability" class="top-status"><i></i> الحجز الإلكتروني</span><div id="bookingLangSlot" class="lang-slot" data-medica-no-i18n="true"></div></div></header>
 <main id="page">
