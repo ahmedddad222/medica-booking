@@ -126,7 +126,7 @@
     var wrap=document.createElement('div');
     wrap.id='publicContentCards';
     var cards=[];
-    var textHtml=function(v){return escapeHtml(v).replace(/\\n/g,'<br>')};
+    var textHtml=function(v){return escapeHtml(v).replace(/\r?\n/g,'<br>')};
     if(content.professional_bio){
       cards.push('<section class="card side-card public-content-card"><h3>نبذة عن الأستاذ الدكتور</h3><p>'+textHtml(content.professional_bio)+'</p></section>');
     }
