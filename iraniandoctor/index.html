@@ -532,11 +532,11 @@ dialog.modal{border-radius:26px;background:#fbfdfb}
 .time-option.pending .slot-state{color:#956516}.time-option.booked .slot-state{color:#a53c46}.time-option.available .slot-state{color:#277b59}.time-option.available.selected .slot-state{color:#e8fff2}
 .booking-news-ticker{height:42px;display:flex;align-items:stretch;overflow:hidden;border-bottom:1px solid #861b26;background:#c62836;color:#fff}
 .ticker-label{position:relative;z-index:2;display:flex;align-items:center;flex:0 0 auto;padding:0 17px;background:#861b26;color:#fff;font-size:10px;font-weight:950}
-.ticker-track{min-width:0;flex:1;overflow:hidden;display:flex;align-items:center;background:#c62836}
-.ticker-content{display:flex;align-items:center;gap:0;flex:0 0 auto;width:max-content;max-width:none;white-space:nowrap;direction:ltr;will-change:transform;transform:translate3d(0,0,0)}
-.ticker-group{display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto;gap:26px;width:max-content;max-width:none;padding:0 20px;white-space:nowrap;direction:ltr}
+.ticker-track{min-width:0;flex:1;overflow:hidden;display:flex;flex-direction:row!important;align-items:center;background:#c62836;direction:ltr!important}
+.ticker-content{display:flex!important;flex-direction:row!important;align-items:center;gap:0;flex:0 0 auto;width:max-content;max-width:none;white-space:nowrap;direction:ltr!important;direction:ltr;will-change:transform;transform:translate3d(0,0,0);animation-iteration-count:infinite!important;animation-timing-function:linear!important}
+.ticker-group{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;flex:0 0 auto;gap:26px;width:max-content;max-width:none;padding:0 20px;white-space:nowrap;direction:ltr!important}
 .ticker-group .ticker-message{display:inline-block;flex:0 0 auto;direction:rtl;unicode-bidi:isolate;text-align:right;white-space:nowrap;font-size:10px;font-weight:850;color:#fff}.ticker-group .ticker-separator{color:#ffd9a0;font-size:12px;flex:0 0 auto}
-@keyframes medicaTicker{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--ticker-shift),0,0)}}
+@keyframes medicaTicker{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(max-width:600px){.booking-news-ticker{height:39px}.ticker-label{padding:0 12px;font-size:9px}.ticker-group{gap:18px;padding:0 14px}.ticker-group span{font-size:9px}.ticker-content{animation-duration:12s}.booking-legend{gap:9px 13px;padding:10px;font-size:9px}.time-option{min-width:82px;padding:0 10px}}
 </style>
 <style id="medica-ramadani-mobile-real-fix-v2">
@@ -811,5 +811,5 @@ dialog.modal{border-radius:26px;background:#fbfdfb}
 <a id="successWhatsApp" class="whatsapp-action" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 8.5c.3 2.8 2.2 4.7 5 5l1-1.2 2 .9c-.1 1-.8 1.6-1.8 1.6-3.8-.2-7-3.4-7.2-7.2 0-1 .6-1.7 1.6-1.8l.9 2-1.5.7Z"/></svg>إرسال التفاصيل وصورة التحويل عبر واتساب</a>
 <p class="success-footnote">بعد فتح واتساب، أرفق لقطة شاشة إيصال التحويل يدوياً ثم اضغط إرسال.</p><button id="newBookingBtn" class="dialog-secondary" type="button" style="margin-top:15px">إغلاق</button></div></div></dialog>
 <dialog id="articleDialog" class="modal" aria-labelledby="articleDialogTitle"><div class="dialog-content"><div class="dialog-top"><div><span class="dialog-eyebrow">MEDICAL ARTICLE</span><h2 id="articleDialogTitle">—</h2></div><button class="dialog-close" type="button" data-close="articleDialog" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div id="articleDialogBody" class="article-dialog-body"></div></div></dialog>
-<script src="/booking.js?v=20261212-rtl-pixel-loop-v3"></script><script src="/i18n.js?v=20261021-1"></script>
+<script src="/booking.js?v=20261212-seamless-marquee-v4"></script><script src="/i18n.js?v=20261021-1"></script>
 </body></html>
