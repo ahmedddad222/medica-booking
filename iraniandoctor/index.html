@@ -517,6 +517,28 @@ dialog.modal{border-radius:26px;background:#fbfdfb}
 
 .policy-heading{margin:17px 0 0;color:#17494a;font-size:12px;font-weight:900}.policy-note{margin-top:8px!important}
 .custom-payment-icon{background:#fff;border:1px solid #e6edf0;overflow:hidden}.custom-payment-icon img{width:100%;height:100%;object-fit:contain;padding:5px}.no-articles{padding:22px;border:1px dashed #d7e3e2;border-radius:16px;background:#f6faf9;color:#70827f;text-align:center;font-size:12px;line-height:1.9}
+
+/* Appointment status legend, live slot colors and news ticker */
+.booking-legend{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;border:1px solid #e5ebf2;border-radius:13px;background:#fff;color:#607287;font-size:10px;font-weight:850}
+.booking-legend span{display:inline-flex;align-items:center;gap:7px}
+.legend-dot{width:9px;height:9px;display:inline-block;border-radius:50%;box-shadow:0 0 0 3px #00000008}
+.legend-dot.available{background:#16815b}.legend-dot.pending{background:#d69a27}.legend-dot.booked{background:#c44750}
+.time-option.available{border-color:#cfe9dc;background:#eff9f3;color:#176b4d}
+.time-option.available:hover{border-color:#8bc9a8;background:#e5f5eb;color:#125b40}
+.time-option.available.selected{border-color:#16815b;background:#16815b;color:#fff;box-shadow:0 8px 18px #16815b2b}
+.time-option.pending{border-color:#f0d99d!important;background:#fff7e5!important;color:#956516!important;cursor:not-allowed!important;opacity:1!important}
+.time-option.booked{border-color:#f0c9cd!important;background:#fff0f1!important;color:#a53c46!important;cursor:not-allowed!important;opacity:1!important}
+.time-option .slot-state{display:block;margin-top:3px;font-size:8px;font-weight:900;white-space:nowrap}
+.time-option.pending .slot-state{color:#956516}.time-option.booked .slot-state{color:#a53c46}.time-option.available .slot-state{color:#277b59}.time-option.available.selected .slot-state{color:#e8fff2}
+.booking-news-ticker{height:42px;display:flex;align-items:stretch;overflow:hidden;border-bottom:1px solid #dfe9e8;background:#eaf4f1;color:#174b48}
+.ticker-label{position:relative;z-index:2;display:flex;align-items:center;flex:0 0 auto;padding:0 17px;background:#145b59;color:#fff;font-size:10px;font-weight:950}
+.ticker-track{min-width:0;flex:1;overflow:hidden;display:flex;align-items:center}
+.ticker-content{display:flex;align-items:center;gap:26px;width:max-content;white-space:nowrap;direction:ltr;animation:medicaTicker 34s linear infinite;padding-inline:20px}
+.ticker-content span{direction:rtl;font-size:10px;font-weight:850}.ticker-content b{color:#c39b53;font-size:12px}
+.booking-news-ticker:hover .ticker-content{animation-play-state:paused}
+@keyframes medicaTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-content{animation:none;transform:none}.booking-news-ticker{overflow:auto}}
+@media(max-width:600px){.booking-news-ticker{height:39px}.ticker-label{padding:0 12px;font-size:9px}.ticker-content{gap:18px;animation-duration:27s}.ticker-content span{font-size:9px}.booking-legend{gap:9px 13px;padding:10px;font-size:9px}.time-option{min-width:82px;padding:0 10px}}
 </style>
 <style id="medica-ramadani-mobile-real-fix-v2">
 /* Applied to the actual /ramadani/ page, after every existing theme rule. */
@@ -744,6 +766,7 @@ dialog.modal{border-radius:26px;background:#fbfdfb}
 
 </head><body>
 <div class="page"><header class="topbar"><a class="brand" href="/" aria-label="MEDICA"><span class="brand-mark">M</span><span>MEDICA<small>CLINIC BOOKING</small></span></a><div class="topbar-right"><span id="topAvailability" class="top-status"><i></i> الحجز الإلكتروني</span><div id="bookingLangSlot" class="lang-slot" data-medica-no-i18n="true"></div></div></header>
+<div class="booking-news-ticker" role="region" aria-label="تنبيه الحجز"><div class="ticker-label">تنويه</div><div class="ticker-track"><div class="ticker-content"><span>سارع بحجز موعدك مع البروفيسور رمضاني</span><b>✦</b><span>اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة</span><b>✦</b><span>سيتم تثبيت الموعد بعد مراجعة السكرتير/ة</span><b>✦</b><span>اهتمامك بصحتك يبدأ بخطوة</span><b>✦</b><span>سارع بحجز موعدك مع البروفيسور رمضاني</span><b>✦</b><span>اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة</span></div></div></div>
 <main id="page">
 <section class="hero"><div class="hero-visual"><figure class="doctor-photo"><img id="clinicLogo" alt="صورة البروفيسور رمضاني" hidden><span id="logoFallback" class="photo-fallback">MEDICA</span><figcaption class="hero-caption"><div><strong id="photoCaption">البروفيسور رمضاني</strong><span>اختصاصي العظام والمفاصل والعمود الفقري</span></div></figcaption></figure></div>
 <div class="hero-copy"><span class="hero-kicker">رعاية طبية متخصصة</span><p id="clinicName" class="clinic-title">العيادة التخصصية</p><h1 id="doctorName" class="doctor-title">البروفيسور الإيراني رمضاني</h1>
@@ -759,7 +782,7 @@ dialog.modal{border-radius:26px;background:#fbfdfb}
 <div class="calendar-weekdays"><span>أحد</span><span>اثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span></div><div id="calendarGrid" class="calendar-grid"><div class="time-empty">جارٍ تحميل أيام الحجز...</div></div>
 <div class="selected-day-line"><span>اليوم المختار:</span><strong id="selectedDateText">لم يتم الاختيار</strong><span id="availabilityIndicator" class="availability-indicator" hidden><i></i><span></span></span></div>
 </section>
-<section class="booking-step"><div class="step-heading"><h3>اختيار وقت الحضور</h3><p>الأوقات المتاحة تتحدث تلقائياً عند اختيار اليوم.</p></div><div id="slotsWrap" class="time-empty">اختر يوماً من التقويم لعرض الأوقات.</div></section>
+<section class="booking-step"><div class="step-heading"><h3>اختيار وقت الحضور</h3><p>الأوقات المتاحة تتحدث تلقائياً عند اختيار اليوم.</p></div><div class="booking-legend" aria-label="دليل ألوان المواعيد"><span><i class="legend-dot available"></i> متاح</span><span><i class="legend-dot pending"></i> بانتظار موافقة السكرتير/ة</span><span><i class="legend-dot booked"></i> محجوز</span></div><div id="slotsWrap" class="time-empty">اختر يوماً من التقويم لعرض الأوقات.</div></section>
 <section class="booking-step"><div class="step-heading"><h3>معلومات المريض</h3><p>تُستخدم هذه المعلومات لتسجيل طلب الحجز لدى العيادة.</p></div>
 <form id="bookingForm" novalidate><div class="patient-grid">
 <div class="field"><label for="name">اسم المريض الكامل</label><input id="name" maxlength="120" autocomplete="name" placeholder="اكتب الاسم الكامل" required><small id="nameError" class="field-error"></small></div>
@@ -789,5 +812,5 @@ dialog.modal{border-radius:26px;background:#fbfdfb}
 <a id="successWhatsApp" class="whatsapp-action" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 8.5c.3 2.8 2.2 4.7 5 5l1-1.2 2 .9c-.1 1-.8 1.6-1.8 1.6-3.8-.2-7-3.4-7.2-7.2 0-1 .6-1.7 1.6-1.8l.9 2-1.5.7Z"/></svg>إرسال التفاصيل وصورة التحويل عبر واتساب</a>
 <p class="success-footnote">بعد فتح واتساب، أرفق لقطة شاشة إيصال التحويل يدوياً ثم اضغط إرسال.</p><button id="newBookingBtn" class="dialog-secondary" type="button" style="margin-top:15px">إغلاق</button></div></div></dialog>
 <dialog id="articleDialog" class="modal" aria-labelledby="articleDialogTitle"><div class="dialog-content"><div class="dialog-top"><div><span class="dialog-eyebrow">MEDICAL ARTICLE</span><h2 id="articleDialogTitle">—</h2></div><button class="dialog-close" type="button" data-close="articleDialog" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div id="articleDialogBody" class="article-dialog-body"></div></div></dialog>
-<script src="/booking.js?v=20261209-tour-v2"></script><script src="/i18n.js?v=20261021-1"></script>
+<script src="/booking.js?v=20261212-status-colors-ticker-v1"></script><script src="/i18n.js?v=20261021-1"></script>
 </body></html>
