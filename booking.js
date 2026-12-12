@@ -35,6 +35,10 @@ function renderTicker(messages){
  if(!ticker)return;
  const track=ticker.querySelector('.ticker-track'),content=ticker.querySelector('.ticker-content');
  if(!track||!content)return;
+ // The track itself must stay LTR: in RTL flex layout an oversized
+ // ticker is anchored to the right, while the animation always travels left.
+ track.setAttribute('dir','ltr');
+ track.style.direction='ltr';
  const fallback=[
   'سارع بحجز موعدك مع البروفيسور رمضاني',
   'اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة',
@@ -46,8 +50,10 @@ function renderTicker(messages){
  const lines=source.length?source:fallback;
  ticker.hidden=!lines.length;
  if(!lines.length)return;
+ let buildVersion=0;
  const build=()=>{
   if(!track.isConnected||!content.isConnected)return;
+  const version=++buildVersion;
   content.style.animation='none';
   content.replaceChildren();
   const group=document.createElement('div');
@@ -69,15 +75,26 @@ function renderTicker(messages){
   };
   appendMessages(group);
   content.appendChild(group);
-  const base=Math.max(1,group.getBoundingClientRect().width);
-  const copies=Math.max(2,Math.ceil(track.clientWidth/base)+1);
-  for(let n=1;n<copies;n++)appendMessages(group);
-  const distance=Math.ceil(group.getBoundingClientRect().width);
-  const clone=group.cloneNode(true);
-  clone.setAttribute('aria-hidden','true');
-  content.appendChild(clone);
-  content.style.setProperty('--ticker-shift',`-${distance}px`);
-  content.style.animation=`medicaTicker ${Math.max(16,distance/48)}s linear infinite`;
+  // Let i18n's MutationObserver translate the newly-created messages
+  // before measuring their actual rendered width.
+  requestAnimationFrame(()=>{
+   if(version!==buildVersion||!track.isConnected||!content.isConnected)return;
+   const base=Math.max(1,group.getBoundingClientRect().width);
+   const copies=Math.max(2,Math.ceil(track.clientWidth/base)+1);
+   for(let n=1;n<copies;n++)appendMessages(group);
+   // A second frame lets the observer translate every repeated message.
+   requestAnimationFrame(()=>{
+    if(version!==buildVersion||!track.isConnected||!content.isConnected)return;
+    const distance=Math.ceil(group.getBoundingClientRect().width);
+    const clone=group.cloneNode(true);
+    clone.setAttribute('aria-hidden','true');
+    content.appendChild(clone);
+    content.style.setProperty('--ticker-shift',`-${distance}px`);
+    // Force a clean animation restart after rebuilding the content.
+    void content.offsetWidth;
+    content.style.animation=`medicaTicker ${Math.max(16,distance/48)}s linear infinite`;
+   });
+  });
  };
  const queueBuild=()=>{
   if(tickerBuildQueued)return;
@@ -97,8 +114,6 @@ function renderTicker(messages){
  }
 }
 window.addEventListener('medica:languagechange',function(){
-  // Rebuild after i18n has switched the DOM language; the ticker measures
-  // the rendered text on the next animation frame before starting its loop.
   renderTicker(S.content.ticker_messages);
 });
 function articles(){
