@@ -96,6 +96,11 @@ function renderTicker(messages){
   tickerResizeObserver=true;
  }
 }
+window.addEventListener('medica:languagechange',function(){
+  // Rebuild after i18n has switched the DOM language; the ticker measures
+  // the rendered text on the next animation frame before starting its loop.
+  renderTicker(S.content.ticker_messages);
+});
 function articles(){
  const box=$('articleList');if(!box)return;$('articlesSection').hidden=false;
  if(!S.articles.length){box.innerHTML='<div class="no-articles">لا توجد مقالات منشورة حالياً. تابع صفحة العيادة للاطلاع على الإرشادات الطبية الجديدة.</div>';return;}
