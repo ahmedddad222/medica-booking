@@ -29,26 +29,72 @@ async function loadContent(){
  if(rest){$('professionalBio').textContent=rest;$('professionalBio').hidden=false;}
  }catch(e){}
 }
-let tickerMessages=[],tickerResizeBound=false;
+let tickerResizeObserver=null,tickerBuildQueued=false;
 function renderTicker(messages){
- const ticker=document.querySelector('.booking-news-ticker');if(!ticker)return;
- const track=ticker.querySelector('.ticker-track'),content=ticker.querySelector('.ticker-content');if(!track||!content)return;
- const fallback=['سارع بحجز موعدك مع البروفيسور رمضاني','اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة','سيتم تثبيت الموعد بعد مراجعة السكرتير/ة','اهتمامك بصحتك يبدأ بخطوة'];
- tickerMessages=(Array.isArray(messages)?messages:[]).map(x=>String(x||'').trim()).filter(Boolean).slice(0,20);
- const source=tickerMessages.length?tickerMessages:fallback;
- if(!source.length){ticker.hidden=true;return;}ticker.hidden=false;
+ const ticker=document.querySelector('.booking-news-ticker');
+ if(!ticker)return;
+ const track=ticker.querySelector('.ticker-track'),content=ticker.querySelector('.ticker-content');
+ if(!track||!content)return;
+ const fallback=[
+  'سارع بحجز موعدك مع البروفيسور رمضاني',
+  'اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة',
+  'سيتم تثبيت الموعد بعد مراجعة السكرتير/ة',
+  'اهتمامك بصحتك يبدأ بخطوة'
+ ];
+ const source=(Array.isArray(messages)?messages:[])
+  .map(value=>String(value??'').trim()).filter(Boolean).slice(0,20);
+ const lines=source.length?source:fallback;
+ ticker.hidden=!lines.length;
+ if(!lines.length)return;
  const build=()=>{
-  const makeSet=target=>{source.forEach((value)=>{const span=document.createElement('span');span.textContent=value;target.appendChild(span);const sep=document.createElement('b');sep.textContent='✦';target.appendChild(sep);});};
-  content.style.animation='none';content.replaceChildren();
-  const group=document.createElement('div');group.className='ticker-group';makeSet(group);content.appendChild(group);
-  const base=Math.max(1,group.getBoundingClientRect().width),needed=Math.min(20,Math.max(1,Math.ceil(track.clientWidth/base)+1));
-  for(let i=1;i<needed;i++)makeSet(group);
-  content.appendChild(group.cloneNode(true));
-  const width=group.getBoundingClientRect().width;
-  content.style.animation='medicaTicker '+Math.max(18,width/55)+'s linear infinite';
+  if(!track.isConnected||!content.isConnected)return;
+  content.style.animation='none';
+  content.replaceChildren();
+  const group=document.createElement('div');
+  group.className='ticker-group';
+  group.setAttribute('dir','ltr');
+  const appendMessages=target=>{
+   for(const value of lines){
+    const phrase=document.createElement('span');
+    phrase.className='ticker-message';
+    phrase.setAttribute('dir','rtl');
+    phrase.textContent=value;
+    target.appendChild(phrase);
+    const separator=document.createElement('b');
+    separator.className='ticker-separator';
+    separator.setAttribute('aria-hidden','true');
+    separator.textContent='✦';
+    target.appendChild(separator);
+   }
+  };
+  appendMessages(group);
+  content.appendChild(group);
+  const base=Math.max(1,group.getBoundingClientRect().width);
+  const copies=Math.max(2,Math.ceil(track.clientWidth/base)+1);
+  for(let n=1;n<copies;n++)appendMessages(group);
+  const distance=Math.ceil(group.getBoundingClientRect().width);
+  const clone=group.cloneNode(true);
+  clone.setAttribute('aria-hidden','true');
+  content.appendChild(clone);
+  content.style.setProperty('--ticker-shift',`-${distance}px`);
+  content.style.animation=`medicaTicker ${Math.max(16,distance/48)}s linear infinite`;
  };
- build();
- if(!tickerResizeBound){tickerResizeBound=true;window.addEventListener('resize',build,{passive:true});}
+ const queueBuild=()=>{
+  if(tickerBuildQueued)return;
+  tickerBuildQueued=true;
+  const run=()=>{tickerBuildQueued=false;build();};
+  if(document.fonts&&document.fonts.ready){
+   document.fonts.ready.then(()=>requestAnimationFrame(run));
+  }else requestAnimationFrame(run);
+ };
+ queueBuild();
+ if(!tickerResizeObserver&&'ResizeObserver' in window){
+  tickerResizeObserver=new ResizeObserver(queueBuild);
+  tickerResizeObserver.observe(track);
+ }else if(!tickerResizeObserver){
+  window.addEventListener('resize',queueBuild,{passive:true});
+  tickerResizeObserver=true;
+ }
 }
 function articles(){
  const box=$('articleList');if(!box)return;$('articlesSection').hidden=false;
