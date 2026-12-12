@@ -23,11 +23,33 @@ function applyClinic(ctx){
 }
 function hours(list){$('hoursList').innerHTML=!list.length?'<p class="no-articles">لم يتم تحديد أوقات الدوام للعرض.</p>':list.map(h=>'<div class="hours-row"><span>'+days[Number(h.weekday)]+'</span><strong>'+time(h.start_time)+' – '+time(h.end_time)+'</strong></div>').join('');}
 async function loadContent(){
- try{const r=await fetch(contentApi(),{cache:'no-store'});if(!r.ok)return;const data=await r.json();S.content=data.content||{};S.articles=Array.isArray(data.articles)?data.articles:[];articles();
+ try{const r=await fetch(contentApi(),{cache:'no-store'});if(!r.ok)return;const data=await r.json();S.content=data.content||{};S.articles=Array.isArray(data.articles)?data.articles:[];renderTicker(S.content.ticker_messages);articles();
  const c=S.ctx&&S.ctx.clinic||{},lines=String(S.content.professional_bio||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const rest=lines.filter(line=>![c.doctor_name,c.tagline,c.specialty].filter(Boolean).some(v=>line===String(v).trim())).join('\n');
  if(rest){$('professionalBio').textContent=rest;$('professionalBio').hidden=false;}
  }catch(e){}
+}
+let tickerMessages=[],tickerResizeBound=false;
+function renderTicker(messages){
+ const ticker=document.querySelector('.booking-news-ticker');if(!ticker)return;
+ const track=ticker.querySelector('.ticker-track'),content=ticker.querySelector('.ticker-content');if(!track||!content)return;
+ const fallback=[...content.querySelectorAll('.ticker-group:first-child span')].map(x=>x.textContent.trim()).filter(Boolean);
+ tickerMessages=(Array.isArray(messages)?messages:[]).map(x=>String(x||'').trim()).filter(Boolean).slice(0,20);
+ const source=tickerMessages.length?tickerMessages:fallback;
+ if(!source.length){ticker.hidden=true;return;}ticker.hidden=false;
+ const build=()=>{
+  const makeSet=target=>{source.forEach((value)=>{const span=document.createElement('span');span.textContent=value;target.appendChild(span);const sep=document.createElement('b');sep.textContent='✦';target.appendChild(sep);});};
+  content.style.animation='none';content.replaceChildren();
+  const group=document.createElement('div');group.className='ticker-group';makeSet(group);content.appendChild(group);
+  const base=Math.max(1,group.getBoundingClientRect().width),needed=Math.min(20,Math.max(1,Math.ceil(track.clientWidth/base)+1));
+  for(let i=1;i<needed;i++)makeSet(group);
+  content.appendChild(group.cloneNode(true));
+  const width=group.getBoundingClientRect().width;
+  content.style.animationDuration=Math.max(18,width/55)+'s';
+  content.style.animationName='medicaTicker';
+ };
+ build();
+ if(!tickerResizeBound){tickerResizeBound=true;window.addEventListener('resize',build,{passive:true});}
 }
 function articles(){
  const box=$('articleList');if(!box)return;$('articlesSection').hidden=false;
