@@ -533,10 +533,11 @@ dialog.modal{border-radius:26px;background:#fbfdfb}
 .booking-news-ticker{height:42px;display:flex;align-items:stretch;overflow:hidden;border-bottom:1px solid #861b26;background:#c62836;color:#fff}
 .ticker-label{position:relative;z-index:2;display:flex;align-items:center;flex:0 0 auto;padding:0 17px;background:#861b26;color:#fff;font-size:10px;font-weight:950}
 .ticker-track{min-width:0;flex:1;overflow:hidden;display:flex;align-items:center;background:#c62836}
-.ticker-content{display:flex;align-items:center;gap:26px;width:max-content;white-space:nowrap;direction:ltr;animation:medicaTicker 30s linear infinite;padding-inline:20px;will-change:transform}
-.ticker-content span{direction:rtl;font-size:10px;font-weight:850;color:#fff}.ticker-content b{color:#ffd9a0;font-size:12px}
-@keyframes medicaTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:600px){.booking-news-ticker{height:39px}.ticker-label{padding:0 12px;font-size:9px}.ticker-content{gap:18px;animation-duration:24s}.ticker-content span{font-size:9px}.booking-legend{gap:9px 13px;padding:10px;font-size:9px}.time-option{min-width:82px;padding:0 10px}}
+.ticker-content{display:flex;align-items:center;gap:0;width:max-content;white-space:nowrap;direction:ltr;animation:medicaTicker 30s linear infinite;will-change:transform;transform:translate3d(0,0,0)}
+.ticker-group{display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto;gap:26px;width:max-content;padding:0 20px;white-space:nowrap;direction:ltr}
+.ticker-group span{direction:rtl;font-size:10px;font-weight:850;color:#fff}.ticker-group b{color:#ffd9a0;font-size:12px;flex:0 0 auto}
+@keyframes medicaTicker{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:600px){.booking-news-ticker{height:39px}.ticker-label{padding:0 12px;font-size:9px}.ticker-group{gap:18px;padding:0 14px}.ticker-group span{font-size:9px}.ticker-content{animation-duration:24s}.booking-legend{gap:9px 13px;padding:10px;font-size:9px}.time-option{min-width:82px;padding:0 10px}}
 </style>
 <style id="medica-ramadani-mobile-real-fix-v2">
 /* Applied to the actual /ramadani/ page, after every existing theme rule. */
@@ -764,7 +765,7 @@ dialog.modal{border-radius:26px;background:#fbfdfb}
 
 </head><body>
 <div class="page"><header class="topbar"><a class="brand" href="/" aria-label="MEDICA"><span class="brand-mark">M</span><span>MEDICA<small>CLINIC BOOKING</small></span></a><div class="topbar-right"><span id="topAvailability" class="top-status"><i></i> الحجز الإلكتروني</span><div id="bookingLangSlot" class="lang-slot" data-medica-no-i18n="true"></div></div></header>
-<div class="booking-news-ticker" role="region" aria-label="تنبيه الحجز"><div class="ticker-label">تنويه</div><div class="ticker-track"><div class="ticker-content"><span>سارع بحجز موعدك مع البروفيسور رمضاني</span><b>✦</b><span>اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة</span><b>✦</b><span>سيتم تثبيت الموعد بعد مراجعة السكرتير/ة</span><b>✦</b><span>اهتمامك بصحتك يبدأ بخطوة</span><b>✦</b><span>سارع بحجز موعدك مع البروفيسور رمضاني</span><b>✦</b><span>اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة</span><b>✦</b><span>سيتم تثبيت الموعد بعد مراجعة السكرتير/ة</span><b>✦</b><span>اهتمامك بصحتك يبدأ بخطوة</span><b>✦</b></div></div></div>
+<div class="booking-news-ticker" role="region" aria-label="تنبيه الحجز"><div class="ticker-label">تنويه</div><div class="ticker-track"><div class="ticker-content"><div class="ticker-group"><span>سارع بحجز موعدك مع البروفيسور رمضاني</span><b>✦</b><span>اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة</span><b>✦</b><span>سيتم تثبيت الموعد بعد مراجعة السكرتير/ة</span><b>✦</b><span>اهتمامك بصحتك يبدأ بخطوة</span><b>✦</b></div><div class="ticker-group"><span>سارع بحجز موعدك مع البروفيسور رمضاني</span><b>✦</b><span>اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة</span><b>✦</b><span>سيتم تثبيت الموعد بعد مراجعة السكرتير/ة</span><b>✦</b><span>اهتمامك بصحتك يبدأ بخطوة</span><b>✦</b></div></div></div></div>
 <main id="page">
 <section class="hero"><div class="hero-visual"><figure class="doctor-photo"><img id="clinicLogo" alt="صورة البروفيسور رمضاني" hidden><span id="logoFallback" class="photo-fallback">MEDICA</span><figcaption class="hero-caption"><div><strong id="photoCaption">البروفيسور رمضاني</strong><span>اختصاصي العظام والمفاصل والعمود الفقري</span></div></figcaption></figure></div>
 <div class="hero-copy"><span class="hero-kicker">رعاية طبية متخصصة</span><p id="clinicName" class="clinic-title">العيادة التخصصية</p><h1 id="doctorName" class="doctor-title">البروفيسور الإيراني رمضاني</h1>
