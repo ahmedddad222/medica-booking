@@ -99,7 +99,7 @@ function renderTimes(){
  const slotButton=x=>{
   if(x.status==='pending')return '<button type="button" class="time-option time-unavailable pending" disabled aria-disabled="true"><span>'+time(x.time)+'</span><small class="slot-state">قيد مراجعة السكرتير</small></button>';
   if(x.status==='booked')return '<button type="button" class="time-option time-unavailable booked" disabled aria-disabled="true"><span>'+time(x.time)+'</span><small class="slot-state">محجوز</small></button>';
-  return '<button type="button" class="time-option'+(S.time===x.time?' selected':'')+'" data-time="'+x.time+'">'+time(x.time)+'</button>';
+  return '<button type="button" class="time-option available'+(S.time===x.time?' selected':'')+'" data-time="'+x.time+'"><span>'+time(x.time)+'</span><small class="slot-state">متاح</small></button>';
  };
  const fullNote=S.slots.length===0?'<p class="time-empty">كل أوقات هذا اليوم محجوزة أو بانتظار تأكيد السكرتير/ة. اختر يوماً آخر.</p>':'';
  $('slotsWrap').innerHTML='<div class="time-groups">'+groups.map(g=>'<section><div class="time-group-title">'+g.name+'</div><div class="time-options">'+g.items.map(slotButton).join('')+'</div></section>').join('')+'</div>'+fullNote;
