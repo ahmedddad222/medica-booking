@@ -33,7 +33,7 @@ let tickerMessages=[],tickerResizeBound=false;
 function renderTicker(messages){
  const ticker=document.querySelector('.booking-news-ticker');if(!ticker)return;
  const track=ticker.querySelector('.ticker-track'),content=ticker.querySelector('.ticker-content');if(!track||!content)return;
- const fallback=[...content.querySelectorAll('.ticker-group:first-child span')].map(x=>x.textContent.trim()).filter(Boolean);
+ const fallback=['سارع بحجز موعدك مع البروفيسور رمضاني','اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة','سيتم تثبيت الموعد بعد مراجعة السكرتير/ة','اهتمامك بصحتك يبدأ بخطوة'];
  tickerMessages=(Array.isArray(messages)?messages:[]).map(x=>String(x||'').trim()).filter(Boolean).slice(0,20);
  const source=tickerMessages.length?tickerMessages:fallback;
  if(!source.length){ticker.hidden=true;return;}ticker.hidden=false;
@@ -45,8 +45,7 @@ function renderTicker(messages){
   for(let i=1;i<needed;i++)makeSet(group);
   content.appendChild(group.cloneNode(true));
   const width=group.getBoundingClientRect().width;
-  content.style.animationDuration=Math.max(18,width/55)+'s';
-  content.style.animationName='medicaTicker';
+  content.style.animation='medicaTicker '+Math.max(18,width/55)+'s linear infinite';
  };
  build();
  if(!tickerResizeBound){tickerResizeBound=true;window.addEventListener('resize',build,{passive:true});}
