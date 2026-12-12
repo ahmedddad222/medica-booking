@@ -35,10 +35,12 @@ function renderTicker(messages){
  if(!ticker)return;
  const track=ticker.querySelector('.ticker-track'),content=ticker.querySelector('.ticker-content');
  if(!track||!content)return;
- // The track itself must stay LTR: in RTL flex layout an oversized
- // ticker is anchored to the right, while the animation always travels left.
+ // Keep the ticker's physical layout LTR regardless of the page language.
+ ticker.style.direction='ltr';
  track.setAttribute('dir','ltr');
  track.style.direction='ltr';
+ content.setAttribute('dir','ltr');
+ content.style.direction='ltr';
  const fallback=[
   'سارع بحجز موعدك مع البروفيسور رمضاني',
   'اختر الوقت المناسب لك وأرسل طلب الحجز بسهولة',
@@ -50,15 +52,14 @@ function renderTicker(messages){
  const lines=source.length?source:fallback;
  ticker.hidden=!lines.length;
  if(!lines.length)return;
- let buildVersion=0;
  const build=()=>{
   if(!track.isConnected||!content.isConnected)return;
-  const version=++buildVersion;
   content.style.animation='none';
   content.replaceChildren();
   const group=document.createElement('div');
   group.className='ticker-group';
   group.setAttribute('dir','ltr');
+  group.style.direction='ltr';
   const appendMessages=target=>{
    for(const value of lines){
     const phrase=document.createElement('span');
@@ -75,24 +76,23 @@ function renderTicker(messages){
   };
   appendMessages(group);
   content.appendChild(group);
-  // Let i18n's MutationObserver translate the newly-created messages
-  // before measuring their actual rendered width.
+  // Wait for i18n's MutationObserver to translate newly-added ticker text.
   requestAnimationFrame(()=>{
-   if(version!==buildVersion||!track.isConnected||!content.isConnected)return;
    const base=Math.max(1,group.getBoundingClientRect().width);
    const copies=Math.max(2,Math.ceil(track.clientWidth/base)+1);
    for(let n=1;n<copies;n++)appendMessages(group);
-   // A second frame lets the observer translate every repeated message.
+   // Translations and font layout settle before the exact duplicate is made.
    requestAnimationFrame(()=>{
-    if(version!==buildVersion||!track.isConnected||!content.isConnected)return;
-    const distance=Math.ceil(group.getBoundingClientRect().width);
+    if(!track.isConnected||!content.isConnected)return;
     const clone=group.cloneNode(true);
     clone.setAttribute('aria-hidden','true');
     content.appendChild(clone);
-    content.style.setProperty('--ticker-shift',`-${distance}px`);
-    // Force a clean animation restart after rebuilding the content.
+    const distance=Math.max(1,group.getBoundingClientRect().width);
+    const duration=Math.max(16,distance/48);
+    content.style.setProperty('--ticker-duration',duration+'s');
+    // -50% is exactly one of the two identical groups, independent of RTL.
     void content.offsetWidth;
-    content.style.animation=`medicaTicker ${Math.max(16,distance/48)}s linear infinite`;
+    content.style.animation='medicaTicker var(--ticker-duration) linear infinite';
    });
   });
  };
@@ -114,7 +114,7 @@ function renderTicker(messages){
  }
 }
 window.addEventListener('medica:languagechange',function(){
-  renderTicker(S.content.ticker_messages);
+ renderTicker(S.content.ticker_messages);
 });
 function articles(){
  const box=$('articleList');if(!box)return;$('articlesSection').hidden=false;
