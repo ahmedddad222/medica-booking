@@ -168,7 +168,8 @@ function progress(){
  steps[0].className='progress-step'+(has?' done':' active');steps[1].className='progress-step'+(has?(ok?' done':' active'):'');steps[2].className='progress-step'+(has&&ok?' active':'');
 }
 function updateAvailabilityTicker(count){
- renderTicker(count===1?['تبقى حجز واحد فقط، سارع بالحجز']:S.content.ticker_messages);
+ const messages=count===1?['تبقى حجز واحد فقط، سارع بالحجز']:count===2?['تبقى مقعدين فقط، سارع بالحجز']:S.content.ticker_messages;
+ renderTicker(messages);
 }
 function availability(count){
  const cfg=S.ctx.booking||{},last=Math.max(1,Number(cfg.availability_last_threshold||1)),low=Math.max(last,Number(cfg.availability_low_threshold||3)),tone=count===0?'full':count===1?'last':count<=low?'low':'good',label=count===0?'اكتمل الحجز':count===1?'مواعيد محدودة متبقية':count<=low?'مواعيد محدودة متبقية':'المواعيد متاحة';
