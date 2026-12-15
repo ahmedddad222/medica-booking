@@ -152,7 +152,7 @@ async function refreshCalendarAvailability(){
     if(!r.ok)throw new Error(d.error||'تعذر تحميل الأوقات');
     const slots=Array.isArray(d.slots)?d.slots:(d.all_slots||[]).filter(x=>x.status==='available').map(x=>x.time);
     const allSlots=Array.isArray(d.all_slots)?d.all_slots:[];
-    S.dayAvailability[k]=slots.length>0||allSlots.some(x=>x.status==='pending');
+    S.dayAvailability[k]=allSlots.length>0||slots.length>0;
    }catch(e){S.dayAvailability[k]=null;}
   }
  });
