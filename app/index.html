@@ -1017,9 +1017,13 @@
 
               <div class="ob-policy-grid">
                 <label class="field ob-select-card">
-                  <span>عدد المقاعد المحجوبة</span>
+                  <span>المقاعد المحجوبة حالياً</span>
                   <input id="bookingReservedSeats" type="number" min="0" max="500" step="1" value="40" inputmode="numeric" />
                 </label>
+              </div>
+              <div class="ob-save-bar">
+                <span id="bookingCapacityHint" class="booking-save-hint">كل ضغطة تفتح مقعداً واحداً فقط، دون المساس بالمواعيد المؤكدة.</span>
+                <button id="releaseOneReservedSeatBtn" class="btn light ob-save-btn" type="button">فك مقعد واحد</button>
               </div>
               <div class="ob-info-note">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
