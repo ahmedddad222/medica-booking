@@ -185,7 +185,7 @@ async function getSlots(){
   const r=await fetch(api()+'?api=slots&date='+encodeURIComponent(requestedDate),{cache:'no-store'}),d=await r.json();
   if(requestId!==S.slotRequest||S.date!==requestedDate)return;
   if(!r.ok)throw new Error(d.error||'تعذر تحميل الأوقات');
-  S.items=(d.all_slots||[]).map(x=>({time:String(x.time||'').slice(0,5),status:['booked','pending','blocked'].includes(x.status)?x.status:'available'})).filter(x=>/^\\d{2}:\\d{2}$/.test(x.time));
+  S.items=(d.all_slots||[]).map(x=>({time:String(x.time||'').slice(0,5),status:['booked','pending','blocked'].includes(x.status)?x.status:'available'})).filter(x=>/^\d{2}:\d{2}$/.test(x.time));
   if(!S.items.length)S.items=(d.slots||[]).map(t=>({time:String(t).slice(0,5),status:'available'}));
   S.slots=S.items.filter(x=>x.status==='available').map(x=>x.time);
   // The visible remaining count is the number of slots currently released to visitors.
