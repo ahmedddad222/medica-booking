@@ -114,7 +114,7 @@ function renderTicker(messages){
  }
 }
 window.addEventListener('medica:languagechange',function(){
- renderTicker(S.content.ticker_messages);
+ updateAvailabilityTicker(S.remainingCapacity);
 });
 function articles(){
  const box=$('articleList');if(!box)return;$('articlesSection').hidden=false;
@@ -167,11 +167,14 @@ function progress(){
  const ok=validName()&&validPhone()&&validAge()&&validGender(),steps=document.querySelectorAll('.progress-step'),has=S.date&&S.time;
  steps[0].className='progress-step'+(has?' done':' active');steps[1].className='progress-step'+(has?(ok?' done':' active'):'');steps[2].className='progress-step'+(has&&ok?' active':'');
 }
+function updateAvailabilityTicker(count){
+ renderTicker(count===1?['تبقى حجز واحد فقط، سارع بالحجز']:S.content.ticker_messages);
+}
 function availability(count){
- const cfg=S.ctx.booking||{},last=Math.max(1,Number(cfg.availability_last_threshold||1)),low=Math.max(last,Number(cfg.availability_low_threshold||3)),tone=count===0?'full':count===1?'last':count<=low?'low':'good',label=count===0?'اكتمل الحجز':count===1?'تبقى حجز واحد فقط، سارع بالحجز':count<=low?'مواعيد محدودة متبقية':'المواعيد متاحة';
+ const cfg=S.ctx.booking||{},last=Math.max(1,Number(cfg.availability_last_threshold||1)),low=Math.max(last,Number(cfg.availability_low_threshold||3)),tone=count===0?'full':count===1?'last':count<=low?'low':'good',label=count===0?'اكتمل الحجز':count===1?'مواعيد محدودة متبقية':count<=low?'مواعيد محدودة متبقية':'المواعيد متاحة';
  const e=$('availabilityIndicator');e.className='availability-indicator '+tone;e.querySelector('span').textContent=label+(count===0?'':' · المتبقي '+count+' مقعد');e.hidden=false;
  const top=$('topAvailability');top.className='top-status '+tone;top.innerHTML='<i></i>'+label+(count===0?'':' · '+count+' مقعد متبقٍ');
- renderTicker(count===1?['تبقى حجز واحد فقط، سارع بالحجز · 1 مقعد متبقٍ']:S.content.ticker_messages);
+ updateAvailabilityTicker(count);
 }
 function selectDate(k,load=true){S.date=k;S.time='';S.items=[];S.slots=[];$('selectedDateText').textContent=date(k);renderCalendar();$('slotsWrap').innerHTML='<p class="time-empty">جارٍ تحميل الأوقات المتاحة...</p>';$('availabilityIndicator').hidden=true;validate();if(load!==false)getSlots();}
 async function getSlots(){
