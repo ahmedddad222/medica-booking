@@ -994,6 +994,31 @@
               </div>
             </section>
 
+            <section id="bookingCapacityPanel" class="panel ob-card">
+              <div class="ob-section-head">
+                <div class="ob-section-title">
+                  <span class="ob-section-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>
+                  </span>
+                  <div><h3>إدارة المقاعد المحجوبة — الجمعة</h3><p>حدد عدد المقاعد التي تبقى محجوبة مبدئياً في كل يوم جمعة.</p></div>
+                </div>
+              </div>
+              <div class="ob-policy-grid">
+                <label class="field ob-select-card">
+                  <span>عدد المقاعد المحجوبة</span>
+                  <input id="bookingReservedSeats" type="number" min="0" max="500" step="1" value="40" inputmode="numeric" />
+                </label>
+              </div>
+              <div class="ob-info-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <div><strong>الحجب لا يرتبط بوقت محدد</strong><span>المراجع يختار أي وقت متاح. المواعيد المسجلة فعلياً تُحتسب ضمن العدد المحجوب أولاً، والطلبات المعلقة تستهلك مقعداً من السعة المفتوحة. خفض العدد يفتح المقاعد تدريجياً.</span></div>
+              </div>
+              <div class="ob-save-bar">
+                <span id="bookingCapacityHint" class="booking-save-hint">يُطبق هذا الإعداد على أيام الجمعة فقط.</span>
+                <button id="saveBookingCapacityBtn" class="btn primary ob-save-btn" type="button">حفظ سعة الجمعة</button>
+              </div>
+            </section>
+
             <section class="panel ob-card">
               <div class="ob-section-head">
                 <div class="ob-section-title">
