@@ -23,7 +23,7 @@ function applyClinic(ctx){
 }
 function hours(list){$('hoursList').innerHTML=!list.length?'<p class="no-articles">لم يتم تحديد أوقات الدوام للعرض.</p>':list.map(h=>'<div class="hours-row"><span>'+days[Number(h.weekday)]+'</span><strong>'+time(h.start_time)+' – '+time(h.end_time)+'</strong></div>').join('');}
 async function loadContent(){
- try{const r=await fetch(contentApi(),{cache:'no-store'});if(!r.ok)return;const data=await r.json();S.content=data.content||{};S.articles=Array.isArray(data.articles)?data.articles:[];renderTicker(S.content.ticker_messages);articles();
+ try{const r=await fetch(contentApi(),{cache:'no-store'});if(!r.ok)return;const data=await r.json();S.content=data.content||{};S.articles=Array.isArray(data.articles)?data.articles:[];updateAvailabilityTicker(S.remainingCapacity);articles();
  const c=S.ctx&&S.ctx.clinic||{},lines=String(S.content.professional_bio||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const rest=lines.filter(line=>![c.doctor_name,c.tagline,c.specialty].filter(Boolean).some(v=>line===String(v).trim())).join('\n');
  if(rest){$('professionalBio').textContent=rest;$('professionalBio').hidden=false;}
