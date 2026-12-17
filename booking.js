@@ -168,7 +168,19 @@ function progress(){
  steps[0].className='progress-step'+(has?' done':' active');steps[1].className='progress-step'+(has?(ok?' done':' active'):'');steps[2].className='progress-step'+(has&&ok?' active':'');
 }
 function updateAvailabilityTicker(count){
- const messages=count===1?['تبقى حجز واحد فقط، سارع بالحجز']:count===2?['تبقى مقعدين فقط، سارع بالحجز']:S.content.ticker_messages;
+ const ticker=document.querySelector('.booking-news-ticker');
+ if(!ticker)return;
+ const available=Math.max(0,Number(count)||0);
+ if(available===0){
+  ticker.hidden=true;
+  return;
+ }
+ ticker.hidden=false;
+ const messages=available===1
+  ?['📣 حجز واحد فقط متاح. سارع بالحجز!']
+  :available===2
+   ?['📣 توفّر حجزين بسبب التأجيل. احجز الآن!']
+   :S.content.ticker_messages;
  renderTicker(messages);
 }
 function availability(count){
