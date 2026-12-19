@@ -20,6 +20,33 @@
 
   function readAccount() {
     try {
+      let authUser = null;
+      const authKeyPart = "sb-kpnlechlpdpoivrafehl-auth-token";
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || !key.includes(authKeyPart)) continue;
+        try {
+          const session = JSON.parse(localStorage.getItem(key) || "null");
+          authUser = session?.user || session?.currentSession?.user || null;
+        } catch (_) {}
+        if (authUser) break;
+      }
+
+      if (authUser) {
+        if (String(authUser.email || "").trim().toLowerCase() !== TARGET_EMAIL) return null;
+        const userId = String(authUser.id || TARGET_EMAIL);
+        let cached = null;
+        try {
+          cached = JSON.parse(localStorage.getItem(CACHE_PREFIX + userId) || "null");
+        } catch (_) {}
+        return {
+          id: userId,
+          email: TARGET_EMAIL,
+          role: cached?.membership?.role || "",
+          doctorName: cached?.clinic?.doctor_name || ""
+        };
+      }
+
       const userId = localStorage.getItem(LAST_USER_KEY);
       if (userId) {
         const raw = localStorage.getItem(CACHE_PREFIX + userId);
@@ -34,17 +61,6 @@
             };
           }
         }
-      }
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (!key || !key.includes("auth-token")) continue;
-        try {
-          const session = JSON.parse(localStorage.getItem(key) || "null");
-          const user = session?.user || session?.currentSession?.user;
-          if (String(user?.email || "").trim().toLowerCase() === TARGET_EMAIL) {
-            return { id: String(user.id || TARGET_EMAIL), email: TARGET_EMAIL, role: "", doctorName: "" };
-          }
-        } catch (_) {}
       }
     } catch (_) {}
     return null;
