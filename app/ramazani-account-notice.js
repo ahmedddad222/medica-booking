@@ -199,11 +199,8 @@
     const staffApp = document.getElementById("staffApp");
     if (!staffApp || staffApp.classList.contains("hidden")) return;
 
-    const secretaryMarker = staffApp.querySelector(".secretary-only");
-    const isSecretary = account.role === "secretary" ||
-      (secretaryMarker && getComputedStyle(secretaryMarker).display !== "none");
-    if (!isSecretary) return;
-
+    // This exact authenticated email is the dedicated Ramazani secretary account.
+    // Avoid relying on role-only CSS markers, which can be hidden during initial render.
     activeUserKey = account.id;
     if (account.doctorName !== lastCachedDoctorName) {
       lastCachedDoctorName = account.doctorName;
