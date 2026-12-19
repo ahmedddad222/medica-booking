@@ -10,6 +10,8 @@
   let notice = null;
   let repeatTimer = null;
   let activeUserKey = "";
+  let savedNameOverride = null;
+  let lastCachedDoctorName = null;
 
   const normalize = value => String(value || "")
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
@@ -134,9 +136,25 @@
   }
 
   function getCurrentDoctorName(account) {
+    if (savedNameOverride !== null) return savedNameOverride;
+    if (account.doctorName) return account.doctorName;
     const field = document.getElementById("doctorNameInput");
-    if (field && field.value.trim()) return field.value.trim();
-    return account.doctorName || "";
+    return field ? field.value.trim() : "";
+  }
+
+  function watchSavedClinicName() {
+    const stack = document.getElementById("toastStack");
+    if (!stack || stack.dataset.ramazaniWatch === "1") return;
+    stack.dataset.ramazaniWatch = "1";
+    new MutationObserver(records => {
+      const addedText = records.flatMap(record => Array.from(record.addedNodes || []))
+        .map(node => node.textContent || "").join(" ");
+      if (!addedText.includes("تم حفظ هوية وبيانات العيادة")) return;
+      const field = document.getElementById("doctorNameInput");
+      if (!field) return;
+      savedNameOverride = field.value.trim();
+      if (isRamazani(savedNameOverride) && activeUserKey) markResolved(activeUserKey);
+    }).observe(stack, { childList: true, subtree: true, characterData: true });
   }
 
   function isRamazani(name) {
@@ -171,6 +189,11 @@
     if (!isSecretary) return;
 
     activeUserKey = account.id;
+    if (account.doctorName !== lastCachedDoctorName) {
+      lastCachedDoctorName = account.doctorName;
+      savedNameOverride = null;
+    }
+    watchSavedClinicName();
     const name = getCurrentDoctorName(account);
     if (isRamazani(name)) {
       markResolved(account.id);
