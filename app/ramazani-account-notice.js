@@ -129,8 +129,8 @@
         <svg viewBox="0 0 24 24"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3Z"/><path d="M12 9v5"/><path d="M12 17.5h.01"/></svg>
       </div>
       <div class="mrn-copy">
-        <h2 class="mrn-title">⚠️ تنبيه نهائي — مخالفة تعليمات الحساب</h2>
-        <p class="mrn-text">استخدام حساب واحد لأكثر من دكتور مخالفة ممنوعة، وقد سبق التنبيه عليها. يجب إعادة الحساب فوراً إلى الدكتور الأصلي وإيقاف الاستخدام المشترك. استمرار المخالفة سيؤدي إلى حذف الحساب نهائياً دون إنذار آخر.</p>
+        <h2 class="mrn-title">تنبيه من إدارة MEDICA</h2>
+        <p class="mrn-text">هذا الحساب مخصص للدكتور رمضاني فقط. يرجى عدم استخدام الحساب لإدارة بيانات أو حجوزات دكتور آخر، والالتزام بتخصيص الحساب للطبيب الأصلي. شكراً لتعاونكم.</p>
       </div>
       <button class="mrn-close" type="button">إغلاق</button>
     `;
@@ -212,11 +212,6 @@
       markResolved(account.id);
       return;
     }
-    if (isResolved(account.id)) {
-      if (notice) notice.hidden = true;
-      return;
-    }
-
     addStyles();
     createNotice();
     if (!repeatTimer) notice.hidden = false;
