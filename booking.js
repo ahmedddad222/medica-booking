@@ -12,10 +12,22 @@ function date(v){return new Intl.DateTimeFormat('ar-IQ',{weekday:'long',day:'num
 function monthName(k){const p=k.split('-').map(Number);return monthNames[p[1]-1]+' '+p[0];}
 function msg(id,t,type){const e=$(id);if(!e)return;e.textContent=t||'';e.className='notice'+(t?' show '+(type||'bad'):'');}
 function logo(url){const img=$('clinicLogo'),fallback=$('logoFallback');if(!url){img.hidden=true;fallback.hidden=false;return;}img.onload=()=>{img.hidden=false;fallback.hidden=true;};img.onerror=()=>{img.hidden=true;fallback.hidden=false;};img.src=url;}
+let activeDoctorProfile=1;
+function doctorPhotoUrl(path){return path?BASE+'/storage/v1/object/public/clinic-branding/'+String(path).split('/').map(encodeURIComponent).join('/') :'';}
+function renderDoctorProfile(){
+ const c=S.ctx&&S.ctx.clinic||{},second=activeDoctorProfile===2;
+ const name=(second?c.doctor2_name:c.doctor_name)||(!second?'البروفيسور الإيراني رمضاني':'');
+ const photo=second?doctorPhotoUrl(c.doctor2_photo_path):c.logo_url;
+ const shownName=name||c.doctor_name||'البروفيسور الإيراني رمضاني';
+ $('doctorName').textContent=shownName;$('photoCaption').textContent=shownName;$('sideDoctorName').textContent=shownName;document.title='حجز موعد | '+shownName;
+ $('clinicLogo').alt='صورة '+shownName;logo(photo);
+ const sw=$('doctorProfileSwitch');
+ if(sw){const hasSecond=!!(c.doctor2_name||c.doctor2_photo_path);sw.hidden=!hasSecond;sw.textContent=second?'عرض الدكتور الأول':'عرض الدكتور الثاني';sw.setAttribute('aria-label',second?'التبديل إلى بروفايل الدكتور الأول':'التبديل إلى بروفايل الدكتور الثاني');}
+}
 function applyClinic(ctx){
- const c=ctx.clinic||{},name=c.doctor_name||'البروفيسور الإيراني رمضاني',spec=c.specialty||'اختصاصي علاج وجراحة العظام والمفاصل والعمود الفقري والحقن العلاجية';
- $('clinicName').textContent=c.name||'العيادة التخصصية';$('doctorName').textContent=name;$('photoCaption').textContent=name;$('specialty').textContent=spec;$('factSpecialty').textContent=spec;
- $('sideDoctorName').textContent=name;$('sideSpecialty').textContent=spec;document.title='حجز موعد | '+name;logo(c.logo_url);
+ const c=ctx.clinic||{},spec=c.specialty||'اختصاصي علاج وجراحة العظام والمفاصل والعمود الفقري والحقن العلاجية';
+ $('clinicName').textContent=c.name||'العيادة التخصصية';$('specialty').textContent=spec;$('factSpecialty').textContent=spec;$('sideSpecialty').textContent=spec;
+ renderDoctorProfile();
  if(c.tagline){$('doctorCredential').querySelector('span').textContent=c.tagline;}
  if(c.maps_url){$('mapsHeroBtn').href=c.maps_url;$('mapsHeroBtn').hidden=false;}
  if(c.phone){$('phoneHeroBtn').href='tel:'+String(c.phone).replace(/\s+/g,'');$('phoneHeroBtn').hidden=false;$('sidePhone').textContent=c.phone;}
@@ -337,6 +349,7 @@ $('copyPaymentAccount').addEventListener('click',async()=>{try{await navigator.c
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
 ['reviewDialog','successDialog','articleDialog'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close();}));
 $('newBookingBtn').addEventListener('click',()=>$('successDialog').close());
+$('doctorProfileSwitch')?.addEventListener('click',()=>{activeDoctorProfile=activeDoctorProfile===1?2:1;renderDoctorProfile();});
 setInterval(()=>{if(document.visibilityState==='visible'&&S.date&&!S.busy)getSlots();},12000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.date&&!S.busy)getSlots();});
 init();
