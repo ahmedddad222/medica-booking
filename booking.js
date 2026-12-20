@@ -15,14 +15,12 @@ function logo(url){const img=$('clinicLogo'),fallback=$('logoFallback');if(!url)
 let activeDoctorProfile=1;
 function doctorPhotoUrl(path){return path?BASE+'/storage/v1/object/public/clinic-branding/'+String(path).split('/').map(encodeURIComponent).join('/') :'';}
 function renderDoctorProfile(){
- const c=S.ctx&&S.ctx.clinic||{},second=activeDoctorProfile===2;
+ const c=S.ctx&&S.ctx.clinic||{},second=Number(c.active_doctor_profile||1)===2;
  const name=(second?c.doctor2_name:c.doctor_name)||(!second?'البروفيسور الإيراني رمضاني':'');
  const photo=second?doctorPhotoUrl(c.doctor2_photo_path):c.logo_url;
  const shownName=name||c.doctor_name||'البروفيسور الإيراني رمضاني';
  $('doctorName').textContent=shownName;$('photoCaption').textContent=shownName;$('sideDoctorName').textContent=shownName;document.title='حجز موعد | '+shownName;
  $('clinicLogo').alt='صورة '+shownName;logo(photo);
- const sw=$('doctorProfileSwitch');
- if(sw){const hasSecond=!!(c.doctor2_name||c.doctor2_photo_path);sw.hidden=!hasSecond;sw.textContent=second?'عرض الدكتور الأول':'عرض الدكتور الثاني';sw.setAttribute('aria-label',second?'التبديل إلى بروفايل الدكتور الأول':'التبديل إلى بروفايل الدكتور الثاني');}
 }
 function applyClinic(ctx){
  const c=ctx.clinic||{},spec=c.specialty||'اختصاصي علاج وجراحة العظام والمفاصل والعمود الفقري والحقن العلاجية';
@@ -349,7 +347,7 @@ $('copyPaymentAccount').addEventListener('click',async()=>{try{await navigator.c
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
 ['reviewDialog','successDialog','articleDialog'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))$(id).close();}));
 $('newBookingBtn').addEventListener('click',()=>$('successDialog').close());
-$('doctorProfileSwitch')?.addEventListener('click',()=>{activeDoctorProfile=activeDoctorProfile===1?2:1;renderDoctorProfile();});
+
 setInterval(()=>{if(document.visibilityState==='visible'&&S.date&&!S.busy)getSlots();},12000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.date&&!S.busy)getSlots();});
 init();
