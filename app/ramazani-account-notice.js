@@ -73,26 +73,26 @@
     style.textContent = `
       #${NOTICE_ID}{
         position:fixed;top:96px;left:50%;transform:translateX(-50%);
-        width:min(760px,calc(100vw - 28px));z-index:10001;
-        display:flex;align-items:center;gap:15px;
-        padding:17px 18px;border:1px solid #efc76f;border-right:6px solid #d99016;
-        border-radius:17px;background:linear-gradient(115deg,#fff8e6 0%,#fffdf7 58%,#fff4d8 100%);
-        color:#62440e;box-shadow:0 18px 48px rgba(111,75,12,.20),0 3px 10px rgba(111,75,12,.10);
+        width:min(920px,calc(100vw - 24px));z-index:10001;
+        display:flex;align-items:center;gap:20px;
+        padding:24px 26px;border:2px solid #f0a5aa;border-right:9px solid #c62835;
+        border-radius:20px;background:linear-gradient(115deg,#fff0f1 0%,#fffafa 58%,#ffe7e9 100%);
+        color:#741d27;box-shadow:0 22px 64px rgba(150,28,42,.25),0 5px 16px rgba(150,28,42,.13);
         direction:rtl;text-align:right;animation:medicaRamzaniNoticeIn .28s ease-out;
       }
       #${NOTICE_ID}[hidden]{display:none!important}
       #${NOTICE_ID} .mrn-icon{
-        flex:0 0 48px;width:48px;height:48px;border-radius:15px;
-        display:grid;place-items:center;background:#ffedbd;color:#a96000;
-        border:1px solid #f4d58c;animation:medicaRamzaniPulse 1.8s ease-in-out infinite;
+        flex:0 0 62px;width:62px;height:62px;border-radius:18px;
+        display:grid;place-items:center;background:#ffe0e3;color:#b42332;
+        border:2px solid #f3b2b8;animation:medicaRamzaniPulse 1.8s ease-in-out infinite;
       }
       #${NOTICE_ID} .mrn-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
       #${NOTICE_ID} .mrn-copy{flex:1;min-width:0}
-      #${NOTICE_ID} .mrn-title{font-size:15px;font-weight:900;color:#8a4b00;margin:0 0 5px}
-      #${NOTICE_ID} .mrn-text{font-size:13px;line-height:1.85;color:#71521b;margin:0}
+      #${NOTICE_ID} .mrn-title{font-size:22px;font-weight:950;color:#a51f2b;margin:0 0 9px}
+      #${NOTICE_ID} .mrn-text{font-size:17px;line-height:1.9;color:#70252d;margin:0}
       #${NOTICE_ID} .mrn-close{
-        flex:0 0 auto;border:1px solid #e8c77d;border-radius:10px;background:#fff;
-        color:#80520d;padding:8px 13px;min-height:38px;font-weight:800;cursor:pointer;
+        flex:0 0 auto;border:2px solid #e7a1a8;border-radius:12px;background:#fff;
+        color:#92232e;padding:11px 17px;min-height:46px;font-size:14px;font-weight:900;cursor:pointer;
       }
       #${NOTICE_ID} .mrn-close:hover{background:#fff1cc;border-color:#dba947}
       @keyframes medicaRamzaniPulse{
@@ -107,9 +107,9 @@
         #${NOTICE_ID}{top:76px;padding:13px 12px;gap:10px;border-radius:14px}
         #${NOTICE_ID} .mrn-icon{flex-basis:40px;width:40px;height:40px;border-radius:12px}
         #${NOTICE_ID} .mrn-icon svg{width:23px;height:23px}
-        #${NOTICE_ID} .mrn-title{font-size:13px}
-        #${NOTICE_ID} .mrn-text{font-size:11.5px;line-height:1.7}
-        #${NOTICE_ID} .mrn-close{padding:7px 9px;min-height:35px;font-size:11px}
+        #${NOTICE_ID} .mrn-title{font-size:17px}
+        #${NOTICE_ID} .mrn-text{font-size:14px;line-height:1.8}
+        #${NOTICE_ID} .mrn-close{padding:9px 12px;min-height:40px;font-size:12px}
       }
       @media(prefers-reduced-motion:reduce){
         #${NOTICE_ID},#${NOTICE_ID} .mrn-icon{animation:none}
@@ -129,8 +129,8 @@
         <svg viewBox="0 0 24 24"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3Z"/><path d="M12 9v5"/><path d="M12 17.5h.01"/></svg>
       </div>
       <div class="mrn-copy">
-        <h2 class="mrn-title">تنبيه من إدارة MEDICA</h2>
-        <p class="mrn-text">الاشتراك الحالي مخصص لطبيب واحد فقط، لذا يرجى إعادة بيانات الحساب إلى الطبيب الأصلي المسجل عند الاشتراك، وعدم استخدامه بالتناوب لأكثر من طبيب. لإضافة طبيب آخر، يرجى التواصل مع إدارة MEDICA. شكراً لتفهمكم.</p>
+        <h2 class="mrn-title">⚠️ تنبيه نهائي — مخالفة تعليمات الحساب</h2>
+        <p class="mrn-text">استخدام حساب واحد لأكثر من دكتور مخالفة ممنوعة، وقد سبق التنبيه عليها. يجب إعادة الحساب فوراً إلى الدكتور الأصلي وإيقاف الاستخدام المشترك. استمرار المخالفة سيؤدي إلى حذف الحساب نهائياً دون إنذار آخر.</p>
       </div>
       <button class="mrn-close" type="button">إغلاق</button>
     `;
